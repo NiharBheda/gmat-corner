@@ -1,0 +1,784 @@
+{
+  "sets": {
+    "Set_V188_000187": "Ecology",
+    "Set_V188_010054": "Mousetail",
+    "Set_V188_000300": "Workplace Tech",
+    "Set_D211_000353": "Mouse Study",
+    "Set_D211_004131": "Traffic Flow",
+    "Set_V188_000212": "Tech Curve",
+    "Set_V188_000368": "Biz Clusters",
+    "Set_V188_010066": "Microsaccades",
+    "Set_V188_013951": "Teardowns",
+    "Set_D211_002329": "CID Proposal"
+  },
+  "items": {
+    "V188_016064": {
+      "topicShort": "Sports team antitrust",
+      "summary": "On-field competition vs business antitrust regulations.",
+      "solution": "Part-to-whole flaw: healthy on-field play doesn't mean broadcast/pricing needs no antitrust law (Opt 2). Early Costly Win (3.36m).",
+      "setLabel": null
+    },
+    "V188_000187-05": {
+      "topicShort": "Pollen study implication",
+      "summary": "Lake pollen study of birch, fir, spruce under glaciers.",
+      "solution": "Opening links paleontology to climate prediction (Opt 3). Opt 1 claims pro-stability ecologists redefine communities. 3.60m early sink.",
+      "setLabel": "Ecology"
+    },
+    "V188_000187-01": {
+      "topicShort": "Pollen primary purpose",
+      "summary": "Primary concern of passage.",
+      "solution": "Illustrates how paleontology illuminates ecology (Opt 4). Opt 2 ('countering stability') is too narrow.",
+      "setLabel": "Ecology"
+    },
+    "V188_000187-06": {
+      "topicShort": "Anti-stability inference",
+      "summary": "Statement anti-stability proponents accept.",
+      "solution": "Environmental change alters species interdependence even if co-evolved (Opt 2). Clean 0.84m recovery.",
+      "setLabel": "Ecology"
+    },
+    "V188_010050": {
+      "topicShort": "Unsold homes -> recession",
+      "summary": "20-yr high in unsold homes preceded last recession -> another coming.",
+      "solution": "Post hoc fallacy: ignores coincidence (Opt 4). Opt 1 falsely accuses term confusion.",
+      "setLabel": null
+    },
+    "V188_016239": {
+      "topicShort": "X Bank brand loyalty",
+      "summary": "Refusal to switch to Bank of Y attributed to brand loyalty.",
+      "solution": "Assumes refusal was loyalty-related rather than branch convenience (Opt 3).",
+      "setLabel": null
+    },
+    "V188_009531": {
+      "topicShort": "Ethanol & cattle feed",
+      "summary": "Higher maize demand for ethanol raises cattle feed price.",
+      "solution": "Ethanol byproduct from maize IS excellent cattle feed (Opt 2). Closed Q1-7 4/7.",
+      "setLabel": null
+    },
+    "V188_003033": {
+      "topicShort": "Wait to excavate sites",
+      "summary": "Wait for future tech before excavating irreversible sites.",
+      "solution": "If tech never stops advancing, perpetually waiting yields zero info (Opt 2).",
+      "setLabel": null
+    },
+    "V188_005555": {
+      "topicShort": "Venus lava lines",
+      "summary": "1000-mi lines vs present temp capping lava at 200 mi.",
+      "solution": "Evaluate if Venus was hotter when lines formed (Opt 5).",
+      "setLabel": null
+    },
+    "V188_010054-07": {
+      "topicShort": "Fungus mimicry main idea",
+      "summary": "Mousetail plant and fungus-mimic pollination.",
+      "solution": "Covers mousetail plant + broader fungus mimicry strategy (Opt 2).",
+      "setLabel": "Mousetail"
+    },
+    "V188_010054-01": {
+      "topicShort": "Gnat vs mousetail link",
+      "summary": "Relationship between gnats and Arisarum.",
+      "solution": "Helps plant (pollinated), harms/not helps gnats (eggs die) -> Opt 5.",
+      "setLabel": "Mousetail"
+    },
+    "V188_010054-05": {
+      "topicShort": "Flower appendixes inference",
+      "summary": "Inference across arum lily species.",
+      "solution": "Para 2 contrasts 'not hard & smooth as in many arum lilies' -> some don't mimic mushroom texture (Opt 2).",
+      "setLabel": "Mousetail"
+    },
+    "V188_010054-04": {
+      "topicShort": "Mousetail explicit traits",
+      "summary": "Features explicitly noted for mousetail.",
+      "solution": "Explicitly cites color and texture (Opt 4).",
+      "setLabel": "Mousetail"
+    },
+    "V188_007308": {
+      "topicShort": "Film critic discomfort",
+      "summary": "Great films challenge values -> uncomfortable films are great.",
+      "solution": "Necessary vs sufficient reversal flaw (Opt 1).",
+      "setLabel": null
+    },
+    "V188_016369": {
+      "topicShort": "Thyroid cancer overtesting",
+      "summary": "Overtesting isn't sole culprit because __.",
+      "solution": "Tumors of ALL sizes increasing (Opt 5). Opt 2 (late symptoms) misses the argument.",
+      "setLabel": null
+    },
+    "V188_012565": {
+      "topicShort": "Art historical periods",
+      "summary": "Different historian aims -> incompatible periods.",
+      "solution": "Cannot assume delineated periods coincide across arts (Opt 3).",
+      "setLabel": null
+    },
+    "V188_012587": {
+      "topicShort": "Disease X 10-yr study",
+      "summary": "Group 1 screened yearly (9%) vs Group 2 once yr 10 (6%).",
+      "solution": "Need false-positive rate (Opt 5): 10 screens accumulate false diagnoses vs 1.",
+      "setLabel": null
+    },
+    "V188_007931": {
+      "topicShort": "Scooter helmet vs ins",
+      "summary": "Helmet law vs shared insurance hike.",
+      "solution": "Compare similarly priced motorcycles (Opt 5).",
+      "setLabel": null
+    },
+    "V188_007991": {
+      "topicShort": "Masonville shade trees",
+      "summary": "Plant every 10ft assuming 3/4 die -> 30-50ft spacing.",
+      "solution": "Assumes tree mortality doesn't vary wildly by district (Opt 4).",
+      "setLabel": null
+    },
+    "V188_012884": {
+      "topicShort": "Jatropha biofuel rationale",
+      "summary": "Inedible hot/dry plant won't displace food or rainforests.",
+      "solution": "Soil favored by jatropha is ideal for food crops (Opt 4).",
+      "setLabel": null
+    },
+    "V188_000300-01": {
+      "topicShort": "Traditional efficiency model",
+      "summary": "Meaning of traditional model in para 1.",
+      "solution": "Evaluates efficiency via mass-production standards (Opt 3). Ate 2.64m of last 3.3m.",
+      "setLabel": "Workplace Tech"
+    },
+    "V188_000300-05": {
+      "topicShort": "Technocentric EXCEPT",
+      "summary": "Disadvantages of technocentric EXCEPT.",
+      "solution": "Decentralized decisions belong to modern org-centered (Opt 3). Forced 31s rush.",
+      "setLabel": "Workplace Tech"
+    },
+    "V188_000300-02": {
+      "topicShort": "Org-centered banking view",
+      "summary": "Why banking computerization failed.",
+      "solution": "Excluded worker participation (Opt 1). Forced 7s buzzer dump.",
+      "setLabel": "Workplace Tech"
+    },
+    "Q187_005083": {
+      "topicShort": "Largest n: 1/2^n > 0.01",
+      "summary": "Largest integer n with 2^n < 100.",
+      "solution": "2^6=64 < 100 -> n=6 (Opt 2). Fast opener.",
+      "setLabel": null
+    },
+    "Q187_010826": {
+      "topicShort": "Min combined temp range",
+      "summary": "June range 20, July range 25 -> smallest 2-mo range.",
+      "solution": "Nest June inside July -> max(20,25)=25 (Opt 3). Opt 5 added ranges (45).",
+      "setLabel": null
+    },
+    "Q187_000783": {
+      "topicShort": "sqrt(2)/4 + 3/(2*sqrt(2))",
+      "summary": "Evaluate radical fraction sum.",
+      "solution": "sqrt(2)/4 + 3*sqrt(2)/4 = sqrt(2) (Opt 3). Picked 2*sqrt(2). Slow early miss.",
+      "setLabel": null
+    },
+    "Q187_019552": {
+      "topicShort": "Max 2^n | (sqrt(8!)+sqrt(9!))^2",
+      "summary": "Largest 2^n dividing (4*sqrt(8!))^2.",
+      "solution": "16 * 8! -> 2^4 * 2^7 = 2^11 -> n=11 (Opt 4). Picked 14.",
+      "setLabel": null
+    },
+    "Q187_001726": {
+      "topicShort": "Profit 10%->15% of cost",
+      "summary": "New price $92 at 15% of cost; find old price at 10% of cost.",
+      "solution": "1.15C = 92 -> C=$80 -> old = 1.10*80 = $88.00 (Opt 5). Opt 4 took 0.95*92. Cost 5.23m!",
+      "setLabel": null
+    },
+    "Q187_018132": {
+      "topicShort": "Screen, handle, fan prices",
+      "summary": "50% off sum = $50.40 -> handle price.",
+      "solution": "4.2h = 50.40 -> h = $12.00 (Opt 3). Costly Win (3.51m).",
+      "setLabel": null
+    },
+    "Q187_004215": {
+      "topicShort": "100-term periodic sequence",
+      "summary": "a1=3, a2=5, an = a(n-1)-a(n-2) -> sum 100 terms.",
+      "solution": "Period 6 sums to 0. 100 mod 6 = 4 -> 3+5+2-3 = 7 (Opt 3). Closed Q1-7 2/7.",
+      "setLabel": null
+    },
+    "Q187_019231": {
+      "topicShort": "Two-stage grape drying",
+      "summary": "-65% then -45% -> 1kg raisins from k kg fresh.",
+      "solution": "1/((0.35)(0.55)) (Opt 1). 4.49m slow win starved Q9.",
+      "setLabel": null
+    },
+    "Q187_007022": {
+      "topicShort": "C(5,3) = C(5,x), x != 3",
+      "summary": "Pascal symmetry.",
+      "solution": "x = 5 - 3 = 2 (Opt 3). Forced 16s rush after Q8.",
+      "setLabel": null
+    },
+    "Q187_012540": {
+      "topicShort": "Machines R, S, T work",
+      "summary": "R+S+T=4h, R=6h -> S+T.",
+      "solution": "1/4 - 1/6 = 1/12 -> 12h (Opt 4).",
+      "setLabel": null
+    },
+    "Q187_003212": {
+      "topicShort": "Least negative fraction",
+      "summary": "Least of -32/73, -13/23, -12/25, -8/17, -7/16.",
+      "solution": "Only 13/23 > 0.5 -> -13/23 is least (Opt 2). Picked -7/16 (greatest).",
+      "setLabel": null
+    },
+    "Q187_007030": {
+      "topicShort": "cuberoot(a^6)/cuberoot(b^6)",
+      "summary": "a = 4b -> find x/y.",
+      "solution": "a^2 / b^2 = 16 (Opt 3).",
+      "setLabel": null
+    },
+    "Q187_005843": {
+      "topicShort": "AP 4, 7, 10 -> term 124",
+      "summary": "Term index of 124.",
+      "solution": "4 + 3(n-1) = 124 -> 41st (Opt 5).",
+      "setLabel": null
+    },
+    "Q187_017989": {
+      "topicShort": "Inverse wave fw = const",
+      "summary": "260*4 = 390*w -> find w.",
+      "solution": "w = 1040/390 = 2 2/3 (Opt 1). Rushed 40s slip picking 4 2/3.",
+      "setLabel": null
+    },
+    "Q187_017247": {
+      "topicShort": "Alfredo $33k 5% & 3%",
+      "summary": "Interest A = 2*Interest B -> total.",
+      "solution": "A=18k ($900), B=15k ($450) -> $1,350 (Opt 3).",
+      "setLabel": null
+    },
+    "Q187_004759": {
+      "topicShort": "Faucets 120m & 200m",
+      "summary": "Combined time to fill.",
+      "solution": "1/120 + 1/200 = 1/75 -> 75 min (Opt 2).",
+      "setLabel": null
+    },
+    "Q187_014246": {
+      "topicShort": "Median of 11 numbers",
+      "summary": "Avg(11)=50, low 6=44, high 6=57.",
+      "solution": "264 + 342 - 550 = 56 (Opt 5).",
+      "setLabel": null
+    },
+    "Q187_002366": {
+      "topicShort": "(10^2)^(n+1) equiv",
+      "summary": "Equivalent exponential form.",
+      "solution": "10^(2n+2) = 10^2 * 10^(2n) (Opt 1). Picked 10*10^(2n).",
+      "setLabel": null
+    },
+    "Q187_003240": {
+      "topicShort": "Magazines M & R survey",
+      "summary": "200 ppl: 80M, 96R, neither=3*both.",
+      "solution": "200 = 80+96-B+3B -> 2B=24 -> B=12 (Opt 2).",
+      "setLabel": null
+    },
+    "Q187_012579": {
+      "topicShort": "5-step algebra on x",
+      "summary": "((1/sqrt(3x)) + 1)^2 simplified.",
+      "solution": "(1 + 2*sqrt(3x) + 3x)/(3x) (Opt 4).",
+      "setLabel": null
+    },
+    "Q187_002291": {
+      "topicShort": "Fill 2/3 of 120m^3 pool",
+      "summary": "80,000 L at 50 L/min in hours.",
+      "solution": "80,000/50 = 1,600m = 26.67 ≈ 27 hrs (Opt 3). Picked 13.",
+      "setLabel": null
+    },
+    "D211_002397": {
+      "topicShort": "Standing order flowchart",
+      "summary": "Group G added to warehouse stocking list.",
+      "solution": "Only unstocked 'No' leads to adding -> All unstocked (A3,B1). Costly Win 3.84m.",
+      "setLabel": null
+    },
+    "D211_003089": {
+      "topicShort": "Top-10 radio songs table",
+      "summary": "Can/cannot be answered matrix.",
+      "solution": "Dropouts' Peak #1 unrecoverable -> 1,1,2. Costly Win 3.99m.",
+      "setLabel": null
+    },
+    "D211_000699": {
+      "topicShort": "World Credit Market Debt",
+      "summary": "y = N * 2^(k(t-1972)) value & doubling.",
+      "solution": "N≈3, doubles in ~2016 (A3,B1). Costly Win 4.46m.",
+      "setLabel": null
+    },
+    "D187_011642": {
+      "topicShort": "Boxes 8k+4 in (80,120)",
+      "summary": "(1) div 9, (2) div 12.",
+      "solution": "{84,92,100,108,116}: (1) 108 unique -> A (1). (2) fits 84 & 108! Missed 84.",
+      "setLabel": null
+    },
+    "D211_000353-07": {
+      "topicShort": "Mouse Study TY inference",
+      "summary": "Assume TY SpX stayed constant 1990-2005.",
+      "solution": "Total mouse pop may have shifted since 2005 % unknown (Opt 2). 5.47m Costly Win.",
+      "setLabel": "Mouse Study"
+    },
+    "D211_000353-05": {
+      "topicShort": "Mouse Study TY totals",
+      "summary": "TY total changes 1960->75->90 & 47M.",
+      "solution": "28.2M -> 41.2M -> 47.2M -> Yes, Yes, No (1,1,2). Costly Win 3.25m.",
+      "setLabel": "Mouse Study"
+    },
+    "D211_000353-03": {
+      "topicShort": "Mouse Pop >50M & SpX down",
+      "summary": "IQ, JR, PS checks.",
+      "solution": "IQ 1975 total = 928,340 / 0.00707 = 131.3M > 50M -> Yes (1,2,2). Missed 0.707% decimal.",
+      "setLabel": "Mouse Study"
+    },
+    "D211_002376": {
+      "topicShort": "Dutch flower paintings",
+      "summary": "Worthwhile because exotic.",
+      "solution": "Worth painting (5) / exotic (3). Fast 1.93m.",
+      "setLabel": null
+    },
+    "D211_000184": {
+      "topicShort": "Agro DB upgrades payback",
+      "summary": "Standard 10y energy payback vs Innovative 5y op payback.",
+      "solution": "Standard is most energy-efficient (3), Innovative costs less/yr to operate (4). 3.75m sink.",
+      "setLabel": null
+    },
+    "D211_003859": {
+      "topicShort": "Airline flight delays %",
+      "summary": "Airlines 1->5 ordered greatest->least flights.",
+      "solution": "A5 lowest flights & lowest >60m % -> Yes -> 2,1,1.",
+      "setLabel": null
+    },
+    "D211_002637": {
+      "topicShort": "Open-access humanities debate",
+      "summary": "Response & Reply TPA.",
+      "solution": "New OA journals emerge (4) / unlikely even w/ funding (2). 17s panic skip.",
+      "setLabel": null
+    },
+    "D211_002294": {
+      "topicShort": "Tenure weighted avg 4.0",
+      "summary": "0.4R+0.4T+0.2S >= 4.0, max 5.0.",
+      "solution": "Min S=0.0 (1), Min R=2.5 (6). Costly Win 3.96m.",
+      "setLabel": null
+    },
+    "D187_002185": {
+      "topicShort": "Jan 20 bars vs 5 friends",
+      "summary": "(1) Med=18, (2) Mean=12.",
+      "solution": "Both alone force >=3 friends < 20 -> D (4).",
+      "setLabel": null
+    },
+    "D187_014710": {
+      "topicShort": "50 meals ($12/$15/$18)=$810",
+      "summary": "(1) C=L+6, (2) P=2C -> find C.",
+      "solution": "Eliminating leaves P-L=20 -> 1 unknown left, so BOTH alone suffice -> D (4).",
+      "setLabel": null
+    },
+    "D187_022082": {
+      "topicShort": "Bo water tanks BOGO",
+      "summary": "Min cost for daily vs alternate-day supply.",
+      "solution": "Stmt (2) sets peak storage -> B (2) in 4s.",
+      "setLabel": null
+    },
+    "D211_004131-06": {
+      "topicShort": "Traffic Flow 40s counts",
+      "summary": "1000, 2000, 3000 during 40s right turns.",
+      "solution": "1000 & 2000 yes, 3000 no -> 1,1,2. Forced 14s rush.",
+      "setLabel": "Traffic Flow"
+    },
+    "D211_004131-07": {
+      "topicShort": "Traffic Weston 20s fraction",
+      "summary": "Weston 20s left / total Weston.",
+      "solution": "2,200 / 9,200 = 11/46 (Opt 3). Forced 7s rush.",
+      "setLabel": "Traffic Flow"
+    },
+    "D211_004131-04": {
+      "topicShort": "Traffic deducible items",
+      "summary": "Central straight / Full cycle w/ gaps / % Left Prov.",
+      "solution": "8,000 yes, gaps unknown no, % Left yes -> 1,2,1. 6s rush.",
+      "setLabel": "Traffic Flow"
+    },
+    "D211_000904": {
+      "topicShort": "Temp deviations histogram",
+      "summary": ">4F and >8F less than seasonal (left end -2).",
+      "solution": "<-6 = 0.14 (A2); <-10 = 0.02 (B1). 37s rush.",
+      "setLabel": null
+    },
+    "D187_006623": {
+      "topicShort": "20 ppl $9/$10/$11 mean",
+      "summary": "(1) #9 = #11, (2) #9 > #10.",
+      "solution": "(1) #9=#11 forces mean $10 -> A (1). 7s buzzer finish.",
+      "setLabel": null
+    },
+    "V188_000212-06": {
+      "topicShort": "Discontinuous tech learning",
+      "summary": "Process by which users adapt to new tech.",
+      "solution": "Occurs in intervals rather than continuously (Opt 5). Costly Win (3.02m).",
+      "setLabel": "Tech Curve"
+    },
+    "V188_000212-01": {
+      "topicShort": "Tech learning purpose",
+      "summary": "Primary concern of passage.",
+      "solution": "Explains phenomenon & manager significance (Opt 1) in 17s.",
+      "setLabel": "Tech Curve"
+    },
+    "V188_000212-05": {
+      "topicShort": "Role of 'learning curve'",
+      "summary": "Why author mentions learning curve.",
+      "solution": "Model to which an alternative is proposed (Opt 3).",
+      "setLabel": "Tech Curve"
+    },
+    "V188_000212-04": {
+      "topicShort": "Manager recommendation",
+      "summary": "Advice when introducing new tech.",
+      "solution": "Confine major edits to initial intense burst (Opt 3). 4/4 RC sweep!",
+      "setLabel": "Tech Curve"
+    },
+    "V188_013787": {
+      "topicShort": "Everyday objects as art",
+      "summary": "If not aesthetically evaluable -> not art.",
+      "solution": "Some people can evaluate what others cannot (Opt 4). Opt 5 still allows evaluation.",
+      "setLabel": null
+    },
+    "V188_001254": {
+      "topicShort": "Boldface fruit fly enzyme",
+      "summary": "Roles of two boldface claims.",
+      "solution": "First is explicit assumption supporting conclusion; second supports adoption (Opt 4).",
+      "setLabel": null
+    },
+    "V188_000368-05": {
+      "topicShort": "Global markets & clusters",
+      "summary": "Effect of global markets/fast transport.",
+      "solution": "Distant options foster price competition helping cluster firms (Opt 3). Opt 1 claimed opposite. 5.05m sink!",
+      "setLabel": "Biz Clusters"
+    },
+    "V188_000368-04": {
+      "topicShort": "Cluster inputs EXCEPT",
+      "summary": "Phenomenon NOT identified in passage.",
+      "solution": "Never claims distant suppliers actually price LOWER than locals (Opt 4).",
+      "setLabel": "Biz Clusters"
+    },
+    "V188_000368-07": {
+      "topicShort": "Past company success",
+      "summary": "Competitive success a generation ago.",
+      "solution": "Significantly affected by input prices (Opt 4).",
+      "setLabel": "Biz Clusters"
+    },
+    "V188_000368-03": {
+      "topicShort": "Non-cluster illustration",
+      "summary": "Which does NOT illustrate cluster advantage?",
+      "solution": "Dispersed pharma firms talking remotely (Opt 5).",
+      "setLabel": "Biz Clusters"
+    },
+    "V188_012919": {
+      "topicShort": "Soot pollution & CVD",
+      "summary": "116 cities: higher soot -> higher CVD -> reduce soot.",
+      "solution": "Low-soot cities have healthier diets (Opt 3). Opt 2 (rural omission) doesn't weaken.",
+      "setLabel": null
+    },
+    "V188_001133": {
+      "topicShort": "Cheetah fossils NA->Africa",
+      "summary": "Oldest fossils NA only; modern cheetah Africa only.",
+      "solution": "Migrated NA to Africa (Opt 5).",
+      "setLabel": null
+    },
+    "V188_010066-06": {
+      "topicShort": "Microsaccades blur role",
+      "summary": "Why para 1 notes 'could impair vision'.",
+      "solution": "Shows investigator disagreement on function (Opt 3). Opt 2 ('support') inverted. 4.45m sink!",
+      "setLabel": "Microsaccades"
+    },
+    "V188_010066-01": {
+      "topicShort": "Microsaccades purpose",
+      "summary": "Main purpose of passage.",
+      "solution": "Argue microsaccades likely enable stationary vision (Opt 4).",
+      "setLabel": "Microsaccades"
+    },
+    "V188_010066-04": {
+      "topicShort": "Frogs vision inference",
+      "summary": "What frogs have according to text.",
+      "solution": "Eyes that do not make microsaccades (Opt 1).",
+      "setLabel": "Microsaccades"
+    },
+    "V188_014254": {
+      "topicShort": "Rural phone subsidy",
+      "summary": "Route national calls through province to profit.",
+      "solution": "Subsidy must pay calls MERELY ROUTED through province, not just local terminating (Opt 2).",
+      "setLabel": null
+    },
+    "V188_005470": {
+      "topicShort": "National Air coupons",
+      "summary": "Heavy demand for coupons, zero market share gain.",
+      "solution": "Rivals widely honored National's coupons (Opt 2). Opt 3 shifts total volume, not share.",
+      "setLabel": null
+    },
+    "V188_006338": {
+      "topicShort": "Chabberton retail survey",
+      "summary": "Survey of stores open both years showed drop.",
+      "solution": "Several new retail stores opened last year (Opt 1, survivorship bias).",
+      "setLabel": null
+    },
+    "V188_013951-02": {
+      "topicShort": "Teardowns sales note",
+      "summary": "Support for salespeople observation.",
+      "solution": "Called engineers' modular assumption into question (Opt 3). Costly Win (3.25m).",
+      "setLabel": "Teardowns"
+    },
+    "V188_013951-01": {
+      "topicShort": "Medical co senior execs",
+      "summary": "Attitude of medical company execs.",
+      "solution": "Didn't view teardowns as mere engineering/cost tactics (Opt 4).",
+      "setLabel": "Teardowns"
+    },
+    "V188_013951-04": {
+      "topicShort": "Cost-lowering action",
+      "summary": "What helped lower manufacturing cost.",
+      "solution": "Scaling back customer options simplified circuitry (Opt 5).",
+      "setLabel": "Teardowns"
+    },
+    "V188_009095": {
+      "topicShort": "Corn chips monotony",
+      "summary": "Monotonous group happier than variety group.",
+      "solution": "Corn chips scored least appetizing in separate taste test (Opt 5).",
+      "setLabel": null
+    },
+    "V188_011630": {
+      "topicShort": "Willpower muscle exercise",
+      "summary": "Exercise -> more studying & housework.",
+      "solution": "Program needed MORE willpower than prior exercise (Opt 4). Forced 17s finish.",
+      "setLabel": null
+    },
+    "Q187_010614": {
+      "topicShort": "(1/x)% of 16x > 1?",
+      "summary": "x < 8/5: test I 0.6x, II 0.25x, III (1/x)% of 16x.",
+      "solution": "All 3 < 1: III = ((1/x)/100)*16x = 0.16 -> None (Opt 1). Forgot /100!",
+      "setLabel": null
+    },
+    "Q187_011391": {
+      "topicShort": "5-digit perms, evens apart",
+      "summary": "Perms of {1..5} with 2 & 4 not adjacent.",
+      "solution": "5! - 4!*2! = 120 - 48 = 72 (Opt 3). Left 120.",
+      "setLabel": null
+    },
+    "Q187_001507": {
+      "topicShort": "f(f(2)+f(1/3))",
+      "summary": "f(x)=1/x nested evaluation.",
+      "solution": "f(1/2 + 3) = f(7/2) = 2/7 (Opt 1) in 53s.",
+      "setLabel": null
+    },
+    "Q187_000558": {
+      "topicShort": "32 | k^4, rem k / 32",
+      "summary": "Possible rem of k mod 32 among {2, 4, 6}.",
+      "solution": "2^5 | k^4 => 4 | k -> II (4) only (Opt 3). Missed 4^4=256.",
+      "setLabel": null
+    },
+    "Q187_015199": {
+      "topicShort": "Alonzo & Ryan meet-up",
+      "summary": "610km apart, 90 km/h (8am) vs 100 km/h (9:30am).",
+      "solution": "475 / 190 = 2h 30m (Opt 1). Costly Win (3.18m).",
+      "setLabel": null
+    },
+    "Q187_004727": {
+      "topicShort": "20% + 60% -> 10 gal 30%",
+      "summary": "Gallons of 60% acid needed.",
+      "solution": "1:3 alligation -> 2.5 gal (Opt 2).",
+      "setLabel": null
+    },
+    "Q187_009212": {
+      "topicShort": "(1/(sqrt(3)-sqrt(2)))^2",
+      "summary": "Rationalize & square.",
+      "solution": "5 + 2*sqrt(6) (Opt 5). Closed Q1-7 4/7.",
+      "setLabel": null
+    },
+    "Q187_019049": {
+      "topicShort": "Brand A vs B cost/km % less",
+      "summary": "50% more/L, lasts 2.5x km -> % LESS than B.",
+      "solution": "A = 1.50/2.5 = 0.60 -> 40% LESS (Opt 2). Opt 4 (60%) is % OF B! 5.59m sink.",
+      "setLabel": null
+    },
+    "Q187_017579": {
+      "topicShort": "x + sqrt(x) = 1 -> sqrt(x)",
+      "summary": "Solve u^2 + u - 1 = 0 for sqrt(x) >= 0.",
+      "solution": "(sqrt(5)-1)/2 (Opt 1). Rushed 38s recovery slip after Q8.",
+      "setLabel": null
+    },
+    "Q187_017291": {
+      "topicShort": "Video narration 3x=3y=z",
+      "summary": "(1/3)x + (1/2)y + (1/2)z out of w.",
+      "solution": "Let x=y=1, z=3 -> (7/3)/5 = 7/15 (Opt 5). Picked 4/9. 5.39m sink!",
+      "setLabel": null
+    },
+    "Q187_019559": {
+      "topicShort": "Positive divisors of 8!",
+      "summary": "Count divisors of 8!.",
+      "solution": "2^7*3^2*5*7 -> 8*3*2*2 = 96 (Opt 5).",
+      "setLabel": null
+    },
+    "Q187_019379": {
+      "topicShort": "a^b * b^c (b=2a, c=2b)",
+      "summary": "Simplify exponential product.",
+      "solution": "a^(2a) * (2a)^(4a) = (16a^6)^a (Opt 4). Dropped 2^4=16.",
+      "setLabel": null
+    },
+    "Q187_001231": {
+      "topicShort": "Digits of (4^9)(5^17)",
+      "summary": "Count digits of 2^18 * 5^17.",
+      "solution": "2 * 10^17 = 18 digits (Opt 3). Rushed 44s slip (picked 17).",
+      "setLabel": null
+    },
+    "Q187_014231": {
+      "topicShort": "Cucumbers & peppers linear",
+      "summary": "3c+8p=$6, 2c+4p=$3.20 -> 3c+5p.",
+      "solution": "p=0.60, c=0.40 -> $4.20 (Opt 2).",
+      "setLabel": null
+    },
+    "Q187_013594": {
+      "topicShort": "Profit 10y - 4x >= 4.50x",
+      "summary": "Least r = y/x for >= $4.50/unit.",
+      "solution": "10r - 4 >= 4.50 -> r >= 0.85 (Opt 5). Rushed 44s miss.",
+      "setLabel": null
+    },
+    "Q187_002212": {
+      "topicShort": "Grills $50 & Chairs $5 rev",
+      "summary": "5x chairs as grills; $550 profit -> total revenue.",
+      "solution": "20 bundles * $102.50 = $2,050 (Opt 3). 4.43m sink!",
+      "setLabel": null
+    },
+    "Q187_001873": {
+      "topicShort": "Max vs min mean of 8 ints",
+      "summary": "Range 14, min 5 -> diff in means / range.",
+      "solution": "6*14/8 / 14 = 3/4 (Opt 5). Costly Win (3.45m).",
+      "setLabel": null
+    },
+    "Q187_006622": {
+      "topicShort": "0 for x<0, x^2 for x>=0",
+      "summary": "Match piecewise absolute value.",
+      "solution": "(1/4)(x+|x|)^2 (Opt 4). Plugging x=-1 catches Opt 5 instantly.",
+      "setLabel": null
+    },
+    "Q187_005246": {
+      "topicShort": "360 economists stocks/bonds",
+      "summary": "75% S, 40% B, 15% neither -> S only.",
+      "solution": "Both=30%, S only = 45%*360 = 162 (Opt 4).",
+      "setLabel": null
+    },
+    "Q187_012246": {
+      "topicShort": "1/(sqrt(2x)+sqrt(x))",
+      "summary": "Rationalize denominator.",
+      "solution": "(sqrt(2)-1)/sqrt(x) (Opt 4). 10s guess.",
+      "setLabel": null
+    },
+    "Q187_001770": {
+      "topicShort": "$255 in $5 & $10 bills",
+      "summary": "#$10 > #$5 -> max total bills.",
+      "solution": "18*$10 + 15*$5 = 255 -> 33 bills (Opt 2). Picked 31.",
+      "setLabel": null
+    },
+    "D211_002329-03": {
+      "topicShort": "CID Proposal 1 principles",
+      "summary": "DB Constraints, Error Check, Meaningful explicit?",
+      "solution": "Mentions DB & Meaningful, not Error Check (1,2,1). 6.00m spiked TPI=3.9!",
+      "setLabel": "CID Proposal"
+    },
+    "D211_002329-05": {
+      "topicShort": "CID 1039str0129016 checks",
+      "summary": "Email str@, 10:39 shopping, 16s purchase.",
+      "solution": "Reverse r->s->t->r needs email rst@ (str@ becomes trs!) -> Could not be true (2,1,2). Miss #1 of 0/10!",
+      "setLabel": "CID Proposal"
+    },
+    "D211_002329-07": {
+      "topicShort": "Prop 2 chars 5-7 count",
+      "summary": "Distinct 3-char outputs under vowel/r-s-t map.",
+      "solution": "a,e,i,o,u collapse to e -> 32^3 = 32,768 (Opt 4). Picked 36^3.",
+      "setLabel": "CID Proposal"
+    },
+    "D211_000469": {
+      "topicShort": "Continent rain & runoff %",
+      "summary": "Lowest evap vol & combined Europe+Asia runoff %.",
+      "solution": "Aus/Oceania 4,602 lowest (A1); Asia weights 45% vs Eur 35% -> ~43% (B3). Picked 37%.",
+      "setLabel": null
+    },
+    "D187_001190": {
+      "topicShort": "Jamal 240km avg speed",
+      "summary": "(1) 1st 160km=64, (2) last 160km=64.",
+      "solution": "Overlapping middle 80km speed can vary -> E (5). Picked D (4).",
+      "setLabel": null
+    },
+    "D187_019800": {
+      "topicShort": "Kylie r% vs (r+2)% invest",
+      "summary": "(1) yr-1 diff = $200, (2) r = 3.",
+      "solution": "0.02P = $200 cancels r cleanly -> P = $10k -> A (1).",
+      "setLabel": null
+    },
+    "D211_002517": {
+      "topicShort": "ACME specialty screws",
+      "summary": "250 Phillips < $65 requires special order?",
+      "solution": "5 boxes < $13/box forces H (non-outlet $11.98) -> Yes (2,1,1). Closed Q1-7 1/7.",
+      "setLabel": null
+    },
+    "D187_001176": {
+      "topicShort": "Juana > 27 letters in 7d",
+      "summary": "(1) <8/day, (2) distinct integers >= 1.",
+      "solution": "Min sum of 7 distinct ints = 1..7 = 28 > 27 -> B (2).",
+      "setLabel": null
+    },
+    "D211_001031": {
+      "topicShort": "Committee X Bill A vs B",
+      "summary": "Explain priority A > B across 5 criteria.",
+      "solution": "Equal scale/interest/research -> contentiousness (2) > uncertainty (4). 4.88m sink + inverted.",
+      "setLabel": null
+    },
+    "D187_022063": {
+      "topicShort": "Ethan's 4 books note",
+      "summary": "(1) P,S <500p, (2) P,S blue; Ethan knows Q,R stats.",
+      "solution": "Both (1) & (2) rule out {P,S} leaving {Q,R} which Ethan knows -> D (4).",
+      "setLabel": null
+    },
+    "D187_015826": {
+      "topicShort": "21 students avg > 75",
+      "summary": "(1) Median = 80, (2) Min = 70.",
+      "solution": "Together min sum = 10*70 + 11*80 = 1580 > 1575 -> C (3). Under (1) alone 10 can be 0.",
+      "setLabel": null
+    },
+    "D187_010883": {
+      "topicShort": "School trip $16/$24 ratio",
+      "summary": "(1) Total cost ratio C:A = 8:3.",
+      "solution": "16C/(24A)=8/3 -> C/A=4 -> A (1). Started 8/8 streak!",
+      "setLabel": null
+    },
+    "D211_001749": {
+      "topicShort": "Social media TPA",
+      "summary": "Frequent updates / specific targeting.",
+      "solution": "Direct passage match (1, 4).",
+      "setLabel": null
+    },
+    "D187_003150": {
+      "topicShort": "Comedian 120/195 avg",
+      "summary": "(1) E = A+3, (2) E = 2A.",
+      "solution": "Ratio E:A=2:1 fixes mean -> B (2).",
+      "setLabel": null
+    },
+    "D211_003620": {
+      "topicShort": "Electrician 1-hr equality",
+      "summary": "SetFee + 0.5*R = R.",
+      "solution": "$50 fee / $100 hourly (3, 5).",
+      "setLabel": null
+    },
+    "D211_002168": {
+      "topicShort": "TOU electricity chart",
+      "summary": "When Summer < Non-summer & by how much.",
+      "solution": "6:00-8:59 a.m. ($0.04 vs $0.06 -> $0.02 less). Costly Win 3.67m.",
+      "setLabel": null
+    },
+    "D187_015566": {
+      "topicShort": "Cable packages max rev",
+      "summary": "60% I, 20% T, 20% Combo.",
+      "solution": "T = 1.2*I puts all 3 in terms of I -> B (2).",
+      "setLabel": null
+    },
+    "D211_003857": {
+      "topicShort": "Cumulative wind capacity",
+      "summary": "Max MW jump & max % jump.",
+      "solution": "2012 (+45,100 MW); 2010 (+24.5%). Fast 0.99m.",
+      "setLabel": null
+    },
+    "D211_001367": {
+      "topicShort": "Stock + 2% CD = $360",
+      "summary": "CD at +10% stock vs -5% stock.",
+      "solution": "$8k / $23k (1,4) in 4s before buzzer.",
+      "setLabel": null
+    },
+    "D211_002570": {
+      "topicShort": "Environmental actions priority",
+      "summary": "Dominate Action 4=(2,2,1).",
+      "solution": "Action 1 dominates (1), 2 & 3 don't (2,2). Timed out at 0:00 (severe NA penalty).",
+      "setLabel": null
+    }
+  }
+}
