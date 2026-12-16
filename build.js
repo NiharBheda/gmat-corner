@@ -46,11 +46,24 @@ const QTYPE_SHORT = {
 };
 
 const SKILL_SHORT = {
-  "Analysis/Critique": "Analysis/Critique",
+  "Analysis/Critique": "Analysis / Critique",
   "Identify Inferred Idea": "Inferred Idea",
   "Identify Stated Idea": "Stated Idea",
-  "Plan/Construct": "Plan/Construct"
+  "Plan/Construct": "Plan / Construct"
 };
+
+function normalizeFormat(fmt) {
+  const s = String(fmt || "Multiple Choice").trim();
+  if (/^(graph|graphics|chart)$/i.test(s)) return "Graph / Chart";
+  if (/^two-?part(\s+table)?$/i.test(s)) return "Two-Part Table";
+  if (/^(msr|multi-?source)$/i.test(s)) return "Multi-Source";
+  if (/^interlinear/i.test(s)) return "Dropdown";
+  return s;
+}
+
+function normalizeSlash(s) {
+  return String(s || "").replace(/\s*\/\s*/g, " / ");
+}
 
 const PAR_MAP = { VR: 1.95, QR: 2.14, DI: 2.25 };
 const CUT_MAP = { VR: 2.75, QR: 2.50, DI: 2.50 };
@@ -269,10 +282,10 @@ function compileDashboard(inboxDir) {
         const ov = (overrides.items && overrides.items[q.item_id]) || {};
         const keySecQ = `${sec}_Q${q.q}`;
         const domRaw = sec === "VR"
-          ? (SKILL_SHORT[q.skill] || q.skill || "")
+          ? (SKILL_SHORT[q.skill] || normalizeSlash(q.skill || ""))
           : sec === "DI"
-            ? (q.domain === "Math Related" ? "Math" : q.domain === "Non-Math Related" ? "Non-Math" : q.domain || "")
-            : (q.domain || "");
+            ? (q.domain === "Math Related" ? "Math" : q.domain === "Non-Math Related" ? "Non-Math" : normalizeSlash(q.domain || ""))
+            : normalizeSlash(q.domain || "");
         const qType = QTYPE_SHORT[q.question_type] || q.question_type || "";
         const setId = q.set_id || null;
         const ctx = sec === "QR"
@@ -290,7 +303,8 @@ function compileDashboard(inboxDir) {
         const solution = q.solution || ov.solution || entry.solMap[keySecQ] || q.impact_note || "";
 
         const t = round2(Number(q.time_taken_min || 0));
-        const quad = q.outcome_quadrant || (q.status !== "Correct" ? (t >= 3.5 ? "Time Sink" : t < 0.75 ? "Forced Rush" : "Standard Miss") : (t >= 3.0 ? "Costly Win" : "Sweet Spot"));
+        const rawQuad = q.outcome_quadrant || (q.status !== "Correct" ? (t >= 3.5 ? "Time Sink" : t < 0.75 ? "Forced Rush" : "Standard Miss") : (t >= 3.0 ? "Costly Win" : "Sweet Spot"));
+        const quad = (q.status === "Correct" && t > 0 && t < 0.35) ? "Buzzer Save" : rawQuad;
 
         qsOut.push([
           q.q,
@@ -298,7 +312,7 @@ function compileDashboard(inboxDir) {
           q.item_id,
           dom,
           qType,
-          q.sub_topic || qType,
+          normalizeSlash(q.sub_topic || qType),
           setId,
           ctx,
           q.status,
@@ -312,7 +326,7 @@ function compileDashboard(inboxDir) {
           topicShort,
           summary,
           solution,
-          q.format || "Multiple Choice",
+          normalizeFormat(q.format),
           quad,
           q.cumulative_time_debt_min != null ? round2(Number(q.cumulative_time_debt_min)) : 0
         ]);

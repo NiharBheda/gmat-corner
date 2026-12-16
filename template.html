@@ -122,29 +122,9 @@
 
     /* Option A vs Option B Variant Modifiers */
     body.opt-a .gc-kpi-big { font-family: "Plus Jakarta Sans", "Inter", sans-serif; font-size: 34px; font-weight: 700; letter-spacing: -0.04em; line-height: 1.05; }
-    body.opt-b .gc-kpi-big { font-family: "Plus Jakarta Sans", "Inter", sans-serif; font-size: 40px; font-weight: 500; letter-spacing: -0.05em; line-height: 1; }
-    body.opt-b .gc-page-h1 { font-size: 30px; font-weight: 700; letter-spacing: -0.04em; }
-
-    /* Lab Comparison Ribbon */
-    .gc-lab-bar {
-      background: color-mix(in srgb, var(--pri) 7%, var(--surface-subtle));
-      border-bottom: 1px solid var(--border);
-      font-size: 11.5px; color: var(--fg-sec);
-    }
-    .gc-lab-bar-in {
-      max-width: 1240px; margin: 0 auto; padding: 6px 32px;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-    }
-    .gc-lab-link {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 2.5px 10px; border-radius: 99px;
-      background: var(--card); border: 1px solid var(--ring);
-      color: var(--pri); font-weight: 600; text-decoration: none;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-      transition: border-color 0.14s ease, transform 0.12s ease;
-    }
-    .gc-lab-link:hover { border-color: var(--pri); }
-    .gc-lab-link:active { transform: scale(0.97); }
+    /* Option B Monumental Typographic Hierarchy */
+    .gc-kpi-big { font-family: "Plus Jakarta Sans", "Inter", sans-serif; font-size: 40px; font-weight: 500; letter-spacing: -0.05em; line-height: 1; }
+    .gc-page-h1 { font-size: 30px; font-weight: 700; letter-spacing: -0.04em; }
 
     /* Topbar */
     .gc-topbar {
@@ -178,7 +158,7 @@
       background: var(--card); border: 1px solid var(--ring);
       box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
       pointer-events: none; z-index: 0; opacity: 0;
-      transition: transform 0.26s cubic-bezier(0.32, 0.72, 0, 1), width 0.26s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.16s ease;
+      transition: transform 0.22s cubic-bezier(0.32, 0.72, 0, 1), width 0.22s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.16s ease;
     }
     .gc-tab {
       position: relative; z-index: 1; border: 1px solid transparent; background: transparent; cursor: pointer;
@@ -246,6 +226,26 @@
     .gc-verdict-line strong { color: var(--fg); font-weight: 700; }
     .gc-leaks-strip { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--fg-muted); }
 
+    /* Top 2 Actionable Fixes Strip */
+    .gc-fixes-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .gc-fix-card {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 12px 16px; border-radius: 14px;
+      background: var(--surface-subtle); border: 1px solid var(--border);
+    }
+    .gc-fix-num {
+      width: 22px; height: 22px; border-radius: 7px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 700;
+      background: var(--pri-soft); color: var(--pri);
+    }
+    .gc-fix-title { font-size: 12.5px; font-weight: 600; color: var(--fg); line-height: 1.35; }
+    .gc-fix-sub { font-size: 11.5px; color: var(--fg-muted); margin-top: 2px; line-height: 1.4; }
+    .gc-steps-row { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; font-size: 11px; color: var(--fg-muted); }
+    .gc-step-chip { padding: 1px 6px; border-radius: 5px; background: var(--surface); }
+    .gc-step-chip.next { background: var(--pri-soft); color: var(--pri); font-weight: 600; }
+    .gc-step-chip.cleared { background: var(--ok-soft); color: var(--ok); font-weight: 600; }
+
     /* Editorial Section Header */
     .gc-sec-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; padding: 0 2px; }
     .gc-sec-left { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
@@ -258,12 +258,12 @@
       position: relative; background: var(--card); border: 1px solid var(--ring);
       border-radius: 18px; padding: 20px 22px; min-width: 0;
       box-shadow: var(--shadow-card), var(--card-specular);
-      transition: border-color 0.2s ease, box-shadow 0.24s cubic-bezier(0.32, 0.72, 0, 1);
+      transition: border-color 0.2s ease, box-shadow 0.22s cubic-bezier(0.32, 0.72, 0, 1);
     }
     .gc-card::after {
       content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
       background: radial-gradient(360px circle at var(--mx, -999px) var(--my, -999px), color-mix(in srgb, var(--pri) 5.5%, transparent), transparent 64%);
-      opacity: 0; transition: opacity 0.26s ease;
+      opacity: 0; transition: opacity 0.22s ease;
     }
     .gc-card:hover::after { opacity: 1; }
     .gc-card > * { position: relative; z-index: 1; }
@@ -518,7 +518,7 @@
       padding: 9px 14px; border-radius: 11px; background: var(--tip-bg); color: var(--tip-fg);
       border: 1px solid rgba(255, 255, 255, 0.12); box-shadow: var(--shadow-pop); font-size: 12.5px; font-weight: 500;
       pointer-events: none; opacity: 0; transform: translateY(12px) scale(0.96);
-      transition: transform 0.28s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.2s ease;
+      transition: transform 0.22s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.18s ease;
     }
     .gc-toast.show { opacity: 1; transform: translateY(0) scale(1); }
 
@@ -534,9 +534,9 @@
       .gc-pulse-pill { display: none; }
     }
     @media (max-width: 820px) {
-      .gc-topbar-in, .gc-lab-bar-in { padding-left: 14px; padding-right: 14px; }
+      .gc-topbar-in { padding-left: 14px; padding-right: 14px; }
       .gc-wrap { padding: 18px 14px 40px; }
-      .gc-grid-3, .gc-grid-2, .gc-cluster-grid, .gc-bento-4 { grid-template-columns: 1fr; }
+      .gc-grid-3, .gc-grid-2, .gc-cluster-grid, .gc-bento-4, .gc-fixes-grid { grid-template-columns: 1fr; }
       .gc-lane { grid-template-columns: 1fr; gap: 6px; }
       .gc-tdiv { display: none; }
       .gc-input { min-width: 150px; flex: 1; }
@@ -567,15 +567,15 @@
 
       <div class="gc-pulse">
         <div class="gc-pulse-pill tabular-nums">
-          <span><span class="gc-pulse-k">Goal 695</span> <strong id="countdown">--d</strong></span>
+          <span><span class="gc-pulse-k">Goal 695</span> <strong id="countdown"></strong></span>
           <span class="gc-pulse-div"></span>
-          <span><span id="hdr-trend-lbl" class="gc-pulse-k">Latest / Best</span> <strong id="hdr-trend">--</strong></span>
+          <span><span id="hdr-trend-lbl" class="gc-pulse-k">Latest / Best</span> <strong id="hdr-trend"></strong></span>
           <span class="gc-pulse-div"></span>
-          <span><span class="gc-pulse-k">Closure</span> <strong id="hdr-closure">--</strong></span>
+          <span><span class="gc-pulse-k">Redrill Closure</span> <strong id="hdr-closure"></strong></span>
         </div>
         <button id="cmd-open-btn" class="gc-cmd-trigger" title="Quick Jump (Ctrl+K or /)">
           <span>Jump...</span>
-          <kbd class="gc-kbd mono">⌘K</kbd>
+          <kbd id="cmd-kbd" class="gc-kbd mono">Ctrl K</kbd>
         </button>
         <button id="theme-btn" class="gc-icon-btn" title="Toggle Dark / Light Theme" aria-label="Toggle theme"></button>
       </div>
@@ -618,8 +618,8 @@
 
   <script>
     const MOCKS = /*__COMPILED_MOCKS__*/;
-    const LAB_OPT = "B";
     const TARGET_SCORE = 695;
+    const SCORE_STEPS = [615, 655, 695];
     const SEC_TARGETS = { VR: 85, QR: 85, DI: 83 };
     const SEC_CHECKPOINTS = {
       VR: { q7: 31.0, q14: 17.0, tot: 23 },
@@ -628,11 +628,36 @@
     };
     const PAGE_SIZE = 50;
 
-    document.body.classList.add("opt-b");
+    if (Array.isArray(MOCKS) && MOCKS.length > 1) {
+      MOCKS.sort((a, b) => String(a.date || "").localeCompare(String(b.date || "")) || (a.idx - b.idx));
+    }
+
+    const isMacPlatform = typeof navigator !== "undefined" && /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent || "");
+    const kbdEl = document.getElementById("cmd-kbd");
+    if (kbdEl) kbdEl.textContent = isMacPlatform ? "⌘K" : "Ctrl K";
 
     function esc(s) {
       return String(s == null ? "" : s)
-        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
+    function fmtClock(min) {
+      const n = Number(min);
+      if (!Number.isFinite(n) || n < 0) return "0:00";
+      const totalSec = Math.round(n * 60);
+      const m = Math.floor(totalSec / 60), s = totalSec % 60;
+      return `${m}:${String(s).padStart(2, "0")}`;
+    }
+    function fmtSignedClock(min) {
+      const n = Number(min);
+      if (!Number.isFinite(n)) return "0:00";
+      if (Math.abs(n) < 0.009) return "0:00";
+      return `${n >= 0 ? "+" : "−"}${fmtClock(Math.abs(n))}`;
+    }
+    function clampMockIdx(idx, minIdx = 0) {
+      if (!MOCKS.length) return 0;
+      const n = Number(idx);
+      const safe = Number.isFinite(n) ? Math.trunc(n) : (MOCKS.length - 1);
+      return Math.min(MOCKS.length - 1, Math.max(minIdx, safe));
     }
     function redrillKey(m, r) { return `${m.id}_${r[1]}_Q${r[0]}`; }
 
@@ -706,81 +731,130 @@
         : `<svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M13.2 9.8A5.5 5.5 0 016.2 2.8a5.5 5.5 0 107 7z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
     }
 
+    let cachedAllMock = null;
     function sliceMocks(win, singleIdx = state.activeMockIdx) {
       if (!MOCKS.length) return [];
-      if (win === "single") return [MOCKS[Math.min(MOCKS.length - 1, Math.max(0, singleIdx))]];
+      if (win === "single") return [MOCKS[clampMockIdx(singleIdx, 0)]];
       if (win === "last3") return MOCKS.slice(-3);
       if (win === "last5") return MOCKS.slice(-5);
       if (win === "selected") {
-        if (singleIdx === -1) return MOCKS;
-        return [MOCKS[Math.min(MOCKS.length - 1, Math.max(0, singleIdx))]];
+        if (Number(singleIdx) === -1) return MOCKS;
+        return [MOCKS[clampMockIdx(singleIdx, 0)]];
       }
       return MOCKS;
     }
     function buildAllMocksAggregate() {
-      const n = MOCKS.length, latest = MOCKS[n - 1];
+      if (!MOCKS.length) return null;
+      if (cachedAllMock) return cachedAllMock;
+      const n = MOCKS.length, latest = MOCKS[n - 1], first = MOCKS[0];
       const sec = {};
       ["VR", "QR", "DI"].forEach(k => {
-        const list = MOCKS.map(m => m.sec[k]);
+        const list = MOCKS.map(m => m.sec[k]).filter(Boolean);
+        const ln = Math.max(1, list.length);
+        const zySum = round2Local(list.reduce((s, x) => s + x.zy, 0));
+        const timeSum = round2Local(list.reduce((s, x) => s + x.time, 0));
         sec[k] = {
-          score: Math.round(list.reduce((s, x) => s + x.score, 0) / n),
+          score: Math.round(list.reduce((s, x) => s + x.score, 0) / ln),
+          pct: n === 1 ? (list[0].pct || "") : "",
           cor: list.reduce((s, x) => s + x.cor, 0),
           tot: list.reduce((s, x) => s + x.tot, 0),
-          na: list.reduce((s, x) => s + x.na, 0),
-          zy: round2Local(list.reduce((s, x) => s + x.zy, 0)),
-          time: round2Local(list.reduce((s, x) => s + x.time, 0)),
-          par: list[0].par,
-          cut: list[0].cut,
-          edits: list.reduce((s, x) => s + x.edits, 0),
-          reviewed: list.reduce((s, x) => s + x.reviewed, 0)
+          avgTot: Math.round(list.reduce((s, x) => s + x.tot, 0) / ln),
+          na: list.reduce((s, x) => s + (x.na || 0), 0),
+          zy: round2Local(zySum / ln),
+          zyTotal: zySum,
+          time: round2Local(timeSum / ln),
+          timeTotal: timeSum,
+          par: list.reduce((s, x) => s + x.par, 0) / ln,
+          cut: list.reduce((s, x) => s + x.cut, 0) / ln,
+          edits: list.reduce((s, x) => s + (x.edits || 0), 0),
+          reviewed: list.reduce((s, x) => s + (x.reviewed || 0), 0)
         };
       });
-      const seqQs = [];
+      const seqSlots = [];
       getSectionOrder(latest).forEach(s => {
-        const len = latest.sec[s].tot;
-        for (let q = 1; q <= len; q++) {
-          const hits = MOCKS.map(m => m.qs.find(r => r[1] === s && r[0] === q)).filter(Boolean);
-          if (!hits.length) continue;
-          const avgT = round2Local(hits.reduce((a, r) => a + r[11], 0) / hits.length);
-          const avgRem = round2Local(hits.reduce((a, r) => a + r[12], 0) / hits.length);
-          const avgTpi = round2Local(hits.reduce((a, r) => a + r[13], 0) / hits.length);
-          const corCnt = hits.filter(r => r[8] === "Correct").length;
-          const status = corCnt >= Math.ceil(hits.length / 2) ? "Correct" : "Incorrect";
-          const rep = hits[hits.length - 1];
-          seqQs.push([q, s, rep[2], rep[3], rep[4], `${corCnt}/${hits.length} hits across mocks`, null, rep[7], status, rep[9], rep[10], avgT, avgRem, avgTpi, rep[14], rep[15], `Avg ${s} Q${q} (${corCnt}/${hits.length} hits)`, rep[17], rep[18], rep[19], rep[20], rep[21]]);
+        const maxQ = Math.max(...MOCKS.map(m => (m.sec[s] && m.sec[s].tot) || 0));
+        for (let q = 1; q <= maxQ; q++) {
+          const items = MOCKS.map(m => {
+            const r = m.qs.find(x => x[1] === s && x[0] === q);
+            return r ? { m, r } : null;
+          }).filter(Boolean);
+          if (!items.length) continue;
+          const avgT = round2Local(items.reduce((a, it) => a + it.r[11], 0) / items.length);
+          const avgRem = round2Local(items.reduce((a, it) => a + it.r[12], 0) / items.length);
+          const corCnt = items.filter(it => it.r[8] === "Correct").length;
+          seqSlots.push({ q, sec: s, avgT, avgRem, corCnt, n: items.length, hitRate: corCnt / items.length, items });
         }
       });
-      return {
-        id: latest.id,
+      const subMap = new Map();
+      MOCKS.forEach(m => (m.subScores || []).forEach(s => {
+        const k = `${s[1]}::${s[0]}`;
+        if (!subMap.has(k)) subMap.set(k, { label: s[0], sec: s[1], mean: s[3], grp: s[5], vals: [], pct: s[4] });
+        const g = subMap.get(k);
+        g.vals.push(s[2]); g.pct = s[4];
+      }));
+      const aggSubs = [...subMap.values()].map(g => [g.label, g.sec, Math.round(g.vals.reduce((a, b) => a + b, 0) / g.vals.length), g.mean, n === 1 ? g.pct : "", g.grp]);
+      const zyTotalAll = round2Local(MOCKS.reduce((s, m) => s + m.zy, 0));
+      const hitTotalAll = round2Local(MOCKS.reduce((s, m) => s + m.hitT, 0));
+      cachedAllMock = {
+        id: null,
         idx: "All",
         isAll: true,
-        name: `${n} mocks · ${MOCKS.map(m => m.short).join(" · ")}`,
-        short: `All Mocks (${n})`,
-        date: `${MOCKS[0].date} to ${latest.date}`,
+        count: n,
+        name: n === 1 ? `Single Mock Baseline (${first.name})` : `${n} mocks · ${MOCKS.map(m => m.short).join(" · ")}`,
+        short: n === 1 ? `Baseline (${first.short})` : `All Mocks (${n})`,
+        date: n === 1 ? first.date : `${first.date} to ${latest.date}`,
         order: latest.order,
         total: Math.round(MOCKS.reduce((s, m) => s + m.total, 0) / n),
-        pct: latest.pct,
+        pct: n === 1 ? first.pct : "",
         sum: Math.round(MOCKS.reduce((s, m) => s + m.sum, 0) / n),
-        zy: round2Local(MOCKS.reduce((s, m) => s + m.zy, 0)),
-        hitT: round2Local(MOCKS.reduce((s, m) => s + m.hitT, 0)),
+        zy: round2Local(zyTotalAll / n),
+        zyTotal: zyTotalAll,
+        hitT: round2Local(hitTotalAll / n),
+        hitTotal: hitTotalAll,
         sec,
-        qs: seqQs,
+        subScores: aggSubs,
+        seqSlots,
+        qs: [],
         allRows: MOCKS.flatMap(m => m.qs.map(r => ({ m, r })))
       };
+      return cachedAllMock;
     }
     function getOverviewMock() {
-      if (state.activeMockIdx === -1) return buildAllMocksAggregate();
-      return MOCKS[Math.min(MOCKS.length - 1, Math.max(0, state.activeMockIdx))];
+      if (!MOCKS.length) return null;
+      if (Number(state.activeMockIdx) === -1) return buildAllMocksAggregate();
+      return MOCKS[clampMockIdx(state.activeMockIdx, 0)];
     }
     function getRowsFromMocks(mockList) {
       const out = [];
       mockList.forEach(m => m.qs.forEach(r => out.push({ m, r })));
       return out;
     }
-    function totalTime(m) {
-      return m.isAll ? m.allRows.reduce((s, x) => s + x.r[11], 0) : m.qs.reduce((s, r) => s + r[11], 0);
+    function setGlobalMockScope(idxOrAll) {
+      const n = Number(idxOrAll);
+      state.activeMockIdx = Number.isFinite(n) && n === -1 ? -1 : clampMockIdx(idxOrAll, -1);
+      if (state.activeMockIdx === -1) {
+        state.overviewBottomScope = "all";
+        state.scopeWin = "all";
+        state.ledgerWin = "all";
+      } else {
+        state.overviewBottomScope = "selected";
+        state.scopeWin = "single";
+        state.scopeSingleIdx = state.activeMockIdx;
+        state.ledgerWin = "single";
+        state.ledgerSingleIdx = state.activeMockIdx;
+      }
     }
-    function zyPct(m) { const t = totalTime(m); return t ? (m.zy / t) * 100 : 0; }
+    function totalTime(m) {
+      if (!m) return 0;
+      if (m.isAll) return m.allRows.reduce((s, x) => s + x.r[11], 0);
+      return m.qs.reduce((s, r) => s + r[11], 0);
+    }
+    function zyPct(m) {
+      if (!m) return 0;
+      const t = totalTime(m);
+      const z = m.isAll ? m.zyTotal : m.zy;
+      return t ? (z / t) * 100 : 0;
+    }
     function totalNA(m) { return (m.sec.VR.na || 0) + (m.sec.QR.na || 0) + (m.sec.DI.na || 0); }
     function totalEdits(m) { return (m.sec.VR.edits || 0) + (m.sec.QR.edits || 0) + (m.sec.DI.edits || 0); }
     function earlyStats(m) {
@@ -800,6 +874,12 @@
       if (el) el.textContent = (diff > 0 ? diff : 0) + "d";
     }
     function updateHeaderStats() {
+      if (!MOCKS.length) {
+        const cl = document.getElementById("hdr-closure"), tr = document.getElementById("hdr-trend");
+        if (cl) cl.textContent = "0% (0/0)";
+        if (tr) tr.textContent = "—";
+        return;
+      }
       const seen = new Map();
       MOCKS.forEach(m => m.qs.filter(r => r[8] !== "Correct").forEach(r => {
         const key = r[2] || `${m.id}_${r[1]}_${r[0]}`;
@@ -1021,8 +1101,52 @@
       return out;
     }
 
+    function openSlotComparison(sec, qNum) {
+      const allObj = buildAllMocksAggregate();
+      if (!allObj) return;
+      const slot = allObj.seqSlots.find(x => x.sec === sec && x.q === qNum);
+      if (!slot) return;
+      activeModalRef = null;
+      const mpBtn = document.getElementById("modal-prev"), mnBtn = document.getElementById("modal-next");
+      if (mpBtn) mpBtn.disabled = true;
+      if (mnBtn) mnBtn.disabled = true;
+      const hitPct = Math.round(slot.hitRate * 100);
+      document.getElementById("modal-title").textContent = `Slot Average · ${sec} Q${qNum} (${slot.corCnt}/${slot.n} hits · ${hitPct}%)`;
+      document.getElementById("modal-body").innerHTML = `
+        <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;">
+          <div class="gc-recessed" style="padding:10px;"><div class="gc-eyebrow">Avg Time</div><div class="mono" style="font-weight:600;margin-top:4px;font-size:13.5px;">${fmtClock(slot.avgT)}</div></div>
+          <div class="gc-recessed" style="padding:10px;"><div class="gc-eyebrow">Avg Clock Left</div><div class="mono" style="font-weight:600;margin-top:4px;font-size:13.5px;">${fmtClock(slot.avgRem)}</div></div>
+          <div class="gc-recessed" style="padding:10px;"><div class="gc-eyebrow">Slot Accuracy</div><div class="mono ${hitPct >= 67 ? "c-ok" : hitPct >= 45 ? "" : "c-err"}" style="font-weight:600;margin-top:4px;font-size:13.5px;">${hitPct}% (${slot.corCnt}/${slot.n})</div></div>
+        </div>
+        <div class="gc-card-sub">GMAT Focus adapts per question — inspect an exact mock attempt below to review or mark redrill cleanly.</div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          ${slot.items.map(({ m: km, r }) => {
+            const isOk = r[8] === "Correct";
+            return `
+              <div data-mk="${km.id}" data-sec="${r[1]}" data-q="${r[0]}" class="slot-open-row gc-list-row" style="padding:11px 14px;border:1px solid var(--border);border-radius:12px;">
+                <div style="min-width:0;">
+                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                    <span class="gc-tag mono">M${km.idx} · ${esc(km.short)}</span>
+                    <span class="${isOk ? "c-ok" : "c-err"}" style="font-weight:600;font-size:12px;">${esc(r[8])}</span>
+                    <span class="mono c-muted" style="font-size:11.5px;">${fmtClock(r[11])}</span>
+                    ${r[15] ? `<span class="gc-tag gc-tag-err">${esc(r[15])}</span>` : ""}
+                  </div>
+                  <div style="font-weight:600;font-size:13px;margin-top:4px;">${esc(r[16])} <span class="c-muted" style="font-weight:400;">· ${esc(r[5])}</span></div>
+                </div>
+                <span class="gc-pill mono">Inspect →</span>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+      document.querySelectorAll(".slot-open-row").forEach(row => {
+        row.onclick = () => openForensic(row.dataset.mk, +row.dataset.q, row.dataset.sec);
+      });
+      document.getElementById("modal-backdrop").classList.add("open");
+    }
+
     function openForensic(mockIdOrIdx, qNum, sec) {
-      const m = typeof mockIdOrIdx === "number" ? MOCKS[mockIdOrIdx] : MOCKS.find(x => x.id === mockIdOrIdx) || MOCKS[0];
+      const m = typeof mockIdOrIdx === "number" ? MOCKS[clampMockIdx(mockIdOrIdx, 0)] : MOCKS.find(x => x.id === mockIdOrIdx) || MOCKS[0];
       if (!m) return;
       const r = m.qs.find(x => x[1] === sec && x[0] === qNum);
       if (!r) return;
@@ -1045,24 +1169,25 @@
           <span class="gc-tag mono">${esc(r[2])}</span>
           <span class="gc-tag">${esc(r[5])}</span>
           <span class="gc-tag">${esc(r[19] || "MC")}</span>
+          <span class="gc-tag">${esc(r[20] || "Standard")}</span>
           ${r[6] && m.sets[r[6]] ? `<span class="gc-tag">${esc(m.sets[r[6]])}</span>` : ""}
           ${r[15] ? `<span class="gc-tag gc-tag-err">${esc(r[15])}</span>` : ""}
-          ${badge(r[14])}
+          <span title="Estimated impact tier (not official GMAC IRT difficulty)">Impact ${badge(r[14])}</span>
           <span style="font-weight:600" class="${r[8] === "Correct" ? "c-ok" : "c-err"}">${esc(r[8])}</span>
         </div>
-        <div style="display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 0.85fr;gap:8px;">
+        <div style="display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 0.95fr;gap:8px;">
           <div class="gc-recessed" style="padding:10px;"><div class="gc-eyebrow">Marked → Key</div><div class="mono" style="font-weight:600;margin-top:4px;font-size:13.5px;white-space:nowrap;">${esc(r[9] || "—")} → ${esc(r[10])}</div></div>
-          <div class="gc-recessed" style="padding:10px;"><div class="gc-eyebrow">Time</div><div class="tabular-nums" style="font-weight:600;margin-top:4px;font-size:13.5px;">${r[11].toFixed(2)}m</div></div>
-          <div class="gc-recessed" style="padding:10px;"><div class="gc-eyebrow">Rem Before</div><div class="tabular-nums" style="font-weight:600;margin-top:4px;font-size:13.5px;">${r[12].toFixed(1)}m</div></div>
-          <div class="gc-recessed" style="padding:10px;"><div class="gc-eyebrow">Cum Debt</div><div class="tabular-nums ${debt > 2 ? "c-err" : "c-ok"}" style="font-weight:600;margin-top:4px;font-size:13.5px;">${debt >= 0 ? "+" : ""}${debt.toFixed(1)}m</div></div>
-          <div class="gc-recessed" style="padding:10px;"><div class="gc-eyebrow">TPI</div><div class="tabular-nums" style="font-weight:600;margin-top:4px;font-size:13.5px;">${r[13]}</div></div>
+          <div class="gc-recessed" style="padding:10px;"><div class="gc-eyebrow">Time Spent</div><div class="tabular-nums" style="font-weight:600;margin-top:4px;font-size:13.5px;">${fmtClock(r[11])}</div></div>
+          <div class="gc-recessed" style="padding:10px;"><div class="gc-eyebrow">Clock Before</div><div class="tabular-nums" style="font-weight:600;margin-top:4px;font-size:13.5px;">${fmtClock(r[12])}</div></div>
+          <div class="gc-recessed" style="padding:10px;"><div class="gc-eyebrow">Time Debt</div><div class="tabular-nums ${debt > 2 ? "c-err" : "c-ok"}" style="font-weight:600;margin-top:4px;font-size:13.5px;">${fmtSignedClock(debt)}</div></div>
+          <div class="gc-recessed" style="padding:10px;"><div class="gc-eyebrow">Pressure</div><div class="tabular-nums" style="font-weight:600;margin-top:4px;font-size:13.5px;">${r[13]}</div></div>
         </div>
         <div>
           <div class="gc-eyebrow" style="margin-bottom:6px;">Prompt Summary</div>
           <div class="gc-recessed" style="padding:14px;font-size:13px;">${esc(r[17])}</div>
         </div>
         <div>
-          <div class="gc-eyebrow" style="margin-bottom:6px;">Solution &amp; Adaptive Impact</div>
+          <div class="gc-eyebrow" style="margin-bottom:6px;">Solution &amp; Exam Impact</div>
           <div class="gc-recessed" style="padding:14px;font-size:13px;">${esc(r[18])}</div>
         </div>
         <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;border-top:1px solid var(--border);">
@@ -1144,22 +1269,33 @@
     let hoveredKey = null, hoveredBeIdx = null;
 
     function buildSectionRows(mObj, secMode) {
+      if (!mObj) return { rows: [], spans: [], debts: [], isFull: secMode === "ALL", isAll: false };
       const isFull = secMode === "ALL";
       const secOrder = isFull ? getSectionOrder(mObj) : [secMode];
       const rows = [], spans = [], debts = [];
       secOrder.forEach(s => {
-        const sRows = mObj.qs.filter(r => r[1] === s);
         const sCfg = mObj.sec[s];
         const startIdx = rows.length;
         let debt = 0;
-        sRows.forEach(r => {
-          debt += (r[11] - sCfg.par);
-          rows.push(r);
-          debts.push(debt);
-        });
-        spans.push({ sec: s, startIdx, count: sRows.length, sCfg });
+        if (mObj.isAll) {
+          const slots = mObj.seqSlots.filter(x => x.sec === s);
+          slots.forEach(slot => {
+            debt += (slot.avgT - sCfg.par);
+            rows.push({ q: slot.q, sec: s, t: slot.avgT, remBefore: slot.avgRem, hitRate: slot.hitRate, corCnt: slot.corCnt, n: slot.n, isAll: true, slot, row: null });
+            debts.push(debt);
+          });
+          spans.push({ sec: s, startIdx, count: slots.length, sCfg });
+        } else {
+          const sRows = mObj.qs.filter(r => r[1] === s);
+          sRows.forEach(r => {
+            debt += (r[11] - sCfg.par);
+            rows.push({ q: r[0], sec: s, t: r[11], remBefore: r[12], hitRate: r[8] === "Correct" ? 1 : 0, isAll: false, row: r });
+            debts.push(debt);
+          });
+          spans.push({ sec: s, startIdx, count: sRows.length, sCfg });
+        }
       });
-      return { rows, spans, debts, isFull };
+      return { rows, spans, debts, isFull, isAll: Boolean(mObj.isAll) };
     }
 
     /* Chart 1: Trajectory */
@@ -1278,7 +1414,7 @@
       const { rows, spans, debts, isFull } = buildSectionRows(mObj, state.ekgSec);
       if (!rows.length) return;
 
-      const padL = 40, padR = 76, padT = 26, padB = 28, cw = w - padL - padR, ch = h - padT - padB;
+      const padL = 44, padR = 80, padT = 26, padB = 28, cw = w - padL - padR, ch = h - padT - padB;
       const maxT = 6.5, slotW = cw / rows.length;
       const barW = isFull ? Math.max(4, Math.min(10, slotW * 0.54)) : Math.max(9, Math.min(16, slotW * 0.5));
 
@@ -1304,7 +1440,7 @@
         const y = Math.round(padT + ch * (1 - v / maxT)) + 0.5;
         ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + cw, y); ctx.stroke();
         ctx.fillStyle = T.muted; ctx.font = `500 10.5px ${FONT_MONO}`; ctx.textAlign = "right";
-        ctx.fillText(v + "m", padL - 8, y + 3.5);
+        ctx.fillText(fmtClock(v), padL - 8, y + 3.5);
       });
 
       const zeroY = Math.round(padT + ch * 0.5) + 0.5;
@@ -1320,32 +1456,34 @@
 
       const maxD = Math.max(8, ...debts.map(d => Math.abs(d)));
       ekgHitBoxes = [];
-      rows.forEach((r, i) => {
-        const sp = spans.find(s => s.sec === r[1]);
-        const isHov = hoveredKey === `${r[1]}_${r[0]}`;
+      rows.forEach((it, i) => {
+        const sp = spans.find(s => s.sec === it.sec);
+        const isHov = hoveredKey === `${it.sec}_${it.q}`;
         if (isHov) { ctx.fillStyle = T.isDark ? "rgba(255,255,255,0.045)" : "rgba(52,84,180,0.05)"; ctx.fillRect(padL + i * slotW, padT, slotW, ch); }
         const x = padL + i * slotW + (slotW - barW) / 2;
-        const barH = Math.max(4, Math.min(ch, (r[11] / maxT) * ch));
+        const barH = Math.max(4, Math.min(ch, (it.t / maxT) * ch));
         const y = padT + ch - barH;
-        const col = r[8] !== "Correct" ? T.miss : (r[11] >= 3.0 ? T.warn : T.ok);
+        const col = it.isAll
+          ? (it.hitRate >= 0.75 ? (it.t >= 3.0 ? T.warn : T.ok) : it.hitRate >= 0.45 ? T.warn : T.miss)
+          : (it.hitRate < 1 ? T.miss : (it.t >= 3.0 ? T.warn : T.ok));
         const rad = Math.min(4, barW / 2, barH / 2);
         ctx.save(); ctx.globalAlpha = isHov ? 1 : 0.88; ctx.fillStyle = col;
         ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, y, barW, barH, [rad, rad, 2, 2]); else ctx.fillRect(x, y, barW, barH); ctx.fill(); ctx.restore();
         if (isHov) { ctx.strokeStyle = T.fg; ctx.lineWidth = 1.4; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, y, barW, barH, [rad, rad, 2, 2]); else ctx.rect(x, y, barW, barH); ctx.stroke(); }
 
         if (isFull) {
-          const isLastSec = r[1] === spans[spans.length - 1].sec;
-          const isTick = r[0] === 1 || r[0] === 7 || r[0] === 14 || (isLastSec && r[0] === sp.count);
-          if (isTick && (slotW >= 9 || r[0] === 1 || (isLastSec && r[0] === sp.count))) {
-            ctx.fillStyle = r[0] === 1 ? T.fg : T.muted;
-            ctx.font = r[0] === 1 ? `600 10.5px ${FONT_MONO}` : `500 10.5px ${FONT_MONO}`; ctx.textAlign = "center";
-            ctx.fillText(r[0] === 1 ? `${r[1]} Q1` : `Q${r[0]}`, x + barW / 2, h - 7);
+          const isLastSec = it.sec === spans[spans.length - 1].sec;
+          const isTick = it.q === 1 || it.q === 7 || it.q === 14 || (isLastSec && it.q === sp.count);
+          if (isTick && (slotW >= 9 || it.q === 1 || (isLastSec && it.q === sp.count))) {
+            ctx.fillStyle = it.q === 1 ? T.fg : T.muted;
+            ctx.font = it.q === 1 ? `600 10.5px ${FONT_MONO}` : `500 10.5px ${FONT_MONO}`; ctx.textAlign = "center";
+            ctx.fillText(it.q === 1 ? `${it.sec} Q1` : `Q${it.q}`, x + barW / 2, h - 7);
           }
-        } else if (i === 0 || (r[0] % (w < 540 ? 4 : 2) === 0)) {
+        } else if (i === 0 || (it.q % (w < 540 ? 4 : 2) === 0)) {
           ctx.fillStyle = T.muted; ctx.font = `500 10.5px ${FONT_MONO}`; ctx.textAlign = "center";
-          ctx.fillText("Q" + r[0], x + barW / 2, h - 7);
+          ctx.fillText("Q" + it.q, x + barW / 2, h - 7);
         }
-        ekgHitBoxes.push({ x: padL + i * slotW, y: padT, w: slotW, h: ch, q: r[0], sec: r[1], row: r, debt: debts[i], cx: x + barW / 2 });
+        ekgHitBoxes.push({ x: padL + i * slotW, y: padT, w: slotW, h: ch, q: it.q, sec: it.sec, item: it, row: it.row, debt: debts[i], cx: x + barW / 2 });
       });
 
       if (isFull) spans.slice(1).forEach(sp => {
@@ -1365,19 +1503,19 @@
       });
       ctx.globalAlpha = 1;
       pts.forEach((p, idx) => {
-        if (!p || hoveredKey !== `${rows[idx][1]}_${rows[idx][0]}`) return;
+        if (!p || hoveredKey !== `${rows[idx].sec}_${rows[idx].q}`) return;
         ctx.fillStyle = T.card; ctx.beginPath(); ctx.arc(p.x, p.y, 4.4, 0, Math.PI * 2); ctx.fill(); ctx.lineWidth = 2.2; ctx.strokeStyle = T.pri; ctx.stroke();
       });
 
       const lastSpan = spans[spans.length - 1];
       ctx.textAlign = "left"; ctx.font = `500 10.5px ${FONT_MONO}`; ctx.fillStyle = T.muted;
-      ctx.fillText(`+${Math.round(maxD)}m`, padL + cw + 8, padT + 10);
-      ctx.fillText("0m par", padL + cw + 8, zeroY + 4);
-      ctx.fillText(`-${Math.round(maxD)}m`, padL + cw + 8, padT + ch - 2);
-      drawCanvasPill(ctx, `Bail ${lastSpan.sCfg.cut}m`, padL + cw + 8, padT + ch * (1 - lastSpan.sCfg.cut / maxT), T.err, T.isDark ? "rgba(224,114,125,0.18)" : "rgba(180,60,73,0.10)");
+      ctx.fillText(`+${fmtClock(Math.round(maxD))}`, padL + cw + 8, padT + 10);
+      ctx.fillText("0:00 par", padL + cw + 8, zeroY + 4);
+      ctx.fillText(`-${fmtClock(Math.round(maxD))}`, padL + cw + 8, padT + ch - 2);
+      drawCanvasPill(ctx, `Bail ${fmtClock(lastSpan.sCfg.cut)}`, padL + cw + 8, padT + ch * (1 - lastSpan.sCfg.cut / maxT), T.err, T.isDark ? "rgba(224,114,125,0.18)" : "rgba(180,60,73,0.10)");
     }
 
-    /* NEW CUSTOM CHART 1: Clock Oxygen Burndown vs Ideal Q7/Q14 Checkpoints */
+    /* Custom Chart: Time Left vs Ideal Checkpoints */
     function drawBurndown() {
       const c = document.getElementById("burnCanvas");
       if (!c || !MOCKS.length) return;
@@ -1393,7 +1531,7 @@
       const { rows, spans, isFull } = buildSectionRows(mObj, state.ekgSec);
       if (!rows.length) return;
 
-      const padL = 40, padR = 54, padT = 26, padB = 28, cw = w - padL - padR, ch = h - padT - padB;
+      const padL = 44, padR = 54, padT = 26, padB = 28, cw = w - padL - padR, ch = h - padT - padB;
       const slotW = cw / rows.length;
       const yOf = rem => padT + ch * (1 - Math.max(0, Math.min(45, rem)) / 45);
       const idealRem = (sec, q) => {
@@ -1409,7 +1547,7 @@
         const y = Math.round(yOf(v)) + 0.5;
         ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + cw, y); ctx.stroke();
         ctx.fillStyle = T.muted; ctx.font = `500 10.5px ${FONT_MONO}`; ctx.textAlign = "right";
-        ctx.fillText(v + "m", padL - 8, y + 3.5);
+        ctx.fillText(fmtClock(v), padL - 8, y + 3.5);
       });
 
       burnHitBoxes = [];
@@ -1422,17 +1560,16 @@
         }
         const actPts = [], idPts = [];
         for (let k = 0; k < sp.count; k++) {
-          const i = sp.startIdx + k, r = rows[i];
-          const remAfter = Math.max(0, r[12] - r[11]);
-          const idV = idealRem(sp.sec, r[0]);
+          const i = sp.startIdx + k, it = rows[i];
+          const remAfter = Math.max(0, it.remBefore - it.t);
+          const idV = idealRem(sp.sec, it.q);
           const x = padL + i * slotW + slotW / 2;
-          const pA = { x, y: yOf(remAfter), rem: remAfter, id: idV, r };
+          const pA = { x, y: yOf(remAfter), rem: remAfter, id: idV, it };
           const pI = { x, y: yOf(idV) };
           actPts.push(pA); idPts.push(pI);
-          burnHitBoxes.push({ x: padL + i * slotW, w: slotW, cx: x, cy: pA.y, q: r[0], sec: r[1], row: r, remAfter, idV });
+          burnHitBoxes.push({ x: padL + i * slotW, w: slotW, cx: x, cy: pA.y, q: it.q, sec: it.sec, item: it, row: it.row, remAfter, idV });
         }
 
-        // Fill surplus (emerald) vs deficit (crimson) between actual clock & ideal checkpoint curve
         for (let k = 0; k < actPts.length - 1; k++) {
           const a0 = actPts[k], a1 = actPts[k + 1], b0 = idPts[k], b1 = idPts[k + 1];
           const midAhead = ((a0.rem - a0.id) + (a1.rem - a1.id)) >= 0;
@@ -1442,18 +1579,15 @@
           ctx.restore();
         }
 
-        // Ideal Checkpoint Slope
         ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = T.muted; ctx.lineWidth = 1.4;
         ctx.beginPath(); strokeSmooth(ctx, idPts); ctx.stroke(); ctx.restore();
 
-        // Actual Oxygen Slope
         ctx.save(); ctx.strokeStyle = T.pri; ctx.lineWidth = 2.1; ctx.lineJoin = "round"; ctx.lineCap = "round";
         ctx.beginPath(); strokeSmooth(ctx, actPts); ctx.stroke(); ctx.restore();
 
-        // Pin Q7 & Q14 markers + hover dot
         actPts.forEach(p => {
-          const isHov = hoveredKey === `${p.r[1]}_${p.r[0]}`;
-          const isCp = p.r[0] === 7 || p.r[0] === 14;
+          const isHov = hoveredKey === `${p.it.sec}_${p.it.q}`;
+          const isCp = p.it.q === 7 || p.it.q === 14;
           if (isHov) {
             ctx.save(); ctx.setLineDash([2, 3]); ctx.strokeStyle = T.brd;
             ctx.beginPath(); ctx.moveTo(p.x, padT); ctx.lineTo(p.x, padT + ch); ctx.stroke(); ctx.restore();
@@ -1465,7 +1599,7 @@
             ctx.fillStyle = T.card; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = col; ctx.stroke();
             if (isCp && !isFull) {
               ctx.fillStyle = col; ctx.font = `600 10px ${FONT_MONO}`; ctx.textAlign = "center";
-              ctx.fillText(`Q${p.r[0]} ${delta >= 0 ? "+" : ""}${delta.toFixed(1)}m`, p.x, Math.max(padT + 10, p.y - 10));
+              ctx.fillText(`Q${p.it.q} ${fmtSignedClock(delta)}`, p.x, Math.max(padT + 10, p.y - 10));
             }
           }
         });
@@ -1476,18 +1610,18 @@
         ctx.save(); ctx.strokeStyle = T.brd; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(dx, padT); ctx.lineTo(dx, padT + ch); ctx.stroke(); ctx.restore();
       });
 
-      rows.forEach((r, i) => {
-        const sp = spans.find(s => s.sec === r[1]);
+      rows.forEach((it, i) => {
+        const sp = spans.find(s => s.sec === it.sec);
         const cx = padL + i * slotW + slotW / 2;
         if (isFull) {
-          const isLastSec = r[1] === spans[spans.length - 1].sec;
-          if (r[0] === 1 || (isLastSec && r[0] === sp.count)) {
-            ctx.fillStyle = r[0] === 1 ? T.fg : T.muted; ctx.font = `600 10.5px ${FONT_MONO}`; ctx.textAlign = "center";
-            ctx.fillText(r[0] === 1 ? `${r[1]} Q1` : `Q${r[0]}`, cx, h - 7);
+          const isLastSec = it.sec === spans[spans.length - 1].sec;
+          if (it.q === 1 || (isLastSec && it.q === sp.count)) {
+            ctx.fillStyle = it.q === 1 ? T.fg : T.muted; ctx.font = `600 10.5px ${FONT_MONO}`; ctx.textAlign = "center";
+            ctx.fillText(it.q === 1 ? `${it.sec} Q1` : `Q${it.q}`, cx, h - 7);
           }
-        } else if (i === 0 || (r[0] % 3 === 0)) {
+        } else if (i === 0 || (it.q % 3 === 0)) {
           ctx.fillStyle = T.muted; ctx.font = `500 10.5px ${FONT_MONO}`; ctx.textAlign = "center";
-          ctx.fillText("Q" + r[0], cx, h - 7);
+          ctx.fillText("Q" + it.q, cx, h - 7);
         }
       });
       ctx.font = `600 10px ${FONT_SANS}`; ctx.textAlign = "left";
@@ -1532,7 +1666,7 @@
         const x = Math.round(xOf(v)) + 0.5;
         ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, padT + ch); ctx.stroke();
         ctx.fillStyle = T.muted; ctx.font = `500 10px ${FONT_MONO}`; ctx.textAlign = "center";
-        ctx.fillText(v.toFixed(1) + "m", x, h - 8);
+        ctx.fillText(fmtClock(v), x, h - 8);
       });
       [-1, 0, 1, 2, 3].filter(v => v >= minY && v <= maxY).forEach(v => {
         const y = Math.round(yOf(v)) + 0.5;
@@ -1549,10 +1683,10 @@
       ctx.restore();
 
       ctx.font = `600 9.5px ${FONT_SANS}`;
-      ctx.fillStyle = T.muted; ctx.textAlign = "left"; ctx.fillText("FORCED RUSH / HIGH TPI", padL + 6, padT + 12);
+      ctx.fillStyle = T.muted; ctx.textAlign = "left"; ctx.fillText("FORCED RUSH / HIGH PRESSURE", padL + 6, padT + 12);
       ctx.fillStyle = T.ok; ctx.fillText("SWEET SPOT", padL + 6, padT + ch - 8);
       ctx.fillStyle = T.err; ctx.textAlign = "right"; ctx.fillText("PANIC SINK", padL + cw - 6, padT + 12);
-      ctx.fillStyle = T.warn; ctx.fillText(`BAIL >${bailCut}m`, padL + cw - 6, padT + ch - 8);
+      ctx.fillStyle = T.warn; ctx.fillText(`BAIL >${fmtClock(bailCut)}`, padL + cw - 6, padT + ch - 8);
 
       scatHitPts = [];
       wrappedRows.forEach(({ m: km, r }) => {
@@ -1601,14 +1735,14 @@
           const x = Math.round(xOf(v)) + 0.5;
           ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, padT + ch); ctx.stroke();
           ctx.fillStyle = T.muted; ctx.font = `500 10px ${FONT_MONO}`; ctx.textAlign = "center";
-          ctx.fillText(v + "m", x, h - 8);
+          ctx.fillText(fmtClock(v), x, h - 8);
         });
         ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = T.err; ctx.globalAlpha = 0.5;
         ctx.beginPath(); ctx.moveTo(Math.round(xOf(2.5)) + 0.5, padT); ctx.lineTo(Math.round(xOf(2.5)) + 0.5, padT + ch); ctx.stroke(); ctx.restore();
         ctx.font = `600 10px ${FONT_SANS}`; ctx.textAlign = "right";
         ctx.fillStyle = T.ok; ctx.fillText("Hits", padL - 8, hitMid + 3);
         ctx.fillStyle = T.err; ctx.fillText("Miss/NA", padL - 8, missMid + 3);
-        ctx.fillStyle = T.err; ctx.textAlign = "center"; ctx.fillText("Bail 2.5m", xOf(2.5), padT - 7);
+        ctx.fillStyle = T.err; ctx.textAlign = "center"; ctx.fillText("Bail 2:30", xOf(2.5), padT - 7);
 
         const placeBand = (items, baseY, colFn) => {
           const placed = [];
@@ -1678,11 +1812,11 @@
     /* ======================== DIAGNOSTIC HELPERS & WHAT-IF ENGINE ======================== */
     function computeBreakeven(rows) {
       const bins = [
-        { label: "<0.75m (Rush)", check: t => t < 0.75, hits: 0, tot: 0 },
-        { label: "0.75–1.5m (Fast)", check: t => t >= 0.75 && t < 1.5, hits: 0, tot: 0 },
-        { label: "1.5–2.5m (Par)", check: t => t >= 1.5 && t < 2.5, hits: 0, tot: 0 },
-        { label: "2.5–3.5m (Slow)", check: t => t >= 2.5 && t < 3.5, hits: 0, tot: 0 },
-        { label: ">=3.5m (Sink)", check: t => t >= 3.5, hits: 0, tot: 0 }
+        { label: "<0:45 (Rush)", check: t => t < 0.75, hits: 0, tot: 0 },
+        { label: "0:45–1:30 (Fast)", check: t => t >= 0.75 && t < 1.5, hits: 0, tot: 0 },
+        { label: "1:30–2:30 (Par)", check: t => t >= 1.5 && t < 2.5, hits: 0, tot: 0 },
+        { label: "2:30–3:30 (Slow)", check: t => t >= 2.5 && t < 3.5, hits: 0, tot: 0 },
+        { label: ">=3:30 (Sink)", check: t => t >= 3.5, hits: 0, tot: 0 }
       ];
       rows.forEach(({ r }) => { const b = bins.find(x => x.check(r[11])); if (b) { b.tot++; if (r[8] === "Correct") b.hits++; } });
       return bins.map(b => ({ label: b.label, hits: b.hits, tot: b.tot, pct: b.tot ? Math.round((b.hits / b.tot) * 1000) / 10 : 0 }));
@@ -1720,10 +1854,10 @@
       const accLeak = pool.filter(r => r[8] !== "Correct" && r[11] >= 0.75 && r[11] < 3.5).length;
       const selLeak = pool.filter(r => r[11] >= 3.0).length;
       const pivotTxt = topSink && topSink[11] >= 3.5
-        ? `${topSink[1]} Q${topSink[0]} stalled ${topSink[11].toFixed(1)}m (${rushCnt} rushed misses)`
+        ? `${topSink[1]} Q${topSink[0]} stalled ${fmtClock(topSink[11])} (${rushCnt} rushed misses)`
         : `Wasted time was ${zyPct(m).toFixed(1)}%`;
       const lead = m.isAll
-        ? `<strong>All ${MOCKS.length} Mocks (Avg ${m.total})</strong> · latest <strong>${MOCKS[MOCKS.length - 1].total}</strong>`
+        ? `<strong>${esc(m.short)} (Avg ${m.total})</strong> · latest <strong>${MOCKS[MOCKS.length - 1].total}</strong>`
         : dTot !== null
           ? `<strong>${esc(m.short)} (${m.total})</strong> moved <span class="${dTot >= 0 ? "c-ok" : "c-err"}">${dTot >= 0 ? "+" : ""}${dTot} pts</span>`
           : `<strong>${esc(m.short)}</strong> opened at <strong>${m.total}</strong>`;
@@ -1733,11 +1867,49 @@
             ${lead} — <span class="font-serif-em ${dTot !== null && dTot < 0 ? "gc-pivot-err" : "gc-pivot"}">${esc(pivotTxt)}</span>
           </div>
           <div class="gc-leaks-strip mono">
-            <span title="Mid-pace concept/slip misses (0.75-3.49m)">Accuracy leaks <strong>${accLeak}</strong></span>
+            <span title="Mid-pace concept/slip misses (0:45-3:29)">Accuracy leaks <strong>${accLeak}</strong></span>
             <span class="gc-pulse-div"></span>
-            <span title="Questions exceeding 3.0m (sunk cost or costly win)">Selection leaks <strong>${selLeak}</strong></span>
+            <span title="Questions exceeding 3:00 (time sink or slow hit)">Selection leaks <strong>${selLeak}</strong></span>
             <span class="gc-pulse-div"></span>
             <span title="Forced sub-45s guesses or NA timeouts">Rush / NA <strong>${rushCnt}</strong></span>
+          </div>
+        </div>
+      `;
+    }
+
+    function buildTopFixesHtml(m) {
+      if (!m) return "";
+      const wf = computeWhatIfBailout(m, "strict");
+      const bailLabel = m.isAll ? `across ${MOCKS.length} mocks` : `on M${m.idx}`;
+      const subSource = m.subScores || [];
+      const weakSubs = [...subSource]
+        .filter(s => s[2] < s[3])
+        .sort((a, b) => (a[2] - a[3]) - (b[2] - b[3]))
+        .slice(0, 2);
+      const fix1Sub = wf.clipped.length
+        ? `Capping ${wf.clipped.length} over-par items reclaims ${fmtClock(wf.savedMin)} ${bailLabel} and prevents ~${wf.rescued} rushed misses.`
+        : `Timing stayed inside cutoffs ${bailLabel}. Keep early Q1–7 pacing steady.`;
+      const fix2Title = weakSubs.length
+        ? `Drill ${weakSubs.map(s => `${s[1]} ${s[0]} (${s[2]}${s[4] ? ` · ${s[4]}` : ""})`).join(" + ")}`
+        : "Maintain Sub-Score Balance Above 5-Yr Mean";
+      const fix2Sub = weakSubs.length
+        ? "Lowest skill gaps vs 5-yr mean — closing these unlocks your next milestone jump."
+        : "All 20 sub-scores sit at or above the 5-year mean.";
+      return `
+        <div class="gc-fixes-grid">
+          <div class="gc-fix-card">
+            <span class="gc-fix-num mono">1</span>
+            <div style="min-width:0;">
+              <div class="gc-fix-title">Hard-Bail Over-Par Questions (Reclaim ${fmtClock(wf.savedMin)})</div>
+              <div class="gc-fix-sub">${esc(fix1Sub)}</div>
+            </div>
+          </div>
+          <div class="gc-fix-card">
+            <span class="gc-fix-num mono">2</span>
+            <div style="min-width:0;">
+              <div class="gc-fix-title">${esc(fix2Title)}</div>
+              <div class="gc-fix-sub">${esc(fix2Sub)}</div>
+            </div>
           </div>
         </div>
       `;
@@ -1748,6 +1920,21 @@
       return `
         <div class="gc-streak-wrap">
           ${secs.map(sec => {
+            if (m.isAll) {
+              const slots = m.seqSlots.filter(x => x.sec === sec).sort((a, b) => a.q - b.q);
+              return `
+                <div class="gc-streak-sec">
+                  <span class="gc-eyebrow mono" style="font-size:10px;color:var(--fg-sec);">${sec}</span>
+                  <div class="gc-streak-bars">
+                    ${slots.map(sl => {
+                      const cls = sl.hitRate >= 0.75 ? (sl.avgT >= 3.0 ? "gc-sb-warn" : "gc-sb-ok") : sl.hitRate >= 0.45 ? "gc-sb-warn" : "gc-sb-err";
+                      const sp = (sl.q === 7 || sl.q === 14) ? " qsplit" : "";
+                      return `<button type="button" data-all="1" data-sec="${sl.sec}" data-q="${sl.q}" class="sb-btn gc-sb ${cls}${sp}" title="${sl.sec} Q${sl.q} · ${sl.corCnt}/${sl.n} hits · Avg ${fmtClock(sl.avgT)}"></button>`;
+                    }).join("")}
+                  </div>
+                </div>
+              `;
+            }
             const sq = m.qs.filter(r => r[1] === sec).sort((a, b) => a[0] - b[0]);
             return `
               <div class="gc-streak-sec">
@@ -1756,7 +1943,7 @@
                   ${sq.map(r => {
                     const cls = r[8] === "Not Answered" ? "gc-sb-na" : r[8] !== "Correct" ? "gc-sb-err" : (r[11] >= 3.0 ? "gc-sb-warn" : "gc-sb-ok");
                     const sp = (r[0] === 7 || r[0] === 14) ? " qsplit" : "";
-                    return `<button type="button" data-mk="${m.id}" data-sec="${r[1]}" data-q="${r[0]}" class="sb-btn gc-sb ${cls}${sp}" title="M${m.idx} ${r[1]} Q${r[0]} · ${r[8]} · ${r[11].toFixed(2)}m"></button>`;
+                    return `<button type="button" data-mk="${m.id}" data-sec="${r[1]}" data-q="${r[0]}" class="sb-btn gc-sb ${cls}${sp}" title="M${m.idx} ${r[1]} Q${r[0]} · ${r[8]} · ${fmtClock(r[11])}"></button>`;
                   }).join("")}
                 </div>
               </div>
@@ -1775,7 +1962,7 @@
             <div class="gc-card-head" style="margin-bottom:10px;">
               <div>
                 <h3 class="gc-card-title">Bailout Simulator</h3>
-                <div class="gc-card-sub">Minutes saved by strict cutoffs on ${m.isAll ? `All ${MOCKS.length} Mocks` : `M${m.idx}`}</div>
+                <div class="gc-card-sub">Time saved by strict cutoffs on ${m.isAll ? `All ${MOCKS.length} Mocks` : `M${m.idx}`}</div>
               </div>
               <div class="gc-seg">
                 ${[["actual","Actual"],["330","3:30"],["strict","Cutoffs"],["215","2:15"]].map(([k, lbl]) => `
@@ -1784,7 +1971,7 @@
               </div>
             </div>
             <div style="display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;padding:6px 0 10px;">
-              <span class="font-disp c-pri tabular-nums" style="font-size:28px;font-weight:700;letter-spacing:-0.03em;">+${res.savedMin}m</span>
+              <span class="font-disp c-pri tabular-nums" style="font-size:28px;font-weight:700;letter-spacing:-0.03em;">+${fmtClock(res.savedMin)}</span>
               <span class="gc-verdict-line" style="font-size:13.5px;">reclaimed across <strong>${res.clipped.length}</strong> over-par Qs → rescues ~<strong>${res.rescued}</strong> of ${res.forcedCnt} forced rushes</span>
             </div>
           </div>
@@ -1795,7 +1982,7 @@
                   <span class="gc-tag mono">${m.isAll ? `M${km.idx} ` : ""}${r[1]} Q${r[0]}</span>
                   <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500;">${esc(r[16])}</span>
                 </span>
-                <span class="mono c-pri" style="font-weight:600;white-space:nowrap;">${r[11].toFixed(1)}m → ${cap.toFixed(1)}m (+${saved.toFixed(1)}m)</span>
+                <span class="mono c-pri" style="font-weight:600;white-space:nowrap;">${fmtClock(r[11])} → ${fmtClock(cap)} (+${fmtClock(saved)})</span>
               </div>
             `).join("") : `<div class="c-muted" style="padding:12px 0;">Zero questions exceeded threshold.</div>`}
           </div>
@@ -1826,6 +2013,9 @@
 
     function renderOverview() {
       const m = getOverviewMock();
+      if (!m) {
+        return `<section class="gc-card"><h2 class="gc-page-h1">No Mock Data Loaded</h2><p class="gc-page-sub">Add GMAT mock JSON files into your Obsidian _inbox folder and rebuild.</p></section>`;
+      }
       const prev = !m.isAll && state.activeMockIdx > 0 ? MOCKS[state.activeMockIdx - 1] : null;
       const latest = MOCKS[MOCKS.length - 1];
       const bestScore = MOCKS.reduce((mx, x) => Math.max(mx, x.total), 0);
@@ -1846,6 +2036,13 @@
       const sinkCnt = allPoolQs.filter(r => r[8] !== "Correct" && r[11] >= 3.5).length;
       const rushCnt = allPoolQs.filter(r => r[8] !== "Correct" && r[11] < 0.75).length;
 
+      const nextStep = SCORE_STEPS.find(s => s > m.total) || TARGET_SCORE;
+      const milestoneStrip = `
+        <div class="gc-steps-row mono">
+          ${SCORE_STEPS.map(s => `<span class="gc-step-chip ${m.total >= s ? "cleared" : s === nextStep ? "next" : ""}">${s === nextStep ? `Next ${s}` : s}</span>`).join("<span>→</span>")}
+        </div>
+      `;
+
       const secList = ["VR", "QR", "DI"].map(k => {
         const curS = m.sec[k].score, tgt = SEC_TARGETS[k], prevS = prev ? prev.sec[k].score : null;
         const delta = prevS !== null ? curS - prevS : null;
@@ -1860,17 +2057,17 @@
       const kpiRow = `
         <section class="gc-bento-4">
           <div class="gc-card gc-kpi-card">
-            <div class="gc-kpi-head"><span class="gc-eyebrow">${m.isAll ? "Average Score" : "Composite Score"}</span><span class="gc-pill mono">${m.isAll ? `${MOCKS.length} mocks` : `${esc(m.pct)} %ile`}</span></div>
+            <div class="gc-kpi-head"><span class="gc-eyebrow">${m.isAll ? "Average Score" : "Composite Score"}</span><span class="gc-pill mono">${m.isAll ? `${MOCKS.length} ${MOCKS.length === 1 ? "mock" : "mocks"}` : `${esc(m.pct)} %ile`}</span></div>
             <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
               <div>
                 <div id="kpi-score-val" class="gc-kpi-big tabular-nums">${m.total}</div>
                 ${m.isAll
-                  ? `<span class="gc-pill mono" style="margin-top:6px;">Latest ${latest.total}</span>`
+                  ? `<span class="gc-pill mono" style="margin-top:6px;">Latest ${latest.total} · Best ${bestScore}</span>`
                   : (dTot !== null ? `<span class="gc-pill ${dTot >= 0 ? "gc-pill-ok" : "gc-pill-err"} mono" style="margin-top:6px;">${dTot >= 0 ? "+" : "−"}${Math.abs(dTot)} vs M${prev.idx}</span>` : "")}
               </div>
               ${renderScoreArcSvg(m.total, TARGET_SCORE)}
             </div>
-            <div class="gc-kpi-foot">Best ${bestScore} · Target ${TARGET_SCORE}</div>
+            ${milestoneStrip}
           </div>
 
           <div class="gc-card gc-kpi-card">
@@ -1895,11 +2092,11 @@
             <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
               <div>
                 <div id="kpi-zy-val" class="gc-kpi-big tabular-nums ${curZyPct <= 25 ? "c-ok" : "c-err"}">${curZyPct.toFixed(1)}%</div>
-                <div class="c-muted mono" style="font-size:11.5px;margin-top:6px;">${m.zy.toFixed(1)}m unrecovered</div>
+                <div class="c-muted mono" style="font-size:11.5px;margin-top:6px;">${m.isAll ? `Avg ${fmtClock(m.zy)}/mock` : `${fmtClock(m.zy)} unrecovered`}</div>
               </div>
               ${renderDonutSvg(curZyPct)}
             </div>
-            <div class="gc-kpi-foot">${prevZyPct !== null ? `M${prev.idx} was ${prevZyPct.toFixed(1)}%` : "Miss + blank time share"}</div>
+            <div class="gc-kpi-foot">${m.isAll ? `${fmtClock(m.zyTotal)} total across ${MOCKS.length} mocks` : (prevZyPct !== null ? `M${prev.idx} was ${prevZyPct.toFixed(1)}%` : "Miss + blank time share")}</div>
           </div>
 
           <div class="gc-card gc-kpi-card">
@@ -1949,7 +2146,7 @@
       const cwCardHtml = `
         <section class="gc-card" style="display:flex;flex-direction:column;">
           <div class="gc-card-head">
-            <div><h3 class="gc-card-title">Slow Hits (&gt;=3.0m)</h3><div class="gc-card-sub">Correct answers that still drained your remaining time</div></div>
+            <div><h3 class="gc-card-title">Slow Hits (&gt;=3:00)</h3><div class="gc-card-sub">Correct answers that still drained your remaining time</div></div>
             <span class="gc-pill mono">${costlyWins.length} hits</span>
           </div>
           <div class="gc-list gc-glide-box" style="max-height:175px;">
@@ -1959,136 +2156,80 @@
                   <span class="gc-tag mono" style="flex-shrink:0;">M${km.idx} ${r[1]} Q${r[0]}</span>
                   <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500;">${esc(r[16])}</span>
                 </span>
-                <span class="gc-pill gc-pill-warn mono">${r[11].toFixed(2)}m</span>
+                <span class="gc-pill gc-pill-warn mono">${fmtClock(r[11])}</span>
               </div>
-            `).join("") : `<div class="c-muted" style="padding:18px 0;">Zero &gt;=3.0m hits in this scope.</div>`}
+            `).join("") : `<div class="c-muted" style="padding:18px 0;">Zero &gt;=3:00 hits in this scope.</div>`}
           </div>
           <div class="gc-kpi-foot" style="margin-top:auto;padding-top:10px;">Top ${Math.min(5, costlyWins.length)} of ${costlyWins.length} shown · scroll or click row</div>
         </section>
       `;
 
-      if (LAB_OPT === "B") {
-        // OPTION B: Expanded Simultaneous Multi-Chart Overview
-        const lanes = renderStimulusLanes(m.isAll ? MOCKS : [m]).slice(0, m.isAll ? 6 : 4);
-        const mTag = m.isAll ? `All ${MOCKS.length} Mocks` : `M${m.idx}`;
-        const seqTag = state.ekgSec === "ALL" ? (m.isAll ? `Avg 64 Qs · ${mTag}` : `64 Qs · ${mTag}`) : `${state.ekgSec} · ${mTag}`;
-        return `
-          <section class="gc-page-hero">
-            <div>
-              <h2 class="gc-page-h1">${esc(m.short)} Diagnostic Canvas</h2>
-              <p class="gc-page-sub">${esc(m.name)} · ${esc(m.date)} · ${esc(m.order)}</p>
-            </div>
-            <div class="gc-tgroup">${renderMockStepper("top", state.activeMockIdx, true)}</div>
-          </section>
-          ${buildVerdictHtml(m, prev)}
-          ${kpiRow}
-
-          <section class="gc-band">
-            ${sectionHeader("How did you spend your time?", seqTag, `
-              <div class="gc-seg">${["ALL","VR","QR","DI"].map(s => `<button data-es="${s}" class="es-btn gc-seg-btn ${state.ekgSec === s ? "active" : ""}">${s}</button>`).join("")}</div>
-            `, m.isAll ? "Average time per question beside average time left" : "Time per question beside time left on the clock")}
-            <div class="gc-card" style="padding-bottom:16px;">
-              ${renderStreakBarcode(m)}
-              <div class="gc-bento-58">
-                <div class="gc-chart-wrap"><canvas id="ekgCanvas"></canvas><div id="ekgTooltip" class="gc-tooltip"></div></div>
-                <div class="gc-chart-wrap"><canvas id="burnCanvas"></canvas><div id="burnTooltip" class="gc-tooltip"></div></div>
-              </div>
-            </div>
-          </section>
-
-          <section class="gc-band">
-            ${sectionHeader("Did you miss from gaps or clock panic?", m.isAll ? `${allPoolQs.length} Qs` : mTag, "", "Time vs Pressure side-by-side with Bailout Simulator")}
-            <div class="gc-bento-52">
-              <div class="gc-card">
-                <div class="gc-card-head" style="margin-bottom:6px;">
-                  <div><h3 class="gc-card-title">Time vs Pressure</h3><div class="gc-card-sub">Click any dot to open its question details</div></div>
-                </div>
-                <div class="gc-chart-wrap"><canvas id="scatCanvas"></canvas><div id="scatTooltip" class="gc-tooltip"></div></div>
-              </div>
-              ${renderWhatIfPanel(m)}
-            </div>
-          </section>
-
-          <section class="gc-band">
-            ${sectionHeader("Overall Trend &amp; Passage Sets", `${bottomRows.length} Qs`, m.isAll ? "" : `
-              <div class="gc-seg">${[{ v: "selected", lbl: `M${m.idx} Only` }, { v: "all", lbl: `All (${MOCKS.length})` }].map(o => `<button data-bs="${o.v}" class="bs-btn gc-seg-btn ${state.overviewBottomScope === o.v ? "active" : ""}">${o.lbl}</button>`).join("")}</div>
-            `)}
-            <div class="gc-grid-2">
-              ${beCardHtml}
-              ${trajCardHtml}
-            </div>
-            <div class="gc-grid-2">
-              ${cwCardHtml}
-              <section class="gc-card">
-                <div class="gc-card-head">
-                  <div><h3 class="gc-card-title">Passage &amp; MSR Sets (${m.isAll ? "All" : `M${m.idx}`})</h3><div class="gc-card-sub">Questions grouped by shared reading passage or prompt</div></div>
-                </div>
-                <div class="gc-glide-box">
-                  ${lanes.map(l => `
-                    <div class="gc-lane">
-                      <div style="min-width:0;"><div class="gc-cell-primary">${esc(l.label)}</div><div class="gc-cell-sub">${l.sec} · ${l.hits}/${l.qs.length} hits</div></div>
-                      <div class="gc-bead-row">${l.qs.map(r => `<button type="button" data-mk="${l.m.id}" data-sec="${r[1]}" data-q="${r[0]}" class="cw-row gc-bead mono"><span class="gc-dot" style="background:${r[8] === "Correct" ? (r[11] >= 3 ? "var(--warn-bar)" : "var(--ok-bar)") : "var(--err-bar)"};"></span>Q${r[0]} ${r[11].toFixed(1)}m</button>`).join("")}</div>
-                      <div class="mono ${l.zy >= 4 ? "c-err" : "c-sec"}" style="font-weight:700;text-align:right;">${l.time.toFixed(1)}m</div>
-                    </div>
-                  `).join("")}
-                </div>
-              </section>
-            </div>
-          </section>
-        `;
-      }
-
-      // OPTION A: Focused Switchable Stage
-      const activeStageCanvas = state.stageLens === "burndown"
-        ? `<canvas id="burnCanvas"></canvas><div id="burnTooltip" class="gc-tooltip"></div>`
-        : state.stageLens === "scatter"
-          ? `<canvas id="scatCanvas"></canvas><div id="scatTooltip" class="gc-tooltip"></div>`
-          : `<canvas id="ekgCanvas"></canvas><div id="ekgTooltip" class="gc-tooltip"></div>`;
-
+      const lanes = renderStimulusLanes(m.isAll ? MOCKS : [m]).slice(0, m.isAll ? 6 : 4);
+      const mTag = m.isAll ? `All ${MOCKS.length} Mocks` : `M${m.idx}`;
+      const seqTag = state.ekgSec === "ALL" ? (m.isAll ? `Avg 64 Qs · ${mTag}` : `64 Qs · ${mTag}`) : `${state.ekgSec} · ${mTag}`;
       return `
         <section class="gc-page-hero">
           <div>
             <h2 class="gc-page-h1">${esc(m.short)} Overview</h2>
             <p class="gc-page-sub">${esc(m.name)} · ${esc(m.date)} · ${esc(m.order)}</p>
           </div>
-          <div class="gc-tgroup">${renderMockStepper("top", state.activeMockIdx)}</div>
+          <div class="gc-tgroup">${renderMockStepper("top", state.activeMockIdx, true)}</div>
         </section>
         ${buildVerdictHtml(m, prev)}
+        ${buildTopFixesHtml(m)}
         ${kpiRow}
 
         <section class="gc-band">
-          ${sectionHeader("How did you spend your time?", state.ekgSec === "ALL" ? `64 Qs · M${m.idx}` : `${state.ekgSec} · M${m.idx}`, `
-            <div class="gc-tgroup">
-              <div class="gc-seg">
-                ${[["ekg","Time per Question"],["burndown","Time Left"],["scatter","Time vs Pressure"]].map(([k, lbl]) => `
-                  <button data-sl="${k}" class="sl-btn gc-seg-btn ${state.stageLens === k ? "active" : ""}">${lbl}</button>
-                `).join("")}
-              </div>
-              <div class="gc-seg">
-                ${["ALL","VR","QR","DI"].map(s => `<button data-es="${s}" class="es-btn gc-seg-btn ${state.ekgSec === s ? "active" : ""}">${s}</button>`).join("")}
-              </div>
+          ${sectionHeader("How did you spend your time?", seqTag, `
+            <div class="gc-seg">${["ALL","VR","QR","DI"].map(s => `<button data-es="${s}" class="es-btn gc-seg-btn ${state.ekgSec === s ? "active" : ""}">${s}</button>`).join("")}</div>
+          `, m.isAll ? "Average time per question beside average time left" : "Time per question beside time left on the clock")}
+          <div class="gc-card" style="padding-bottom:16px;">
+            ${renderStreakBarcode(m)}
+            <div class="gc-bento-58">
+              <div class="gc-chart-wrap"><canvas id="ekgCanvas"></canvas><div id="ekgTooltip" class="gc-tooltip"></div></div>
+              <div class="gc-chart-wrap"><canvas id="burnCanvas"></canvas><div id="burnTooltip" class="gc-tooltip"></div></div>
             </div>
-          `, "Switch view")}
-          <div class="gc-bento-main">
-            <div class="gc-card">
-              ${renderStreakBarcode(m)}
-              <div class="gc-chart-wrap">${activeStageCanvas}</div>
-            </div>
-            ${trajCardHtml}
           </div>
         </section>
 
         <section class="gc-band">
-          ${sectionHeader("When does extra time stop helping?", `${bottomRows.length} Qs`, `
-            <div class="gc-seg">
-              ${[{ v: "selected", lbl: `M${m.idx} Only` }, ...(MOCKS.length > 5 ? [{ v: "last5", lbl: "Last 5" }] : []), { v: "all", lbl: `All (${MOCKS.length})` }].map(o => `<button data-bs="${o.v}" class="bs-btn gc-seg-btn ${state.overviewBottomScope === o.v ? "active" : ""}">${o.lbl}</button>`).join("")}
+          ${sectionHeader("Did you miss from gaps or clock panic?", m.isAll ? `${allPoolQs.length} Qs` : mTag, "", "Time vs Pressure side-by-side with Bailout Simulator")}
+          <div class="gc-bento-52">
+            <div class="gc-card">
+              <div class="gc-card-head" style="margin-bottom:6px;">
+                <div><h3 class="gc-card-title">Time vs Pressure</h3><div class="gc-card-sub">Click any dot to open its question details</div></div>
+              </div>
+              <div class="gc-chart-wrap"><canvas id="scatCanvas"></canvas><div id="scatTooltip" class="gc-tooltip"></div></div>
             </div>
+            ${renderWhatIfPanel(m)}
+          </div>
+        </section>
+
+        <section class="gc-band">
+          ${sectionHeader("Overall Trend &amp; Passage Sets", `${bottomRows.length} Qs`, m.isAll ? "" : `
+            <div class="gc-seg">${[{ v: "selected", lbl: `M${m.idx} Only` }, { v: "all", lbl: `All (${MOCKS.length})` }].map(o => `<button data-bs="${o.v}" class="bs-btn gc-seg-btn ${state.overviewBottomScope === o.v ? "active" : ""}">${o.lbl}</button>`).join("")}</div>
           `)}
           <div class="gc-grid-2">
             ${beCardHtml}
-            ${renderWhatIfPanel(m)}
+            ${trajCardHtml}
           </div>
-          ${cwCardHtml}
+          <div class="gc-grid-2">
+            ${cwCardHtml}
+            <section class="gc-card">
+              <div class="gc-card-head">
+                <div><h3 class="gc-card-title">Passage &amp; MSR Sets (${m.isAll ? "All" : `M${m.idx}`})</h3><div class="gc-card-sub">Questions grouped by shared reading passage or prompt</div></div>
+              </div>
+              <div class="gc-glide-box">
+                ${lanes.map(l => `
+                  <div class="gc-lane">
+                    <div style="min-width:0;"><div class="gc-cell-primary">${esc(l.label)}</div><div class="gc-cell-sub">${l.sec} · ${l.hits}/${l.qs.length} hits</div></div>
+                    <div class="gc-bead-row">${l.qs.map(r => `<button type="button" data-mk="${l.m.id}" data-sec="${r[1]}" data-q="${r[0]}" class="cw-row gc-bead mono"><span class="gc-dot" style="background:${r[8] === "Correct" ? (r[11] >= 3 ? "var(--warn-bar)" : "var(--ok-bar)") : "var(--err-bar)"};"></span>Q${r[0]} ${fmtClock(r[11])}</button>`).join("")}</div>
+                    <div class="mono ${l.zy >= 4 ? "c-err" : "c-sec"}" style="font-weight:700;text-align:right;">${fmtClock(l.time)}</div>
+                  </div>
+                `).join("")}
+              </div>
+            </section>
+          </div>
         </section>
       `;
     }
@@ -2096,6 +2237,7 @@
     /* ======================== TAB 2: SKILLS (ALL 20 SUB-SCORES + DIVERGING + LANES + HEATMAP) ======================== */
     function renderSkills() {
       const mocks = sliceMocks(state.scopeWin, state.scopeSingleIdx);
+      if (!mocks.length) return `<section class="gc-card"><h2 class="gc-page-h1">No Mock Data Loaded</h2></section>`;
       const isSingleWin = mocks.length === 1;
       const rows = getRowsFromMocks(mocks).filter(({ r }) => {
         if (state.scopeSec !== "ALL" && r[1] !== state.scopeSec) return false;
@@ -2111,7 +2253,7 @@
         subMap[sec][lbl].pct = pct;
       }));
 
-      // Build diverging bars (Mode A: Skill Score vs 5-yr Mean; Mode B: Topic Productive Hit Min vs Zero-Yield Min)
+      // Build diverging bars (Score Gap vs 5-Yr Avg OR Productive Hit Time vs Time Lost)
       const latestM = mocks[mocks.length - 1];
       const divData = state.divergMode === "mean"
         ? (latestM.subScores || []).map(s => ({ lbl: `${s[1]} · ${s[0]}`, delta: Math.round((s[2] - s[3]) * 10) / 10, rightLbl: `${s[2]} (${s[4]})` })).sort((a, b) => a.delta - b.delta)
@@ -2122,7 +2264,7 @@
               if (!byT[k]) byT[k] = { lbl: k, hitM: 0, missM: 0 };
               if (r[8] === "Correct") byT[k].hitM += r[11]; else byT[k].missM += r[11];
             });
-            return Object.values(byT).map(x => ({ lbl: x.lbl, delta: Math.round((x.hitM - x.missM) * 10) / 10, rightLbl: `+${x.hitM.toFixed(1)}m / −${x.missM.toFixed(1)}m` })).sort((a, b) => a.delta - b.delta).slice(0, 12);
+            return Object.values(byT).map(x => ({ lbl: x.lbl, delta: Math.round((x.hitM - x.missM) * 10) / 10, rightLbl: `+${fmtClock(x.hitM)} / −${fmtClock(x.missM)}` })).sort((a, b) => a.delta - b.delta).slice(0, 12);
           })();
       const maxAbsDiv = Math.max(4, ...divData.map(d => Math.abs(d.delta)));
 
@@ -2217,7 +2359,7 @@
                   const pct = Math.min(48, (Math.abs(d.delta) / maxAbsDiv) * 48);
                   const neg = d.delta < 0;
                   return `
-                    <div style="display:grid;grid-template-columns:1.25fr 1.6fr 78px;gap:10px;align-items:center;font-size:11.5px;">
+                    <div style="display:grid;grid-template-columns:1.2fr 1.4fr 104px;gap:10px;align-items:center;font-size:11.5px;">
                       <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--fg-sec);">${esc(d.lbl)}</span>
                       <div style="position:relative;height:14px;background:var(--surface-subtle);border-radius:4px;">
                         <span style="position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--border);"></span>
@@ -2238,9 +2380,9 @@
               <div class="gc-glide-box" style="max-height:310px;overflow-y:auto;">
                 ${lanes.length ? lanes.map(l => `
                   <div class="gc-lane">
-                    <div style="min-width:0;"><div class="gc-cell-primary">M${l.m.idx} · ${esc(l.label)}</div><div class="gc-cell-sub">${l.sec} · ${l.hits}/${l.qs.length} hits · ZY ${l.zy.toFixed(1)}m</div></div>
-                    <div class="gc-bead-row">${l.qs.map(r => `<button type="button" data-mk="${l.m.id}" data-sec="${r[1]}" data-q="${r[0]}" class="cw-row gc-bead mono"><span class="gc-dot" style="background:${r[8] === "Correct" ? (r[11] >= 3 ? "var(--warn-bar)" : "var(--ok-bar)") : "var(--err-bar)"};"></span>Q${r[0]} ${r[11].toFixed(1)}m</button>`).join("")}</div>
-                    <div class="mono ${l.zy >= 4 ? "c-err" : ""}" style="font-weight:700;text-align:right;">${l.time.toFixed(1)}m</div>
+                    <div style="min-width:0;"><div class="gc-cell-primary">M${l.m.idx} · ${esc(l.label)}</div><div class="gc-cell-sub">${l.sec} · ${l.hits}/${l.qs.length} hits · Loss ${fmtClock(l.zy)}</div></div>
+                    <div class="gc-bead-row">${l.qs.map(r => `<button type="button" data-mk="${l.m.id}" data-sec="${r[1]}" data-q="${r[0]}" class="cw-row gc-bead mono"><span class="gc-dot" style="background:${r[8] === "Correct" ? (r[11] >= 3 ? "var(--warn-bar)" : "var(--ok-bar)") : "var(--err-bar)"};"></span>Q${r[0]} ${fmtClock(r[11])}</button>`).join("")}</div>
+                    <div class="mono ${l.zy >= 4 ? "c-err" : ""}" style="font-weight:700;text-align:right;">${fmtClock(l.time)}</div>
                   </div>
                 `).join("") : `<div class="c-muted" style="padding:18px 0;">No sets in current filter.</div>`}
               </div>
@@ -2268,8 +2410,8 @@
                     const high = list.filter(t => t.tot >= 5), low = list.filter(t => t.tot < 5);
                     const renderT = (t, isLow) => {
                       const p = Math.round((t.hit / t.tot) * 100);
-                      const ha = t.hitT.length ? (t.hitT.reduce((a, b) => a + b, 0) / t.hitT.length).toFixed(2) + "m" : "—";
-                      const ma = t.missT.length ? (t.missT.reduce((a, b) => a + b, 0) / t.missT.length).toFixed(2) + "m" : "—";
+                      const ha = t.hitT.length ? fmtClock(t.hitT.reduce((a, b) => a + b, 0) / t.hitT.length) : "—";
+                      const ma = t.missT.length ? fmtClock(t.missT.reduce((a, b) => a + b, 0) / t.missT.length) : "—";
                       const bc = p >= 70 ? "var(--ok-bar)" : p >= 45 ? "var(--warn-bar)" : "var(--err-bar)";
                       const tc = p >= 70 ? "c-ok" : p >= 45 ? "" : "c-err";
                       return `<tr class="${isLow ? "low-n" : ""}">
@@ -2278,11 +2420,11 @@
                         <td style="text-align:center;"><span class="gc-acc-bar"><span class="gc-acc-track"><span class="gc-acc-fill" style="width:${p}%;background:${bc};"></span></span><span class="mono ${tc}" style="width:34px;text-align:right;font-weight:600;">${p}%</span></span></td>
                         <td class="mono" style="text-align:right">${ha}</td>
                         <td class="mono" style="text-align:right">${ma}</td>
-                        <td class="mono" style="text-align:right;font-weight:${t.zy >= 5 ? 600 : 400};">${t.zy.toFixed(2)}m</td>
+                        <td class="mono" style="text-align:right;font-weight:${t.zy >= 5 ? 600 : 400};">${fmtClock(t.zy)}</td>
                       </tr>`;
                     };
-                    const sha = S.hitT.length ? (S.hitT.reduce((a, b) => a + b, 0) / S.hitT.length).toFixed(2) + "m" : "—";
-                    const sma = S.missT.length ? (S.missT.reduce((a, b) => a + b, 0) / S.missT.length).toFixed(2) + "m" : "—";
+                    const sha = S.hitT.length ? fmtClock(S.hitT.reduce((a, b) => a + b, 0) / S.hitT.length) : "—";
+                    const sma = S.missT.length ? fmtClock(S.missT.reduce((a, b) => a + b, 0) / S.missT.length) : "—";
                     return `
                       <tr data-stog="${sec}" class="sec-row">
                         <td>${open ? "▾" : "▸"} ${sec} Section Total</td>
@@ -2290,7 +2432,7 @@
                         <td class="mono" style="text-align:center">${accP}% (${S.hit})</td>
                         <td class="mono" style="text-align:right">${sha}</td>
                         <td class="mono" style="text-align:right">${sma}</td>
-                        <td class="mono" style="text-align:right">${S.zy.toFixed(2)}m</td>
+                        <td class="mono" style="text-align:right">${fmtClock(S.zy)}</td>
                       </tr>
                       ${open ? high.map(t => renderT(t, false)).join("") : ""}
                       ${open && low.length ? `<tr class="subdiv-row"><td colspan="6">Small Samples (n &lt; 5)</td></tr>` : ""}
@@ -2312,12 +2454,12 @@
       const sinks = misses.filter(({ r }) => r[11] >= 3.5), rushes = misses.filter(({ r }) => r[11] < 0.75);
       if (sinks.length) {
         const sm = sinks.reduce((a, b) => a + b.r[11], 0);
-        clusters.push({ title: ">=3.5m Sunk-Cost Slogs", tag: "EXECUTION", score: sm + sinks.length * 2, stats: `${sinks.length} sinks (${sm.toFixed(1)}m) → ${rushes.length} rushed misses`, fix: "Bail strictly at 2:30 QR · 2:45 CR · 4:00 MSR" });
+        clusters.push({ title: ">=3:30 Time Sinks", tag: "EXECUTION", score: sm + sinks.length * 2, stats: `${sinks.length} sinks (${fmtClock(sm)}) → ${rushes.length} rushed misses`, fix: "Bail strictly at 2:30 QR · 2:45 CR · 4:00 MSR" });
       }
       const dsAll = rows.filter(({ r }) => r[4] === "DS"), dsMiss = dsAll.filter(({ r }) => r[8] !== "Correct");
       if (dsMiss.length >= 2) {
         const dm = dsMiss.reduce((a, b) => a + b.r[11], 0);
-        clusters.push({ title: `DI Data Sufficiency (${dsAll.length - dsMiss.length}/${dsAll.length})`, tag: "DI DS", score: dm + dsMiss.length * 1.4, stats: `${dsMiss.length} misses · ${dm.toFixed(1)}m lost`, fix: "Reduce stem vars · test extreme / 0 bounds" });
+        clusters.push({ title: `DI Data Sufficiency (${dsAll.length - dsMiss.length}/${dsAll.length})`, tag: "DI DS", score: dm + dsMiss.length * 1.4, stats: `${dsMiss.length} misses · ${fmtClock(dm)} lost`, fix: "Reduce stem vars · test extreme / 0 bounds" });
       }
       const bySub = {};
       misses.filter(({ r }) => r[15] !== "Time-Pressure Rush").forEach(({ m, r }) => {
@@ -2328,7 +2470,7 @@
         if (g.list.length < 2) return;
         const modes = {}; g.list.forEach(({ r }) => { if (r[15]) modes[r[15]] = (modes[r[15]] || 0) + 1; });
         const topMode = Object.entries(modes).sort((a, b) => b[1] - a[1])[0]?.[0] || g.key;
-        clusters.push({ title: g.key, tag: g.sec, score: g.zy + g.list.length * 1.2, stats: `${g.list.length} misses (${g.zy.toFixed(1)}m)`, fix: `Drill ${topMode}` });
+        clusters.push({ title: g.key, tag: g.sec, score: g.zy + g.list.length * 1.2, stats: `${g.list.length} misses (${fmtClock(g.zy)})`, fix: `Drill ${topMode}` });
       });
       return clusters.sort((a, b) => b.score - a.score).slice(0, 5);
     }
@@ -2375,8 +2517,8 @@
             <td style="min-width:210px;"><div class="gc-cell-primary">${esc(r[16])}</div><div class="gc-cell-sub">${esc(r[5])}</div></td>
             <td class="mono ${isMiss ? "c-err" : "c-ok"}" style="white-space:nowrap;font-weight:600;">${esc(r[9] || "—")} → ${esc(r[10])}</td>
             <td class="tabular-nums" style="white-space:nowrap;">
-              <div style="font-weight:600;font-size:13px;" class="${r[11] >= 3.5 && isMiss ? "c-err" : r[11] >= 3.0 ? "c-warn" : ""}">${r[11].toFixed(2)}m</div>
-              <div class="gc-cell-sub mono">${r[12].toFixed(1)} rem · TPI ${r[13]}</div>
+              <div style="font-weight:600;font-size:13px;" class="${r[11] >= 3.5 && isMiss ? "c-err" : r[11] >= 3.0 ? "c-warn" : ""}">${fmtClock(r[11])}</div>
+              <div class="gc-cell-sub mono">${fmtClock(r[12])} left · P ${r[13]}</div>
             </td>
             <td style="white-space:nowrap;" class="${r[15] ? "c-err" : "c-muted"}">${esc(r[15] || "—")}</td>
             <td style="white-space:nowrap;">${badge(r[14])}</td>
@@ -2445,14 +2587,14 @@
               <input id="l-search" type="text" placeholder="Search topic, sub-topic, error, ID..." value="${esc(state.search)}" class="gc-input" style="flex:1;" />
             </div>
             <div class="gc-tgroup">
-              ${renderDropdown("l-sort", [{ value: "newest", label: "Newest Mock" }, { value: "oldest", label: "Oldest Mock" }, { value: "time_desc", label: "Slowest Time" }, { value: "tpi_desc", label: "Highest TPI" }, { value: "tier", label: "Worst Tier" }], state.ledgerSort, { prefix: "Sort:" })}
+              ${renderDropdown("l-sort", [{ value: "newest", label: "Newest Mock" }, { value: "oldest", label: "Oldest Mock" }, { value: "time_desc", label: "Slowest Time" }, { value: "tpi_desc", label: "Highest Pressure" }, { value: "tier", label: "Worst Impact" }], state.ledgerSort, { prefix: "Sort:" })}
               <span id="ledger-count" class="c-muted tabular-nums mono" style="font-size:12px;">0 items</span>
             </div>
           </div>
           <section class="gc-card" style="padding:0;overflow:hidden;">
             <div class="gc-table-wrap gc-glide-box">
               <table class="gc-table">
-                <thead><tr><th>Question</th><th>Topic &amp; Sub-Topic</th><th>Marked → Key</th><th>Time &amp; Rem</th><th>Error Pattern</th><th>Tier</th><th style="text-align:right">Redrill</th></tr></thead>
+                <thead><tr><th>Question</th><th>Topic &amp; Sub-Topic</th><th>Marked → Key</th><th>Time &amp; Left</th><th>Error Pattern</th><th title="Estimated impact tier (not official IRT difficulty)">Impact</th><th style="text-align:right">Redrill</th></tr></thead>
                 <tbody id="ledger-tbody"></tbody>
               </table>
             </div>
@@ -2509,20 +2651,35 @@
 
     function bindCanvasInteraction() {
       const curM = getOverviewMock();
+      if (!curM) return;
       const ekg = document.getElementById("ekgCanvas"), eTip = document.getElementById("ekgTooltip");
       if (ekg) {
-        ekg.onclick = e => { const x = e.clientX - ekg.getBoundingClientRect().left; const h = ekgHitBoxes.find(b => x >= b.x && x <= b.x + b.w); if (h) openForensic(curM.id, h.q, h.sec); };
+        ekg.onclick = e => {
+          const x = e.clientX - ekg.getBoundingClientRect().left;
+          const h = ekgHitBoxes.find(b => x >= b.x && x <= b.x + b.w);
+          if (!h) return;
+          if (h.item && h.item.isAll) openSlotComparison(h.sec, h.q);
+          else openForensic(curM.id, h.q, h.sec);
+        };
         ekg.onmousemove = e => {
           const rect = ekg.getBoundingClientRect(), x = e.clientX - rect.left;
           const hit = ekgHitBoxes.find(b => x >= b.x && x <= b.x + b.w);
           if (!hit) { if (hoveredKey !== null) syncStreakHover(null, null); if (eTip) eTip.classList.remove("visible"); return; }
           if (hoveredKey !== `${hit.sec}_${hit.q}`) syncStreakHover(hit.sec, hit.q);
           if (eTip) {
-            const r = hit.row, stCol = r[8] === "Correct" ? "#6ec4a0" : "#eb7d88";
-            eTip.innerHTML = `<div style="display:flex;justify-content:space-between;gap:8px;font-weight:600;"><span>M${curM.idx} ${r[1]} Q${r[0]}</span><span style="color:${stCol};">${esc(r[8])}</span></div>
-              <div style="margin-top:2px;">${esc(r[16])}</div><div style="color:var(--tip-muted);margin-top:2px;">${esc(r[5])} · TPI ${r[13]}</div>
-              <div class="mono" style="margin-top:4px;">${r[11].toFixed(2)}m · Debt ${hit.debt >= 0 ? "+" : ""}${hit.debt.toFixed(1)}m</div>`;
-            eTip.classList.add("visible"); eTip.style.left = Math.min(rect.width - 230, Math.max(8, hit.cx - 105)) + "px"; eTip.style.top = "8px";
+            if (hit.item && hit.item.isAll) {
+              const sl = hit.item.slot, pct = Math.round(sl.hitRate * 100);
+              const breakdown = sl.items.map(it => `M${it.m.idx}: ${fmtClock(it.r[11])} ${it.r[8] === "Correct" ? "✓" : "✕"}`).join(" · ");
+              eTip.innerHTML = `<div style="display:flex;justify-content:space-between;gap:8px;font-weight:600;"><span>Avg ${sl.sec} Q${sl.q}</span><span style="color:${pct >= 67 ? "#6ec4a0" : pct >= 45 ? "#f5c26b" : "#eb7d88"};">${pct}% (${sl.corCnt}/${sl.n})</span></div>
+                <div style="color:var(--tip-muted);margin-top:2px;">${esc(breakdown)}</div>
+                <div class="mono" style="margin-top:4px;">Avg ${fmtClock(sl.avgT)} · Debt ${fmtSignedClock(hit.debt)} · Click to inspect</div>`;
+            } else {
+              const r = hit.row, stCol = r[8] === "Correct" ? "#6ec4a0" : "#eb7d88";
+              eTip.innerHTML = `<div style="display:flex;justify-content:space-between;gap:8px;font-weight:600;"><span>M${curM.idx} ${r[1]} Q${r[0]}</span><span style="color:${stCol};">${esc(r[8])}</span></div>
+                <div style="margin-top:2px;">${esc(r[16])}</div><div style="color:var(--tip-muted);margin-top:2px;">${esc(r[5])} · Pressure ${r[13]}</div>
+                <div class="mono" style="margin-top:4px;">${fmtClock(r[11])} · Debt ${fmtSignedClock(hit.debt)}</div>`;
+            }
+            eTip.classList.add("visible"); eTip.style.left = Math.min(rect.width - 235, Math.max(8, hit.cx - 110)) + "px"; eTip.style.top = "8px";
           }
         };
         ekg.onmouseleave = () => { if (hoveredKey !== null) syncStreakHover(null, null); if (eTip) eTip.classList.remove("visible"); };
@@ -2530,17 +2687,31 @@
 
       const burn = document.getElementById("burnCanvas"), bTip = document.getElementById("burnTooltip");
       if (burn) {
-        burn.onclick = e => { const x = e.clientX - burn.getBoundingClientRect().left; const h = burnHitBoxes.find(b => x >= b.x && x <= b.x + b.w); if (h) openForensic(curM.id, h.q, h.sec); };
+        burn.onclick = e => {
+          const x = e.clientX - burn.getBoundingClientRect().left;
+          const h = burnHitBoxes.find(b => x >= b.x && x <= b.x + b.w);
+          if (!h) return;
+          if (h.item && h.item.isAll) openSlotComparison(h.sec, h.q);
+          else openForensic(curM.id, h.q, h.sec);
+        };
         burn.onmousemove = e => {
           const rect = burn.getBoundingClientRect(), x = e.clientX - rect.left;
           const hit = burnHitBoxes.find(b => x >= b.x && x <= b.x + b.w);
           if (!hit) { if (hoveredKey !== null) syncStreakHover(null, null); if (bTip) bTip.classList.remove("visible"); return; }
           if (hoveredKey !== `${hit.sec}_${hit.q}`) syncStreakHover(hit.sec, hit.q);
           if (bTip) {
-            const r = hit.row, diff = hit.remAfter - hit.idV;
-            bTip.innerHTML = `<div style="display:flex;justify-content:space-between;gap:8px;font-weight:600;"><span>M${curM.idx} ${r[1]} Q${r[0]}</span><span style="color:${diff >= 0 ? "#6ec4a0" : "#eb7d88"};">${diff >= 0 ? "+" : ""}${diff.toFixed(1)}m vs target</span></div>
-              <div style="margin-top:2px;">${esc(r[16])}</div><div class="mono" style="margin-top:4px;">Left ${hit.remAfter.toFixed(1)}m (target ${hit.idV.toFixed(1)}m)</div>`;
-            bTip.classList.add("visible"); bTip.style.left = Math.min(rect.width - 230, Math.max(8, hit.cx - 105)) + "px"; bTip.style.top = "8px";
+            const diff = hit.remAfter - hit.idV;
+            if (hit.item && hit.item.isAll) {
+              const sl = hit.item.slot;
+              bTip.innerHTML = `<div style="display:flex;justify-content:space-between;gap:8px;font-weight:600;"><span>Avg ${sl.sec} Q${sl.q}</span><span style="color:${diff >= 0 ? "#6ec4a0" : "#eb7d88"};">${fmtSignedClock(diff)} vs target</span></div>
+                <div style="color:var(--tip-muted);margin-top:2px;">${sl.corCnt}/${sl.n} hits across mocks · Click to inspect</div>
+                <div class="mono" style="margin-top:4px;">Avg left ${fmtClock(hit.remAfter)} (target ${fmtClock(hit.idV)})</div>`;
+            } else {
+              const r = hit.row;
+              bTip.innerHTML = `<div style="display:flex;justify-content:space-between;gap:8px;font-weight:600;"><span>M${curM.idx} ${r[1]} Q${r[0]}</span><span style="color:${diff >= 0 ? "#6ec4a0" : "#eb7d88"};">${fmtSignedClock(diff)} vs target</span></div>
+                <div style="margin-top:2px;">${esc(r[16])}</div><div class="mono" style="margin-top:4px;">Left ${fmtClock(hit.remAfter)} (target ${fmtClock(hit.idV)})</div>`;
+            }
+            bTip.classList.add("visible"); bTip.style.left = Math.min(rect.width - 235, Math.max(8, hit.cx - 110)) + "px"; bTip.style.top = "8px";
           }
         };
         burn.onmouseleave = () => { if (hoveredKey !== null) syncStreakHover(null, null); if (bTip) bTip.classList.remove("visible"); };
@@ -2561,9 +2732,9 @@
           if (hoveredKey !== `${hit.sec}_${hit.q}`) syncStreakHover(hit.sec, hit.q);
           if (sTip) {
             const r = hit.row;
-            sTip.innerHTML = `<div style="display:flex;justify-content:space-between;gap:8px;font-weight:600;"><span>${hit.mockIdx ? `M${hit.mockIdx} ` : ""}${r[1]} Q${r[0]} · ${esc(r[20])}</span><span>${r[11].toFixed(2)}m</span></div>
-              <div style="margin-top:2px;">${esc(r[16])}</div><div style="color:var(--tip-muted);margin-top:2px;">${esc(r[8])} · TPI ${r[13]} · Click to inspect</div>`;
-            sTip.classList.add("visible"); sTip.style.left = Math.min(rect.width - 230, Math.max(8, hit.x - 105)) + "px"; sTip.style.top = Math.max(8, hit.y - 78) + "px";
+            sTip.innerHTML = `<div style="display:flex;justify-content:space-between;gap:8px;font-weight:600;"><span>${hit.mockIdx ? `M${hit.mockIdx} ` : ""}${r[1]} Q${r[0]} · ${esc(r[20])}</span><span>${fmtClock(r[11])}</span></div>
+              <div style="margin-top:2px;">${esc(r[16])}</div><div style="color:var(--tip-muted);margin-top:2px;">${esc(r[8])} · Pressure ${r[13]} · Click to inspect</div>`;
+            sTip.classList.add("visible"); sTip.style.left = Math.min(rect.width - 235, Math.max(8, hit.x - 110)) + "px"; sTip.style.top = Math.max(8, hit.y - 78) + "px";
           }
         };
         scat.onmouseleave = () => { if (hoveredKey !== null) syncStreakHover(null, null); if (sTip) sTip.classList.remove("visible"); };
@@ -2665,10 +2836,10 @@
       [["Overview", () => switchTab("overview")], ["Skills & Timing (20 Sub-Scores)", () => switchTab("skills")], ["Forensic Ledger", () => switchTab("ledger")]].forEach(([lbl, fn]) => {
         if (!t || lbl.toLowerCase().includes(t)) out.push({ kind: "Tab", lbl, meta: "Jump", fn });
       });
-      if (!t || "all mocks".includes(t)) out.push({ kind: "Mock", lbl: `All Mocks (${MOCKS.length})`, meta: "Combined", fn: () => { state.tab = "overview"; state.activeMockIdx = -1; render(); } });
+      if (!t || "all mocks".includes(t)) out.push({ kind: "Mock", lbl: `All Mocks (${MOCKS.length})`, meta: "Combined", fn: () => { state.tab = "overview"; setGlobalMockScope(-1); render(); } });
       MOCKS.forEach((m, idx) => {
         const s = `M${m.idx} ${m.short}`;
-        if (!t || s.toLowerCase().includes(t)) out.push({ kind: "Mock", lbl: `${s} (${m.total})`, meta: m.date, fn: () => { state.tab = "overview"; state.activeMockIdx = idx; render(); } });
+        if (!t || s.toLowerCase().includes(t)) out.push({ kind: "Mock", lbl: `${s} (${m.total})`, meta: m.date, fn: () => { state.tab = "overview"; setGlobalMockScope(idx); render(); } });
       });
       if (t || !out.length) {
         for (const m of [...MOCKS].reverse()) {
@@ -2676,7 +2847,7 @@
             const code = `M${m.idx} ${r[1]} Q${r[0]}`;
             const hay = `${code} ${r[2]} ${r[5]} ${r[15] || ""} ${r[16]}`.toLowerCase();
             if (!t || hay.includes(t)) {
-              out.push({ kind: r[8] === "Correct" ? "Hit" : "Miss", lbl: `${code} · ${r[16]}`, meta: `${r[11].toFixed(2)}m · ${r[5]}`, fn: () => openForensic(m.id, r[0], r[1]) });
+              out.push({ kind: r[8] === "Correct" ? "Hit" : "Miss", lbl: `${code} · ${r[16]}`, meta: `${fmtClock(r[11])} · ${r[5]}`, fn: () => openForensic(m.id, r[0], r[1]) });
               if (out.length >= 18) return out;
             }
           }
@@ -2745,12 +2916,14 @@
     function switchOverviewMock(nextIdx) {
       const curM = getOverviewMock();
       const snap = curM ? { total: curM.total, zy: zyPct(curM) } : null;
-      state.activeMockIdx = Math.min(MOCKS.length - 1, Math.max(-1, nextIdx));
+      setGlobalMockScope(nextIdx);
       render();
       if (snap && state.tab === "overview") {
         const nxtM = getOverviewMock();
-        tweenNumber(document.getElementById("kpi-score-val"), snap.total, nxtM.total, 0, "");
-        tweenNumber(document.getElementById("kpi-zy-val"), snap.zy, zyPct(nxtM), 1, "%");
+        if (nxtM) {
+          tweenNumber(document.getElementById("kpi-score-val"), snap.total, nxtM.total, 0, "");
+          tweenNumber(document.getElementById("kpi-zy-val"), snap.zy, zyPct(nxtM), 1, "%");
+        }
       }
     }
     function switchTab(tabName) {
@@ -2778,14 +2951,22 @@
         document.querySelectorAll(".sb-btn").forEach(b => {
           b.onmouseenter = () => syncStreakHover(b.dataset.sec, +b.dataset.q);
           b.onmouseleave = () => syncStreakHover(null, null);
-          b.onclick = () => openForensic(b.dataset.mk, +b.dataset.q, b.dataset.sec);
+          b.onclick = () => {
+            if (b.dataset.all === "1") openSlotComparison(b.dataset.sec, +b.dataset.q);
+            else openForensic(b.dataset.mk, +b.dataset.q, b.dataset.sec);
+          };
         });
-        bindStepper("top", (val, isDelta) => switchOverviewMock(isDelta ? Math.min(MOCKS.length - 1, Math.max(-1, state.activeMockIdx + val)) : val));
+        bindStepper("top", (val, isDelta) => switchOverviewMock(isDelta ? clampMockIdx(state.activeMockIdx + val, -1) : val));
         document.querySelectorAll(".cw-row").forEach(r => r.onclick = () => openForensic(r.dataset.mk, +r.dataset.q, r.dataset.sec));
       } else if (state.tab === "skills") {
         app.innerHTML = renderSkills();
-        document.querySelectorAll(".sw-btn").forEach(b => b.onclick = () => { state.scopeWin = b.dataset.w; render(); });
-        bindStepper("sk", (val, isDelta) => { state.scopeSingleIdx = isDelta ? Math.min(MOCKS.length - 1, Math.max(0, state.scopeSingleIdx + val)) : val; render(); });
+        document.querySelectorAll(".sw-btn").forEach(b => b.onclick = () => {
+          state.scopeWin = b.dataset.w;
+          if (b.dataset.w === "all") setGlobalMockScope(-1);
+          else if (b.dataset.w === "single") setGlobalMockScope(state.scopeSingleIdx);
+          render();
+        });
+        bindStepper("sk", (val, isDelta) => { setGlobalMockScope(isDelta ? clampMockIdx(state.scopeSingleIdx + val, 0) : val); render(); });
         document.querySelectorAll(".ss-btn").forEach(b => b.onclick = () => { state.scopeSec = b.dataset.ss; render(); });
         document.querySelectorAll(".fb-btn").forEach(b => b.onclick = () => { state.skillFilterBelow = b.dataset.fb === "1"; render(); });
         document.querySelectorAll(".dm-btn").forEach(b => b.onclick = () => { state.divergMode = b.dataset.dm; render(); });
@@ -2802,7 +2983,8 @@
         if (tcBtn) tcBtn.onclick = () => { state.showAllClusters = !state.showAllClusters; render(); };
         if (tbBtn) tbBtn.onclick = () => { state.showBailout = !state.showBailout; render(); };
         bindDropdown(document.getElementById("l-mock"), v => {
-          if (v.startsWith("m:")) { state.ledgerWin = "single"; state.ledgerSingleIdx = +v.slice(2); } else state.ledgerWin = v;
+          if (v.startsWith("m:")) setGlobalMockScope(+v.slice(2));
+          else { state.ledgerWin = v; if (v === "all") state.activeMockIdx = -1; }
           state.ledgerPage = 1; renderLedgerRows();
         });
         document.querySelectorAll(".ls-btn").forEach(b => b.onclick = () => { state.ledgerSec = b.dataset.ls; state.ledgerPage = 1; render(); });
