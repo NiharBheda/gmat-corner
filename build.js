@@ -6,21 +6,68 @@
 const fs = require("fs");
 const path = require("path");
 
-const DEFAULT_INBOX = "C:/Users/nihar/OneDrive/Documents/Obsidian Vault/GMAT_2026/_inbox";
 const APP_DIR = __dirname;
-const DEFAULT_OUTS = [
-  path.join(APP_DIR, "index.html"),
-  "C:/Users/nihar/.gemini/antigravity/brain/ee83373d-2c69-4600-adb4-a0272d1c3d3a/gmat-corner.html"
-];
+const DEFAULT_CONFIG_PATH = path.join(APP_DIR, "config.json");
+
+function loadConfig(configPath = process.env.GMAT_CONFIG_PATH || DEFAULT_CONFIG_PATH) {
+  if (!fs.existsSync(configPath)) {
+    throw new Error(`Missing config file: ${configPath}`);
+  }
+  const cfg = JSON.parse(fs.readFileSync(configPath, "utf8"));
+  if (!cfg.inboxDir) throw new Error("config.json missing required field: inboxDir");
+  if (!Array.isArray(cfg.outputs) || !cfg.outputs.length) throw new Error("config.json missing required array: outputs");
+  if (!cfg.thresholds || !cfg.thresholds.par || !cfg.thresholds.bailCut) throw new Error("config.json missing thresholds table");
+  return cfg;
+}
 
 function parseArgs(argv) {
-  const opts = { inbox: process.env.GMAT_INBOX_DIR || DEFAULT_INBOX, outs: [] };
+  let configPath = process.env.GMAT_CONFIG_PATH || DEFAULT_CONFIG_PATH;
+  for (let i = 2; i < argv.length; i++) {
+    if (argv[i] === "--config" && argv[i + 1]) configPath = path.resolve(argv[++i]);
+  }
+  const cfg = loadConfig(configPath);
+  const opts = {
+    cfg,
+    inbox: process.env.GMAT_INBOX_DIR || cfg.inboxDir,
+    outs: []
+  };
   for (let i = 2; i < argv.length; i++) {
     if (argv[i] === "--inbox" && argv[i + 1]) opts.inbox = argv[++i];
     else if (argv[i] === "--out" && argv[i + 1]) opts.outs.push(argv[++i]);
   }
-  if (!opts.outs.length) opts.outs = DEFAULT_OUTS;
+  if (!opts.outs.length) {
+    opts.outs = cfg.outputs.map(o => path.isAbsolute(o) ? o : path.join(APP_DIR, o));
+  }
   return opts;
+}
+
+function validateMockSchema(d, filename) {
+  const fail = msg => { throw new Error(`Schema error in ${filename}: ${msg}`); };
+  if (!d || typeof d !== "object") fail("root JSON must be an object");
+  if (!d.mock_name || typeof d.mock_name !== "string") fail("missing string 'mock_name'");
+  if (!d.date || !/^\d{4}-\d{2}-\d{2}/.test(String(d.date))) fail("missing or invalid ISO 'date'");
+  if (!d.overall || typeof d.overall.total_score !== "number" || typeof d.overall.section_sum !== "number") {
+    fail("missing numeric 'overall.total_score' or 'overall.section_sum'");
+  }
+  if (!d.sections || !d.questions) fail("missing 'sections' or 'questions' object");
+  for (const sec of ["VR", "QR", "DI"]) {
+    const s = d.sections[sec];
+    if (!s || typeof s.scaled_score !== "number" || typeof s.total_questions !== "number") {
+      fail(`missing numeric sections.${sec}.scaled_score or total_questions`);
+    }
+    const qList = d.questions[sec];
+    if (!Array.isArray(qList) || qList.length === 0) {
+      fail(`missing non-empty questions.${sec} array`);
+    }
+    qList.forEach((q, i) => {
+      if (typeof q.q !== "number") fail(`questions.${sec}[${i}] missing numeric 'q'`);
+      if (!q.item_id) fail(`questions.${sec}[${i}] missing 'item_id'`);
+      if (!q.status) fail(`questions.${sec}[${i}] missing 'status'`);
+      if (typeof q.time_taken_min !== "number") fail(`questions.${sec}[${i}] missing numeric 'time_taken_min'`);
+      if (typeof q.time_remaining_before_min !== "number") fail(`questions.${sec}[${i}] missing numeric 'time_remaining_before_min'`);
+      if (q.correct_answer == null || q.correct_answer === "") fail(`questions.${sec}[${i}] missing 'correct_answer'`);
+    });
+  }
 }
 
 const TIER_MAP = {
@@ -77,9 +124,6 @@ function normalizeErrorCategory(raw) {
   return "Concept / Formula";
 }
 
-const PAR_MAP = { VR: 1.95, QR: 2.14, DI: 2.25 };
-const CUT_MAP = { VR: 2.75, QR: 2.50, DI: 2.50 };
-
 function parseReviewCounts(summary) {
   const s = String(summary || "");
   const ed = s.match(/Questions Edited:\s*(\d+)/i);
@@ -98,9 +142,12 @@ function cleanText(s, maxLen = 200) {
   return (dot > maxLen * 0.55 ? cut.slice(0, dot + 1) : cut.trim() + "…");
 }
 
-function parseSolutionsMd(mdPath) {
+function parseSolutionsMd(mdPath, label = "") {
   const out = {};
-  if (!mdPath || !fs.existsSync(mdPath)) return out;
+  if (!mdPath || !fs.existsSync(mdPath)) {
+    console.warn(`[WARN] Solutions Markdown not found for ${label || mdPath}`);
+    return out;
+  }
   const txt = fs.readFileSync(mdPath, "utf8");
   let sec = null;
   let curQ = null;
@@ -129,12 +176,16 @@ function parseSolutionsMd(mdPath) {
     if (curQ !== null && line.trim()) buf.push(line.trim());
   }
   flush();
+  if (!Object.keys(out).length) console.warn(`[WARN] Solutions Markdown yielded 0 parsed items: ${mdPath}`);
   return out;
 }
 
-function parseQuestionTextMd(mdPath) {
+function parseQuestionTextMd(mdPath, label = "") {
   const out = { qs: {}, sets: {} };
-  if (!mdPath || !fs.existsSync(mdPath)) return out;
+  if (!mdPath || !fs.existsSync(mdPath)) {
+    console.warn(`[WARN] Question Text Markdown not found for ${label || mdPath}`);
+    return out;
+  }
   const txt = fs.readFileSync(mdPath, "utf8");
   let sec = null;
   let curQ = null;
@@ -179,6 +230,7 @@ function parseQuestionTextMd(mdPath) {
     if (curQ !== null && line.trim()) buf.push(line.trim());
   }
   flush();
+  if (!Object.keys(out.qs).length) console.warn(`[WARN] Question Text Markdown yielded 0 parsed items: ${mdPath}`);
   return out;
 }
 
@@ -230,7 +282,8 @@ function buildSubScores(rawSections) {
   ].filter(Boolean);
 }
 
-function compileDashboard(inboxDir) {
+function compileDashboard(inboxDir, cfg = loadConfig()) {
+  const th = cfg.thresholds;
   const overridesPath = path.join(APP_DIR, "notes_overrides.json");
   const overrides = fs.existsSync(overridesPath)
     ? JSON.parse(fs.readFileSync(overridesPath, "utf8"))
@@ -244,11 +297,14 @@ function compileDashboard(inboxDir) {
   const loaded = files.map(f => {
     const full = path.join(inboxDir, f);
     const data = JSON.parse(fs.readFileSync(full, "utf8"));
+    validateMockSchema(data, f);
     const seqNum = parseInt(String(data.sequence || "").match(/\d+/)?.[0] || "999", 10);
     const basePrefix = f.replace(/\s*-\s*Mock Analysis\s*\([^)]+\)\.json$/i, "");
-    const solPath = path.join(inboxDir, fs.readdirSync(inboxDir).find(x => x.startsWith(basePrefix) && /- Solutions/i.test(x) && x.endsWith(".md")) || "__none__");
-    const qtPath = path.join(inboxDir, fs.readdirSync(inboxDir).find(x => x.startsWith(basePrefix) && /- Question Text/i.test(x) && x.endsWith(".md")) || "__none__");
-    return { f, data, seqNum, solMap: parseSolutionsMd(solPath), qtMap: parseQuestionTextMd(qtPath) };
+    const solFile = fs.readdirSync(inboxDir).find(x => x.startsWith(basePrefix) && /- Solutions/i.test(x) && x.endsWith(".md"));
+    const qtFile = fs.readdirSync(inboxDir).find(x => x.startsWith(basePrefix) && /- Question Text/i.test(x) && x.endsWith(".md"));
+    const solPath = solFile ? path.join(inboxDir, solFile) : "";
+    const qtPath = qtFile ? path.join(inboxDir, qtFile) : "";
+    return { f, data, seqNum, solMap: parseSolutionsMd(solPath, f), qtMap: parseQuestionTextMd(qtPath, f) };
   });
 
   loaded.sort((a, b) => {
@@ -266,10 +322,12 @@ function compileDashboard(inboxDir) {
     const setsOut = {};
     let zyTotal = 0;
     let hitTotal = 0;
+    let missTimeTotal = 0, slowExcessTotal = 0, rushTimeTotal = 0;
 
     for (const sec of ["VR", "QR", "DI"]) {
       const sRaw = d.sections[sec];
       const qList = (d.questions && d.questions[sec]) || [];
+      const par = th.par[sec];
       const zySec = round2(qList.filter(q => q.status !== "Correct").reduce((acc, q) => acc + Number(q.time_taken_min || 0), 0));
       const hitSec = round2(qList.filter(q => q.status === "Correct").reduce((acc, q) => acc + Number(q.time_taken_min || 0), 0));
       zyTotal += zySec;
@@ -284,8 +342,8 @@ function compileDashboard(inboxDir) {
         na: sRaw.unanswered || 0,
         zy: zySec,
         time: sRaw.total_time_min,
-        par: PAR_MAP[sec],
-        cut: CUT_MAP[sec],
+        par,
+        cut: th.bailCut[sec],
         edits: rev.edits,
         reviewed: rev.reviewed
       };
@@ -315,39 +373,56 @@ function compileDashboard(inboxDir) {
         const solution = q.solution || ov.solution || entry.solMap[keySecQ] || q.impact_note || "";
 
         const t = round2(Number(q.time_taken_min || 0));
-        const rawQuad = q.outcome_quadrant || (q.status !== "Correct" ? (t >= 3.5 ? "Time Sink" : t < 0.75 ? "Forced Rush" : "Standard Miss") : (t >= 3.0 ? "Costly Win" : "Sweet Spot"));
-        const quad = (q.status === "Correct" && t > 0 && t < 0.35) ? "Buzzer Save" : rawQuad;
+        const rawQuad = q.outcome_quadrant || (q.status !== "Correct" ? (t >= th.sinkMin ? "Time Sink" : t < th.rushMax ? "Forced Rush" : "Standard Miss") : (t >= th.slowHitMin ? "Costly Win" : "Sweet Spot"));
+        const quad = (q.status === "Correct" && t > 0 && t < th.buzzerMax) ? "Buzzer Save" : rawQuad;
+        const primaryLeak = q.status !== "Correct"
+          ? (t >= th.sinkMin ? "Time Sink" : t < th.rushMax ? "Clock Rush / NA" : "Accuracy Miss")
+          : (t >= th.slowHitMin ? "Slow Hit" : null);
 
-        qsOut.push([
-          q.q,
+        if (q.status !== "Correct") {
+          if (t < th.rushMax) rushTimeTotal += t;
+          else missTimeTotal += t;
+        } else if (t >= th.slowHitMin) {
+          slowExcessTotal += Math.max(0, t - par);
+        }
+
+        qsOut.push({
+          q: q.q,
           sec,
-          q.item_id,
+          id: q.item_id,
           dom,
           qType,
-          normalizeSlash(q.sub_topic || qType),
+          subTopic: normalizeSlash(q.sub_topic || qType),
           setId,
           ctx,
-          q.status,
-          q.your_answer || "",
-          q.correct_answer || "",
-          t,
-          round2(Number(q.time_remaining_before_min || 0)),
-          round2(Number(q.time_pressure_index || 0)),
+          status: q.status,
+          marked: q.your_answer || "",
+          key: q.correct_answer || "",
+          time: t,
+          remBefore: round2(Number(q.time_remaining_before_min || 0)),
+          tpi: round2(Number(q.time_pressure_index || 0)),
           tier,
-          normalizeErrorCategory(q.error_mode),
-          topicShort,
+          err: normalizeErrorCategory(q.error_mode),
+          errRaw: q.error_mode || null,
+          topic: topicShort,
           summary,
           solution,
-          normalizeFormat(q.format),
+          format: normalizeFormat(q.format),
           quad,
-          q.cumulative_time_debt_min != null ? round2(Number(q.cumulative_time_debt_min)) : 0,
-          q.error_mode || null
-        ]);
+          debt: q.cumulative_time_debt_min != null ? round2(Number(q.cumulative_time_debt_min)) : 0,
+          primaryLeak
+        });
       }
     }
 
     const short = makeShortMockName(d.mock_name, num);
     const attemptType = (/take\s*([2-9]|\d{2,})|retake/i.test(d.mock_name || "")) ? "Retake" : "Fresh";
+    const waste = {
+      missTime: round2(missTimeTotal),
+      slowHitExcess: round2(slowExcessTotal),
+      rushTime: round2(rushTimeTotal),
+      total: round2(missTimeTotal + slowExcessTotal + rushTimeTotal)
+    };
     return {
       id: "m" + num,
       idx: num,
@@ -362,6 +437,7 @@ function compileDashboard(inboxDir) {
       sum: d.overall.section_sum,
       mean: d.overall.five_year_mean || 546,
       zy: round2(zyTotal),
+      waste,
       hitT: round2(hitTotal),
       sec: secOut,
       sets: setsOut,
@@ -371,10 +447,23 @@ function compileDashboard(inboxDir) {
   });
 
   const tpl = fs.readFileSync(path.join(APP_DIR, "template.html"), "utf8");
-  const marker = "/*__COMPILED_MOCKS__*/";
-  if (!tpl.includes(marker)) throw new Error("Template missing placeholder " + marker);
+  const markerMocks = "/*__COMPILED_MOCKS__*/";
+  const markerCfg = "/*__APP_CONFIG__*/";
+  if (!tpl.includes(markerMocks)) throw new Error("Template missing placeholder " + markerMocks);
+  if (!tpl.includes(markerCfg)) throw new Error("Template missing placeholder " + markerCfg);
+  const appCfg = {
+    examDate: cfg.examDate,
+    targetScore: cfg.targetScore,
+    scoreSteps: cfg.scoreSteps,
+    sectionTargets: cfg.sectionTargets,
+    thresholds: cfg.thresholds
+  };
+  const banner = "<!-- AUTO-GENERATED FROM template.html BY build.js — DO NOT EDIT DIRECTLY -->\n";
+  const compiledHtml = banner + tpl
+    .replace(markerCfg, JSON.stringify(appCfg))
+    .replace(markerMocks, JSON.stringify(MOCKS));
   return {
-    html: tpl.replace(marker, JSON.stringify(MOCKS)),
+    html: compiledHtml,
     mocksCount: MOCKS.length,
     qsCount: MOCKS.reduce((s, m) => s + m.qs.length, 0)
   };
@@ -382,7 +471,7 @@ function compileDashboard(inboxDir) {
 
 if (require.main === module) {
   const opts = parseArgs(process.argv);
-  const res = compileDashboard(opts.inbox);
+  const res = compileDashboard(opts.inbox, opts.cfg);
   for (const outPath of opts.outs) {
     fs.mkdirSync(path.dirname(outPath), { recursive: true });
     fs.writeFileSync(outPath, res.html, "utf8");
@@ -390,4 +479,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { compileDashboard };
+module.exports = { loadConfig, validateMockSchema, normalizeErrorCategory, compileDashboard };

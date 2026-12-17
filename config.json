@@ -1,0 +1,23 @@
+{
+  "inboxDir": "C:/Users/nihar/OneDrive/Documents/Obsidian Vault/GMAT_2026/_inbox",
+  "outputs": [
+    "index.html",
+    "C:/Users/nihar/.gemini/antigravity/brain/ee83373d-2c69-4600-adb4-a0272d1c3d3a/gmat-corner.html"
+  ],
+  "examDate": "2027-02-10T00:00:00+05:30",
+  "targetScore": 695,
+  "scoreSteps": [615, 655, 695],
+  "sectionTargets": { "VR": 85, "QR": 85, "DI": 83 },
+  "thresholds": {
+    "par": { "VR": 1.95, "QR": 2.14, "DI": 2.25 },
+    "bailCut": { "VR": 2.75, "QR": 2.50, "DI": 2.50 },
+    "bailRc": 3.25,
+    "bailMsr": 3.50,
+    "slowHitMin": 3.00,
+    "sinkMin": 3.50,
+    "rushMax": 0.75,
+    "buzzerMax": 0.35,
+    "quadSplit": 2.50,
+    "goalWastedPct": 22
+  }
+}
