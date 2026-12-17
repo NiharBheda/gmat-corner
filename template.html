@@ -31,17 +31,17 @@
       --grid: rgba(15, 23, 42, 0.048);
       --band: rgba(52, 84, 180, 0.026);
       --fg: #0f172a;
-      --fg-sec: #475569;
-      --fg-muted: #7c8aa0;
+      --fg-sec: #334155;
+      --fg-muted: #566378;
       --pri: #3454b4;
       --pri-bright: #4365cc;
       --pri-soft: rgba(52, 84, 180, 0.10);
       --ok: #1f7a5a;
       --ok-bar: #288967;
       --ok-soft: rgba(40, 137, 103, 0.11);
-      --warn: #a66912;
-      --warn-bar: #c98622;
-      --warn-soft: rgba(201, 134, 34, 0.12);
+      --warn: #475569;
+      --warn-bar: #64748b;
+      --warn-soft: rgba(71, 85, 105, 0.10);
       --err: #b43c49;
       --err-bar: #c94e5b;
       --err-soft: rgba(201, 78, 91, 0.11);
@@ -69,17 +69,17 @@
       --grid: rgba(255, 255, 255, 0.055);
       --band: rgba(117, 150, 209, 0.035);
       --fg: #f1f5f9;
-      --fg-sec: #b4bfd0;
-      --fg-muted: #768399;
+      --fg-sec: #cbd5e1;
+      --fg-muted: #8b98ae;
       --pri: #7596e8;
       --pri-bright: #8aa7ee;
       --pri-soft: rgba(117, 150, 232, 0.16);
       --ok: #50ad8a;
       --ok-bar: #449878;
       --ok-soft: rgba(68, 152, 120, 0.17);
-      --warn: #e0a64b;
-      --warn-bar: #cb9036;
-      --warn-soft: rgba(203, 144, 54, 0.17);
+      --warn: #94a3b8;
+      --warn-bar: #64748b;
+      --warn-soft: rgba(148, 163, 184, 0.15);
       --err: #e0727d;
       --err-bar: #cb5d69;
       --err-soft: rgba(203, 93, 105, 0.17);
@@ -245,6 +245,21 @@
     .gc-step-chip { padding: 1px 6px; border-radius: 5px; background: var(--surface); }
     .gc-step-chip.next { background: var(--pri-soft); color: var(--pri); font-weight: 600; }
     .gc-step-chip.cleared { background: var(--ok-soft); color: var(--ok); font-weight: 600; }
+
+    /* Decision Card, Target Bands, Waterfall & 2x2 Quadrant */
+    .gc-decision-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; align-items: stretch; }
+    .gc-target-band { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border-radius: 12px; background: var(--surface-subtle); border: 1px solid var(--border); }
+    .gc-band-track { position: relative; height: 8px; border-radius: 99px; background: var(--surface); overflow: hidden; }
+    .gc-band-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 99px; }
+    .gc-quad-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .gc-quad-cell {
+      padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--surface-subtle); cursor: pointer; text-align: left; font-family: inherit;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+    .gc-quad-cell:hover { border-color: var(--pri); background: var(--surface-hover); }
+    #ledger-card:hover::after { opacity: 0 !important; }
+    #ledger-card .click-row:hover { background: var(--surface-hover); }
 
     /* Editorial Section Header */
     .gc-sec-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; padding: 0 2px; }
@@ -536,7 +551,7 @@
     @media (max-width: 820px) {
       .gc-topbar-in { padding-left: 14px; padding-right: 14px; }
       .gc-wrap { padding: 18px 14px 40px; }
-      .gc-grid-3, .gc-grid-2, .gc-cluster-grid, .gc-bento-4, .gc-fixes-grid { grid-template-columns: 1fr; }
+      .gc-grid-3, .gc-grid-2, .gc-cluster-grid, .gc-bento-4, .gc-fixes-grid, .gc-decision-grid { grid-template-columns: 1fr; }
       .gc-lane { grid-template-columns: 1fr; gap: 6px; }
       .gc-tdiv { display: none; }
       .gc-input { min-width: 150px; flex: 1; }
@@ -711,7 +726,31 @@
       redrill: loadRedrillState()
     };
 
-    function getRedrillStatus(m, r) { return state.redrill[`id_${r[2]}`] || state.redrill[redrillKey(m, r)] || "Untouched"; }
+    const SR_DAYS = [1, 3, 7];
+    function getRedrillRecord(m, r) {
+      const raw = state.redrill[`id_${r[2]}`] || state.redrill[redrillKey(m, r)];
+      if (!raw) return { status: "Untouched", step: 0, nextDueAt: null };
+      if (typeof raw === "string") {
+        if (raw === "Redrilled Clean") return { status: "Redrilled Clean", step: 1, nextDueAt: Date.now() + 3 * 86400000 };
+        return { status: raw, step: 0, nextDueAt: Date.now() };
+      }
+      return raw;
+    }
+    function getRedrillStatus(m, r) { return getRedrillRecord(m, r).status || "Untouched"; }
+    function isRedrillDue(m, r) {
+      const rec = getRedrillRecord(m, r);
+      if (rec.status === "Untouched") return r[8] !== "Correct";
+      if (rec.step >= 3) return false;
+      return rec.nextDueAt != null && Date.now() >= rec.nextDueAt;
+    }
+    function getRedrillDueLabel(m, r) {
+      const rec = getRedrillRecord(m, r);
+      if (rec.status === "Untouched") return "Untouched";
+      if (rec.step >= 3) return "Mastered";
+      if (rec.nextDueAt != null && Date.now() >= rec.nextDueAt) return `Due (${SR_DAYS[rec.step] || 1}d)`;
+      const daysLeft = Math.max(1, Math.ceil(((rec.nextDueAt || Date.now()) - Date.now()) / 86400000));
+      return `${rec.status} · ${daysLeft}d`;
+    }
     function persistRedrill() {
       try { localStorage.setItem("gmat_corner_redrill_v2", JSON.stringify(state.redrill)); } catch (_) {}
       updateHeaderStats();
@@ -719,7 +758,16 @@
     function saveRedrill(key, val, rowObj) {
       const idKey = rowObj ? `id_${rowObj[2]}` : null;
       if (val === "Untouched") { delete state.redrill[key]; if (idKey) delete state.redrill[idKey]; }
-      else { if (idKey) state.redrill[idKey] = val; state.redrill[key] = val; }
+      else {
+        const prevRaw = (idKey && state.redrill[idKey]) || state.redrill[key];
+        const prevStep = (prevRaw && typeof prevRaw === "object" && Number.isFinite(prevRaw.step)) ? prevRaw.step : -1;
+        let nextStep = 0;
+        if (val === "Redrilled Clean") nextStep = Math.min(3, prevStep + 1);
+        const days = SR_DAYS[Math.min(2, nextStep)] || 7;
+        const rec = { status: val, step: nextStep, updatedAt: Date.now(), nextDueAt: nextStep >= 3 ? null : Date.now() + days * 86400000 };
+        if (idKey) state.redrill[idKey] = rec;
+        state.redrill[key] = rec;
+      }
       persistRedrill();
     }
     function syncThemeIcon() {
@@ -873,11 +921,28 @@
       const el = document.getElementById("countdown");
       if (el) el.textContent = (diff > 0 ? diff : 0) + "d";
     }
+    function updateLedgerNavBadge(filteredCount) {
+      const navL = document.getElementById("nav-ledger");
+      if (!navL) return;
+      const totalQs = MOCKS.reduce((s, m) => s + m.qs.length, 0);
+      if (state.tab === "ledger" && typeof filteredCount === "number" && filteredCount !== totalQs) {
+        navL.innerHTML = `Forensic Ledger <span class="gc-tab-cnt mono">${filteredCount}/${totalQs}</span>`;
+      } else {
+        const scopedQs = state.tab === "overview" && state.activeMockIdx >= 0
+          ? (MOCKS[state.activeMockIdx]?.qs.length || totalQs)
+          : state.tab === "skills"
+            ? sliceMocks(state.scopeWin, state.scopeSingleIdx).reduce((s, m) => s + m.qs.length, 0)
+            : totalQs;
+        navL.innerHTML = `Forensic Ledger <span class="gc-tab-cnt mono">${scopedQs}</span>`;
+      }
+    }
+
     function updateHeaderStats() {
       if (!MOCKS.length) {
         const cl = document.getElementById("hdr-closure"), tr = document.getElementById("hdr-trend");
         if (cl) cl.textContent = "0% (0/0)";
         if (tr) tr.textContent = "—";
+        updateLedgerNavBadge(0);
         return;
       }
       const seen = new Map();
@@ -887,9 +952,10 @@
       }));
       const uniqueMisses = [...seen.values()];
       const closed = uniqueMisses.filter(({ m, r }) => getRedrillStatus(m, r) === "Redrilled Clean").length;
+      const dueCnt = uniqueMisses.filter(({ m, r }) => isRedrillDue(m, r)).length;
       const pctC = uniqueMisses.length ? Math.round((closed / uniqueMisses.length) * 100) : 100;
       const clEl = document.getElementById("hdr-closure");
-      if (clEl) clEl.textContent = `${pctC}% (${closed}/${uniqueMisses.length})`;
+      if (clEl) clEl.textContent = `${pctC}% (${closed}/${uniqueMisses.length}) · ${dueCnt} due`;
 
       const latest = MOCKS[MOCKS.length - 1];
       const best = MOCKS.reduce((mx, m) => Math.max(mx, m.total), 0);
@@ -904,10 +970,7 @@
         if (trLbl) trLbl.textContent = "3M / Best";
         if (trEl && latest) trEl.textContent = `${ma3}/${best} · ${latest.total}`;
       }
-
-      const totalQs = MOCKS.reduce((s, m) => s + m.qs.length, 0);
-      const navL = document.getElementById("nav-ledger");
-      if (navL) navL.innerHTML = `Forensic Ledger <span class="gc-tab-cnt mono">${totalQs}</span>`;
+      updateLedgerNavBadge();
     }
 
     function badge(tier) {
@@ -967,13 +1030,16 @@
       const opts = [
         ...(includeAll ? [{ value: -1, label: "All Mocks", btnLabel: `All Mocks (${MOCKS.length})`, meta: `${MOCKS.length} mocks` }] : []),
         ...MOCKS.map((m, i) => ({
-          value: i, label: `M${m.idx} · ${m.short}`, btnLabel: `M${m.idx} · ${m.short} · ${m.total}`, meta: `${m.total} (${m.date.slice(5)})`
+          value: i,
+          label: `M${m.idx} · ${m.short} (${m.attemptType || "Fresh"})`,
+          btnLabel: `M${m.idx} · ${m.short} · ${m.total}`,
+          meta: `${m.total} · ${m.attemptType || "Fresh"} · ${m.date.slice(5)}`
         }))
       ];
       return `
         <div class="gc-stepper">
           <button type="button" class="gc-step-btn ${clsPrefix}-prev" ${cur <= minIdx ? "disabled" : ""} title="Previous mock ([)">‹</button>
-          ${renderDropdown(`${clsPrefix}-dd`, opts, cur, { cls: `${clsPrefix}-sel`, minWidth: "188px" })}
+          ${renderDropdown(`${clsPrefix}-dd`, opts, cur, { cls: `${clsPrefix}-sel`, minWidth: "212px" })}
           <button type="button" class="gc-step-btn ${clsPrefix}-next" ${cur >= MOCKS.length - 1 ? "disabled" : ""} title="Next mock (])">›</button>
         </div>
       `;
@@ -1171,9 +1237,11 @@
           <span class="gc-tag">${esc(r[19] || "MC")}</span>
           <span class="gc-tag">${esc(r[20] || "Standard")}</span>
           ${r[6] && m.sets[r[6]] ? `<span class="gc-tag">${esc(m.sets[r[6]])}</span>` : ""}
-          ${r[15] ? `<span class="gc-tag gc-tag-err">${esc(r[15])}</span>` : ""}
+          ${r[15] ? `<span class="gc-tag gc-tag-err" title="${esc(r[22] || r[15])}">${esc(r[15])}</span>` : ""}
+          ${r[22] && r[22] !== r[15] ? `<span class="gc-tag c-muted">${esc(r[22])}</span>` : ""}
           <span title="Estimated impact tier (not official GMAC IRT difficulty)">Impact ${badge(r[14])}</span>
           <span style="font-weight:600" class="${r[8] === "Correct" ? "c-ok" : "c-err"}">${esc(r[8])}</span>
+          <span class="gc-pill mono" style="margin-left:auto;">SR: ${esc(getRedrillDueLabel(m, r))}</span>
         </div>
         <div style="display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 0.95fr;gap:8px;">
           <div class="gc-recessed" style="padding:10px;"><div class="gc-eyebrow">Marked → Key</div><div class="mono" style="font-weight:600;margin-top:4px;font-size:13.5px;white-space:nowrap;">${esc(r[9] || "—")} → ${esc(r[10])}</div></div>
@@ -1227,14 +1295,14 @@
         isDark,
         card: cs.getPropertyValue("--card").trim() || (isDark ? "#11141d" : "#ffffff"),
         fg: cs.getPropertyValue("--fg").trim() || (isDark ? "#f1f5f9" : "#0f172a"),
-        muted: cs.getPropertyValue("--fg-muted").trim() || (isDark ? "#768399" : "#7c8aa0"),
+        muted: cs.getPropertyValue("--fg-muted").trim() || (isDark ? "#8b98ae" : "#566378"),
         pri: cs.getPropertyValue("--pri").trim() || (isDark ? "#7596e8" : "#3454b4"),
         err: cs.getPropertyValue("--err").trim() || (isDark ? "#e0727d" : "#b43c49"),
         brd: cs.getPropertyValue("--border").trim() || (isDark ? "rgba(255,255,255,0.09)" : "rgba(15,23,42,0.082)"),
         grid: cs.getPropertyValue("--grid").trim() || (isDark ? "rgba(255,255,255,0.055)" : "rgba(15,23,42,0.048)"),
         band: cs.getPropertyValue("--band").trim() || (isDark ? "rgba(117,150,209,0.035)" : "rgba(52,84,180,0.026)"),
         ok: cs.getPropertyValue("--ok-bar").trim() || (isDark ? "#449878" : "#288967"),
-        warn: cs.getPropertyValue("--warn-bar").trim() || (isDark ? "#cb9036" : "#c98622"),
+        warn: cs.getPropertyValue("--warn-bar").trim() || "#64748b",
         miss: cs.getPropertyValue("--err-bar").trim() || (isDark ? "#cb5d69" : "#c94e5b")
       };
     }
@@ -1266,7 +1334,21 @@
 
     let trajHitPoints = [], hoveredMockIdx = null;
     let ekgHitBoxes = [], burnHitBoxes = [], scatHitPts = [], beHitSlots = [];
-    let hoveredKey = null, hoveredBeIdx = null;
+    let hoveredKey = null, hoveredBeIdx = null, chartAnimProgress = 1, chartAnimRaf = null;
+    function animateOverviewCharts() {
+      if (typeof requestAnimationFrame !== "function") { chartAnimProgress = 1; redrawActiveCharts(); return; }
+      if (chartAnimRaf) cancelAnimationFrame(chartAnimRaf);
+      const start = performance.now();
+      chartAnimProgress = 0.08;
+      const tick = now => {
+        const t = Math.min(1, (now - start) / 220);
+        chartAnimProgress = 1 - Math.pow(1 - t, 3);
+        redrawActiveCharts();
+        if (t < 1) chartAnimRaf = requestAnimationFrame(tick);
+        else { chartAnimProgress = 1; chartAnimRaf = null; }
+      };
+      chartAnimRaf = requestAnimationFrame(tick);
+    }
 
     function buildSectionRows(mObj, secMode) {
       if (!mObj) return { rows: [], spans: [], debts: [], isFull: secMode === "ALL", isAll: false };
@@ -1461,7 +1543,7 @@
         const isHov = hoveredKey === `${it.sec}_${it.q}`;
         if (isHov) { ctx.fillStyle = T.isDark ? "rgba(255,255,255,0.045)" : "rgba(52,84,180,0.05)"; ctx.fillRect(padL + i * slotW, padT, slotW, ch); }
         const x = padL + i * slotW + (slotW - barW) / 2;
-        const barH = Math.max(4, Math.min(ch, (it.t / maxT) * ch));
+        const barH = Math.max(4, Math.min(ch, (it.t / maxT) * ch * chartAnimProgress));
         const y = padT + ch - barH;
         const col = it.isAll
           ? (it.hitRate >= 0.75 ? (it.t >= 3.0 ? T.warn : T.ok) : it.hitRate >= 0.45 ? T.warn : T.miss)
@@ -1496,7 +1578,7 @@
       spans.forEach(sp => {
         const sPts = [];
         for (let k = 0; k < sp.count; k++) {
-          const i = sp.startIdx + k, p = { x: padL + i * slotW + slotW / 2, y: padT + ch * (0.5 - Math.max(-1, Math.min(1, debts[i] / maxD)) * 0.42) };
+          const i = sp.startIdx + k, p = { x: padL + i * slotW + slotW / 2, y: padT + ch * (0.5 - Math.max(-1, Math.min(1, (debts[i] * chartAnimProgress) / maxD)) * 0.42) };
           sPts.push(p); pts[i] = p;
         }
         ctx.beginPath(); strokeSmooth(ctx, sPts); ctx.stroke();
@@ -1816,7 +1898,7 @@
         { label: "0:45–1:30 (Fast)", check: t => t >= 0.75 && t < 1.5, hits: 0, tot: 0 },
         { label: "1:30–2:30 (Par)", check: t => t >= 1.5 && t < 2.5, hits: 0, tot: 0 },
         { label: "2:30–3:30 (Slow)", check: t => t >= 2.5 && t < 3.5, hits: 0, tot: 0 },
-        { label: ">=3:30 (Sink)", check: t => t >= 3.5, hits: 0, tot: 0 }
+        { label: "≥3:30 (Sink)", check: t => t >= 3.5, hits: 0, tot: 0 }
       ];
       rows.forEach(({ r }) => { const b = bins.find(x => x.check(r[11])); if (b) { b.tot++; if (r[8] === "Correct") b.hits++; } });
       return bins.map(b => ({ label: b.label, hits: b.hits, tot: b.tot, pct: b.tot ? Math.round((b.hits / b.tot) * 1000) / 10 : 0 }));
@@ -1850,11 +1932,12 @@
       const pool = m.isAll ? m.allRows.map(x => x.r) : m.qs;
       const topSink = [...pool].sort((a, b) => b[11] - a[11])[0];
       const dTot = m.isAll ? MOCKS[MOCKS.length - 1].total - MOCKS[0].total : (prev ? m.total - prev.total : null);
-      const rushCnt = pool.filter(r => r[8] !== "Correct" && r[11] < 0.75).length;
-      const accLeak = pool.filter(r => r[8] !== "Correct" && r[11] >= 0.75 && r[11] < 3.5).length;
-      const selLeak = pool.filter(r => r[11] >= 3.0).length;
+      const misses = pool.filter(r => r[8] !== "Correct");
+      const sinkMiss = misses.filter(r => r[11] >= 3.5).length;
+      const midMiss = misses.filter(r => r[11] >= 0.75 && r[11] < 3.5).length;
+      const rushMiss = misses.filter(r => r[11] < 0.75).length;
       const pivotTxt = topSink && topSink[11] >= 3.5
-        ? `${topSink[1]} Q${topSink[0]} stalled ${fmtClock(topSink[11])} (${rushCnt} rushed misses)`
+        ? `${topSink[1]} Q${topSink[0]} stalled ${fmtClock(topSink[11])} (${rushMiss} rushed misses)`
         : `Wasted time was ${zyPct(m).toFixed(1)}%`;
       const lead = m.isAll
         ? `<strong>${esc(m.short)} (Avg ${m.total})</strong> · latest <strong>${MOCKS[MOCKS.length - 1].total}</strong>`
@@ -1866,14 +1949,105 @@
           <div class="gc-verdict-line">
             ${lead} — <span class="font-serif-em ${dTot !== null && dTot < 0 ? "gc-pivot-err" : "gc-pivot"}">${esc(pivotTxt)}</span>
           </div>
-          <div class="gc-leaks-strip mono">
-            <span title="Mid-pace concept/slip misses (0:45-3:29)">Accuracy leaks <strong>${accLeak}</strong></span>
+          <div class="gc-leaks-strip mono" title="Mutually exclusive miss split summing to Total Misses (${misses.length})">
+            <span>Misses <strong>${misses.length}</strong>:</span>
+            <span>Sinks ≥3:30 <strong>${sinkMiss}</strong></span>
             <span class="gc-pulse-div"></span>
-            <span title="Questions exceeding 3:00 (time sink or slow hit)">Selection leaks <strong>${selLeak}</strong></span>
+            <span>Mid-pace <strong>${midMiss}</strong></span>
             <span class="gc-pulse-div"></span>
-            <span title="Forced sub-45s guesses or NA timeouts">Rush / NA <strong>${rushCnt}</strong></span>
+            <span>Rush / NA &lt;0:45 <strong>${rushMiss}</strong></span>
           </div>
         </div>
+      `;
+    }
+
+    function renderWaterfallSvg(m) {
+      const gapTotal = Math.max(0, TARGET_SCORE - m.total);
+      const secGaps = ["VR", "QR", "DI"].map(k => ({ k, g: Math.max(0, SEC_TARGETS[k] - m.sec[k].score) }));
+      const sumGap = secGaps.reduce((s, x) => s + x.g, 0) || 1;
+      const contribs = secGaps.map((x, idx) => {
+        const pts = idx < 2 ? Math.round((x.g / sumGap) * gapTotal) : Math.max(0, gapTotal - Math.round((secGaps[0].g / sumGap) * gapTotal) - Math.round((secGaps[1].g / sumGap) * gapTotal));
+        return { k: x.k, pts, secGap: x.g };
+      });
+      const W = 420, H = 166, padL = 14, padR = 14, padT = 24, padB = 26, cw = W - padL - padR, ch = H - padT - padB;
+      const minY = Math.min(450, m.total - 30), maxY = 720;
+      const yOf = v => padT + ch * (1 - (Math.max(minY, Math.min(maxY, v)) - minY) / (maxY - minY));
+      const bars = [];
+      let cur = m.total;
+      bars.push({ lbl: "Now", v0: minY, v1: cur, text: String(cur), col: "var(--fg-sec)" });
+      contribs.forEach(c => {
+        const next = cur + c.pts;
+        bars.push({ lbl: `+${c.k}`, v0: cur, v1: next, text: c.pts > 0 ? `+${c.pts}` : "0", col: c.pts > 0 ? "var(--err-bar)" : "var(--ok-bar)" });
+        cur = next;
+      });
+      bars.push({ lbl: "Goal", v0: minY, v1: TARGET_SCORE, text: String(TARGET_SCORE), col: "var(--pri)" });
+      const slotW = cw / bars.length, barW = Math.min(44, slotW * 0.56);
+      return `
+        <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:166px;display:block;">
+          ${[500, 600, 695].map(v => {
+            const y = yOf(v).toFixed(1);
+            return `<line x1="${padL}" x2="${W - padR}" y1="${y}" y2="${y}" stroke="var(--grid)" stroke-width="1" ${v === 695 ? 'stroke-dasharray="4 4"' : ""}/>`;
+          }).join("")}
+          ${bars.map((b, i) => {
+            const x = padL + i * slotW + (slotW - barW) / 2;
+            const yTop = yOf(b.v1), yBot = yOf(b.v0), bh = Math.max(4, yBot - yTop);
+            return `
+              <rect x="${x.toFixed(1)}" y="${yTop.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="5" fill="${b.col}" opacity="0.88"/>
+              <text x="${(x + barW / 2).toFixed(1)}" y="${(yTop - 6).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="700" fill="${b.col}" font-family="JetBrains Mono,monospace">${b.text}</text>
+              <text x="${(x + barW / 2).toFixed(1)}" y="${H - 7}" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--fg-muted)" font-family="Inter,sans-serif">${b.lbl}</text>
+            `;
+          }).join("")}
+        </svg>
+      `;
+    }
+
+    function buildDecisionCardHtml(m) {
+      if (!m) return "";
+      const gapTotal = Math.max(0, TARGET_SCORE - m.total);
+      const secGaps = ["VR", "QR", "DI"].map(k => ({
+        k, cur: m.sec[k].score, tgt: SEC_TARGETS[k], gap: Math.max(0, SEC_TARGETS[k] - m.sec[k].score)
+      }));
+      const sumGap = secGaps.reduce((s, x) => s + x.gap, 0) || 1;
+      return `
+        <section class="gc-card">
+          <div class="gc-decision-grid">
+            <div style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+              <div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+                  <span class="gc-eyebrow">Decision Brief · Gap to 695</span>
+                  <span class="gc-pill ${gapTotal > 0 ? "gc-pill-err" : "gc-pill-ok"} mono">${gapTotal > 0 ? `+${gapTotal} pts needed` : "Target Reached"}</span>
+                </div>
+                <div style="font-size:13px;color:var(--fg-sec);margin-top:6px;">
+                  Target sum <strong>253</strong> across sections (${["VR 85 target", "QR 85 target", "DI 83 target"].join(" · ")}). Your ${m.isAll ? "average" : "current"} sum is <strong class="mono">${m.sum}</strong>.
+                </div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                ${secGaps.map(s => {
+                  const share = Math.round((s.gap / sumGap) * 100);
+                  const pctFill = Math.max(6, Math.min(100, Math.round(((s.cur - 60) / (s.tgt - 60)) * 100)));
+                  return `
+                    <div class="gc-target-band">
+                      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;">
+                        <span style="font-weight:600;">${s.k} <span class="mono">${s.cur}</span> <span class="c-muted">→ ${s.tgt} target</span></span>
+                        <span class="mono ${s.gap > 0 ? "c-err" : "c-ok"}" style="font-weight:600;">${s.gap > 0 ? `+${s.gap} needed (${share}% of gap)` : "At target"}</span>
+                      </div>
+                      <div class="gc-band-track">
+                        <div class="gc-band-fill" style="width:${pctFill}%;background:${s.gap === 0 ? "var(--ok-bar)" : s.gap >= 8 ? "var(--err-bar)" : "var(--pri)"};"></div>
+                      </div>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;justify-content:space-between;">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                <span class="gc-eyebrow">Gap-to-695 Waterfall by Section</span>
+                <span class="c-muted mono" style="font-size:11px;">Sum ${m.sum} → 253</span>
+              </div>
+              ${renderWaterfallSvg(m)}
+            </div>
+          </div>
+        </section>
       `;
     }
 
@@ -1886,21 +2060,21 @@
         .filter(s => s[2] < s[3])
         .sort((a, b) => (a[2] - a[3]) - (b[2] - b[3]))
         .slice(0, 2);
+      const duePool = m.isAll ? m.allRows : m.qs.map(r => ({ m, r }));
+      const dueCnt = duePool.filter(({ m: km, r }) => isRedrillDue(km, r)).length;
       const fix1Sub = wf.clipped.length
-        ? `Capping ${wf.clipped.length} over-par items reclaims ${fmtClock(wf.savedMin)} ${bailLabel} and prevents ~${wf.rescued} rushed misses.`
+        ? `Biggest leak: ${wf.clipped.length} over-par items cost ${fmtClock(wf.savedMin)} ${bailLabel} and triggered ~${wf.rescued} forced rushes.`
         : `Timing stayed inside cutoffs ${bailLabel}. Keep early Q1–7 pacing steady.`;
       const fix2Title = weakSubs.length
-        ? `Drill ${weakSubs.map(s => `${s[1]} ${s[0]} (${s[2]}${s[4] ? ` · ${s[4]}` : ""})`).join(" + ")}`
+        ? `Today's Drill: ${weakSubs.map(s => `${s[1]} ${s[0]} (${s[2]}${s[4] ? ` · ${s[4]}` : ""})`).join(" + ")}`
         : "Maintain Sub-Score Balance Above 5-Yr Mean";
-      const fix2Sub = weakSubs.length
-        ? "Lowest skill gaps vs 5-yr mean — closing these unlocks your next milestone jump."
-        : "All 20 sub-scores sit at or above the 5-year mean.";
+      const fix2Sub = `${dueCnt} missed questions are due in your Spaced Repetition queue (1d / 3d / 7d).`;
       return `
         <div class="gc-fixes-grid">
           <div class="gc-fix-card">
             <span class="gc-fix-num mono">1</span>
             <div style="min-width:0;">
-              <div class="gc-fix-title">Hard-Bail Over-Par Questions (Reclaim ${fmtClock(wf.savedMin)})</div>
+              <div class="gc-fix-title">Next Action Today: Hard-Bail Over-Par Items (Reclaim ${fmtClock(wf.savedMin)})</div>
               <div class="gc-fix-sub">${esc(fix1Sub)}</div>
             </div>
           </div>
@@ -1912,6 +2086,44 @@
             </div>
           </div>
         </div>
+      `;
+    }
+
+    function renderTimeAccuracyQuadHtml(rows) {
+      let fc = 0, sc = 0, fw = 0, sw = 0;
+      rows.forEach(({ r }) => {
+        const fast = r[11] < 2.5, ok = r[8] === "Correct";
+        if (ok && fast) fc++;
+        else if (ok && !fast) sc++;
+        else if (!ok && fast) fw++;
+        else sw++;
+      });
+      const tot = Math.max(1, rows.length);
+      const pct = v => Math.round((v / tot) * 100);
+      const cells = [
+        { k: "FC", title: "Fast-Correct (<2:30)", cnt: fc, col: "c-ok", note: "Target zone · keep pacing" },
+        { k: "SC", title: "Slow-Correct (≥2:30)", cnt: sc, col: "", note: "Banked accuracy, spent clock" },
+        { k: "FW", title: "Fast-Wrong (<2:30)", cnt: fw, col: "c-err", note: "Concept gaps or late rushes" },
+        { k: "SW", title: "Slow-Wrong (≥2:30)", cnt: sw, col: "c-err", note: "Highest-cost time sinks" }
+      ];
+      return `
+        <section class="gc-card">
+          <div class="gc-card-head" style="margin-bottom:10px;">
+            <div><h3 class="gc-card-title">Time vs Accuracy Quadrant</h3><div class="gc-card-sub">2×2 split at 2:30 cutoff · click a cell to inspect in Ledger</div></div>
+            <span class="gc-pill mono">${rows.length} Qs</span>
+          </div>
+          <div class="gc-quad-grid">
+            ${cells.map(c => `
+              <button type="button" data-qd="${c.k}" class="qd-btn gc-quad-cell">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                  <span style="font-size:12px;font-weight:600;color:var(--fg-sec);">${c.title}</span>
+                  <span class="mono ${c.col}" style="font-size:16px;font-weight:700;">${c.cnt}</span>
+                </div>
+                <div class="gc-cell-sub mono" style="margin-top:4px;">${pct(c.cnt)}% · ${c.note}</div>
+              </button>
+            `).join("")}
+          </div>
+        </section>
       `;
     }
 
@@ -2071,7 +2283,7 @@
           </div>
 
           <div class="gc-card gc-kpi-card">
-            <div class="gc-kpi-head"><span class="gc-eyebrow">Section Pacing Sparks</span><span class="gc-pill mono">${m.sum} / 253</span></div>
+            <div class="gc-kpi-head"><span class="gc-eyebrow">Section Pacing Sparks</span><span class="gc-pill mono" title="Section score sum out of 253 target sum (VR 85 + QR 85 + DI 83)">${m.sum} / 253 target</span></div>
             <div style="display:flex;flex-direction:column;gap:8px;" class="tabular-nums">
               ${secList.map(s => `
                 <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;">
@@ -2079,12 +2291,12 @@
                   ${renderSplitClipSpark(m.isAll ? latest : m, s.k)}
                   <span style="display:inline-flex;align-items:baseline;gap:3px;">
                     <span class="mono ${s.col}" style="font-weight:700;">${s.curS}</span>
-                    <span class="mono c-muted" style="font-size:10.5px;">/${s.tgt}</span>
+                    <span class="mono c-muted" style="font-size:10.5px;">/${s.tgt} tgt</span>
                   </span>
                 </div>
               `).join("")}
             </div>
-            <div class="gc-kpi-foot">${m.isAll ? `Avg scores · M${latest.idx} sparks` : "Above line = clock banked · below = debt"}</div>
+            <div class="gc-kpi-foot">${m.isAll ? `Avg scores vs section targets · M${latest.idx} sparks` : "Above line = clock banked · below = debt"}</div>
           </div>
 
           <div class="gc-card gc-kpi-card">
@@ -2146,7 +2358,7 @@
       const cwCardHtml = `
         <section class="gc-card" style="display:flex;flex-direction:column;">
           <div class="gc-card-head">
-            <div><h3 class="gc-card-title">Slow Hits (&gt;=3:00)</h3><div class="gc-card-sub">Correct answers that still drained your remaining time</div></div>
+            <div><h3 class="gc-card-title">Slow Hits (≥3:00)</h3><div class="gc-card-sub">Correct answers that still drained your remaining time</div></div>
             <span class="gc-pill mono">${costlyWins.length} hits</span>
           </div>
           <div class="gc-list gc-glide-box" style="max-height:175px;">
@@ -2158,7 +2370,7 @@
                 </span>
                 <span class="gc-pill gc-pill-warn mono">${fmtClock(r[11])}</span>
               </div>
-            `).join("") : `<div class="c-muted" style="padding:18px 0;">Zero &gt;=3:00 hits in this scope.</div>`}
+            `).join("") : `<div class="c-muted" style="padding:18px 0;">Zero ≥3:00 hits in this scope.</div>`}
           </div>
           <div class="gc-kpi-foot" style="margin-top:auto;padding-top:10px;">Top ${Math.min(5, costlyWins.length)} of ${costlyWins.length} shown · scroll or click row</div>
         </section>
@@ -2171,10 +2383,11 @@
         <section class="gc-page-hero">
           <div>
             <h2 class="gc-page-h1">${esc(m.short)} Overview</h2>
-            <p class="gc-page-sub">${esc(m.name)} · ${esc(m.date)} · ${esc(m.order)}</p>
+            <p class="gc-page-sub">${esc(m.name)} ${!m.isAll ? `· <span class="gc-pill mono" style="padding:1px 7px;">${esc(m.attemptType || "Fresh")}</span> ` : ""}· ${esc(m.date)} · ${esc(m.order)}</p>
           </div>
           <div class="gc-tgroup">${renderMockStepper("top", state.activeMockIdx, true)}</div>
         </section>
+        ${buildDecisionCardHtml(m)}
         ${buildVerdictHtml(m, prev)}
         ${buildTopFixesHtml(m)}
         ${kpiRow}
@@ -2213,6 +2426,7 @@
             ${beCardHtml}
             ${trajCardHtml}
           </div>
+          ${renderTimeAccuracyQuadHtml(bottomRows)}
           <div class="gc-grid-2">
             ${cwCardHtml}
             <section class="gc-card">
@@ -2280,12 +2494,39 @@
       });
 
       const lanes = renderStimulusLanes(mocks);
+      const skillSampleN = (sec, name) => {
+        const allQ = getRowsFromMocks(mocks).map(x => x.r).filter(r => r[1] === sec);
+        if (sec === "VR") {
+          if (name === "Reading Comprehension") return allQ.filter(r => r[4] === "RC").length;
+          if (name === "Critical Reasoning") return allQ.filter(r => r[4] === "CR").length;
+          return allQ.filter(r => r[3] === name).length;
+        }
+        if (sec === "QR") {
+          if (name === "Pure Contexts") return allQ.filter(r => r[4] === "Pure").length;
+          if (name === "Real Contexts") return allQ.filter(r => r[4] === "Real").length;
+          if (name === "Arithmetic" || name === "Algebra") return allQ.filter(r => r[3] === name).length;
+          if (name.startsWith("Rates")) return allQ.filter(r => /rate|ratio|percent|fraction|work|speed|mixture/i.test(r[5])).length;
+          if (name.startsWith("Value")) return allQ.filter(r => /number|factor|divis|prime|order|integer|value|remainder|digit/i.test(r[5])).length;
+          if (name.startsWith("Equal")) return allQ.filter(r => /inequal|equat|alg|exponent|root|quadratic|function|absolute/i.test(r[5])).length;
+          if (name.startsWith("Counting")) return allQ.filter(r => /count|set|prob|stat|mean|median|overlap|permut|combin|series/i.test(r[5])).length;
+        }
+        if (sec === "DI") {
+          if (name === "Graphs & Tables") return allQ.filter(r => r[4] === "G&T").length;
+          if (name === "Two-Part Analysis") return allQ.filter(r => r[4] === "TPA").length;
+          if (name === "Multi-Source Reasoning") return allQ.filter(r => r[4] === "MSR").length;
+          if (name === "Data Sufficiency") return allQ.filter(r => r[4] === "DS").length;
+          if (name === "Math Related") return allQ.filter(r => r[3] === "Math").length;
+          if (name === "Non-Math Related") return allQ.filter(r => r[3] === "Non-Math").length;
+        }
+        return allQ.length;
+      };
+      const scopeDesc = isSingleWin ? `M${mocks[0].idx} · ${mocks[0].short} (${mocks[0].attemptType || "Fresh"})` : `${mocks.length} mocks combined`;
 
       return `
         <section class="gc-page-hero">
           <div>
             <h2 class="gc-page-h1">Skills &amp; Timing</h2>
-            <p class="gc-page-sub">All 20 GMAC sub-scores with percentiles, skill gaps, and passage sets</p>
+            <p class="gc-page-sub">All 20 GMAC sub-scores with sample sizes and passage sets · Scope: <strong>${esc(scopeDesc)}</strong></p>
           </div>
           <div class="gc-tgroup">
             ${windowPills("sw-btn", state.scopeWin, true)}
@@ -2303,30 +2544,35 @@
               <button data-fb="0" class="fb-btn gc-seg-btn ${!state.skillFilterBelow ? "active" : ""}">All 20</button>
               <button data-fb="1" class="fb-btn gc-seg-btn ${state.skillFilterBelow ? "active" : ""}">Below Mean Only</button>
             </div>
-          `, "CR skills, algebra/contexts & DI math splits")}
+          `, "Source: GMAC Official Focus Edition 5-Year Mean & Percentile Norms (2024–2026)")}
           <section class="gc-grid-3">
             ${[["VR", "Verbal Reasoning"], ["QR", "Quantitative Reasoning"], ["DI", "Data Insights"]].map(([sec, title]) => {
-              const sInfo = latestM.sec[sec];
+              const avgSecScore = Math.round(mocks.reduce((s, m) => s + m.sec[sec].score, 0) / mocks.length);
+              const secHeaderPill = isSingleWin
+                ? `${mocks[0].sec[sec].score} (${esc(mocks[0].sec[sec].pct)})`
+                : `Avg ${avgSecScore} / ${SEC_TARGETS[sec]} tgt`;
               const list = Object.values(subMap[sec]).filter(sk => !state.skillFilterBelow || sk.vals[sk.vals.length - 1] < sk.mean);
               return `
                 <div class="gc-card">
                   <div class="gc-card-head" style="margin-bottom:12px;">
                     <span class="gc-card-title">${title}</span>
-                    <span class="gc-pill mono">${sInfo.score} (${esc(sInfo.pct)})</span>
+                    <span class="gc-pill mono">${secHeaderPill}</span>
                   </div>
                   <div style="display:flex;flex-direction:column;gap:11px;">
                     ${list.length ? list.map(sk => {
                       const latestV = sk.vals[sk.vals.length - 1], baseV = isSingleWin ? latestV : Math.round(sk.vals.reduce((a, b) => a + b, 0) / sk.vals.length);
-                      const below = latestV < sk.mean, diff = latestV - baseV;
+                      const below = (isSingleWin ? latestV : baseV) < sk.mean, diff = latestV - baseV;
+                      const nSample = skillSampleN(sec, sk.name);
                       return `
                         <div class="gc-skill-row">
                           <div class="gc-skill-meta">
                             <span style="display:flex;align-items:center;gap:6px;font-weight:500;">
                               ${below ? `<span class="gc-dot" style="background:var(--err-bar);"></span>` : ""}
                               ${esc(sk.name)}
+                              <span class="c-muted mono" style="font-size:10px;">n=${nSample}</span>
                             </span>
                             <span class="mono tabular-nums" style="font-size:11px;">
-                              ${!isSingleWin ? `<span class="c-muted">${baseV} → </span>` : ""}
+                              ${!isSingleWin ? `<span class="c-muted">Avg ${baseV} · </span>` : ""}
                               <strong class="${below ? "c-err" : "c-ok"}">${latestV}</strong>
                               <span class="c-muted"> · ${esc(sk.pct)}</span>
                               ${!isSingleWin ? `<span class="c-muted"> (${diff >= 0 ? "+" : ""}${diff})</span>` : ""}
@@ -2454,7 +2700,7 @@
       const sinks = misses.filter(({ r }) => r[11] >= 3.5), rushes = misses.filter(({ r }) => r[11] < 0.75);
       if (sinks.length) {
         const sm = sinks.reduce((a, b) => a + b.r[11], 0);
-        clusters.push({ title: ">=3:30 Time Sinks", tag: "EXECUTION", score: sm + sinks.length * 2, stats: `${sinks.length} sinks (${fmtClock(sm)}) → ${rushes.length} rushed misses`, fix: "Bail strictly at 2:30 QR · 2:45 CR · 4:00 MSR" });
+        clusters.push({ title: "≥3:30 Time Sinks", tag: "EXECUTION", score: sm + sinks.length * 2, stats: `${sinks.length} sinks (${fmtClock(sm)}) → ${rushes.length} rushed misses`, fix: "Bail strictly at 2:30 QR · 2:45 CR · 4:00 MSR" });
       }
       const dsAll = rows.filter(({ r }) => r[4] === "DS"), dsMiss = dsAll.filter(({ r }) => r[8] !== "Correct");
       if (dsMiss.length >= 2) {
@@ -2483,7 +2729,12 @@
         if (state.ledgerMode === "CW" && !(r[8] === "Correct" && r[11] >= 3.0)) return false;
         if (state.ledgerMode === "SINK" && !(r[8] !== "Correct" && r[11] >= 3.5)) return false;
         if (state.ledgerMode === "RUSH" && !(r[8] !== "Correct" && r[11] < 0.75)) return false;
-        if (state.ledgerRedrill !== "ALL" && getRedrillStatus(m, r) !== state.ledgerRedrill) return false;
+        if (state.ledgerMode === "FC" && !(r[8] === "Correct" && r[11] < 2.5)) return false;
+        if (state.ledgerMode === "SC" && !(r[8] === "Correct" && r[11] >= 2.5)) return false;
+        if (state.ledgerMode === "FW" && !(r[8] !== "Correct" && r[11] < 2.5)) return false;
+        if (state.ledgerMode === "SW" && !(r[8] !== "Correct" && r[11] >= 2.5)) return false;
+        if (state.ledgerRedrill === "DUE") { if (!isRedrillDue(m, r)) return false; }
+        else if (state.ledgerRedrill !== "ALL" && getRedrillStatus(m, r) !== state.ledgerRedrill) return false;
         if (qLower) {
           const hay = `m${m.idx} ${m.short} ${r[1]} q${r[0]} ${r[2]} ${r[5]} ${r[15] || ""} ${r[16]} ${r[17]}`.toLowerCase();
           if (!hay.includes(qLower)) return false;
@@ -2508,9 +2759,11 @@
       state.ledgerPage = Math.max(1, Math.min(totalPages, state.ledgerPage));
       const start = (state.ledgerPage - 1) * PAGE_SIZE, slice = rows.slice(start, start + PAGE_SIZE);
       if (countEl) countEl.textContent = `${rows.length} items`;
+      updateLedgerNavBadge(rows.length);
 
       tbody.innerHTML = slice.length ? slice.map(({ m, r }) => {
-        const st = getRedrillStatus(m, r), stPill = st === "Redrilled Clean" ? "gc-pill-ok" : st === "Reviewed" ? "gc-pill-pri" : "", isMiss = r[8] !== "Correct";
+        const st = getRedrillStatus(m, r), srLbl = getRedrillDueLabel(m, r), due = isRedrillDue(m, r);
+        const stPill = st === "Redrilled Clean" ? "gc-pill-ok" : due ? "gc-pill-pri" : "", isMiss = r[8] !== "Correct";
         return `
           <tr data-mk="${m.id}" data-sec="${r[1]}" data-q="${r[0]}" class="l-row click-row">
             <td class="mono" style="font-weight:600;white-space:nowrap;">M${m.idx} ${r[1]} Q${r[0]}</td>
@@ -2522,7 +2775,7 @@
             </td>
             <td style="white-space:nowrap;" class="${r[15] ? "c-err" : "c-muted"}">${esc(r[15] || "—")}</td>
             <td style="white-space:nowrap;">${badge(r[14])}</td>
-            <td style="text-align:right;white-space:nowrap;"><span class="gc-pill ${stPill}">${st}</span></td>
+            <td style="text-align:right;white-space:nowrap;"><span class="gc-pill ${stPill}">${esc(srLbl)}</span></td>
           </tr>
         `;
       }).join("") : `<tr><td colspan="7" class="c-muted" style="text-align:center;padding:28px;">No questions match active filters.</td></tr>`;
@@ -2551,7 +2804,7 @@
       const shownTraps = state.showAllClusters ? traps : traps.slice(0, 3);
       return `
         <section class="gc-page-hero">
-          <div><h2 class="gc-page-h1">Forensic Ledger</h2><p class="gc-page-sub">Auto-ranked bottlenecks &amp; full question-level audit (hover rows for gliding bar)</p></div>
+          <div><h2 class="gc-page-h1">Forensic Ledger</h2><p class="gc-page-sub">Auto-ranked bottlenecks, 1d/3d/7d spaced repetition queue &amp; full audit</p></div>
           <div class="gc-tgroup">
             ${traps.length > 3 ? `<button id="toggle-clusters" class="gc-btn">${state.showAllClusters ? "Top 3" : `All ${traps.length}`}</button>` : ""}
             <button id="toggle-bailout" class="gc-btn">Bailout Targets ${state.showBailout ? "▴" : "▾"}</button>
@@ -2582,8 +2835,8 @@
               <div class="gc-seg">${["ALL","VR","QR","DI"].map(s => `<button data-ls="${s}" class="ls-btn gc-seg-btn ${state.ledgerSec === s ? "active" : ""}">${s}</button>`).join("")}</div>
             </div>
             <div class="gc-tgroup" style="flex:1;">
-              ${renderDropdown("l-mode", [{ value: "ALL", label: "All Outcomes" }, { value: "MISS", label: "Misses & NA Only" }, { value: "SINK", label: "Time Sinks" }, { value: "CW", label: "Slow Hits" }, { value: "RUSH", label: "Forced Rush" }], state.ledgerMode)}
-              ${renderDropdown("l-redrill", [{ value: "ALL", label: "All Redrill" }, { value: "Untouched", label: "Untouched" }, { value: "Reviewed", label: "Reviewed" }, { value: "Redrilled Clean", label: "Redrilled Clean" }], state.ledgerRedrill)}
+              ${renderDropdown("l-mode", [{ value: "ALL", label: "All Outcomes" }, { value: "MISS", label: "Misses & NA Only" }, { value: "SINK", label: "Time Sinks" }, { value: "CW", label: "Slow Hits" }, { value: "RUSH", label: "Forced Rush" }, { value: "FC", label: "Fast-Correct (<2:30)" }, { value: "SC", label: "Slow-Correct (≥2:30)" }, { value: "FW", label: "Fast-Wrong (<2:30)" }, { value: "SW", label: "Slow-Wrong (≥2:30)" }], state.ledgerMode)}
+              ${renderDropdown("l-redrill", [{ value: "ALL", label: "All Redrill" }, { value: "DUE", label: "Due Today (SR)" }, { value: "Untouched", label: "Untouched" }, { value: "Reviewed", label: "Reviewed" }, { value: "Redrilled Clean", label: "Redrilled Clean" }], state.ledgerRedrill)}
               <input id="l-search" type="text" placeholder="Search topic, sub-topic, error, ID..." value="${esc(state.search)}" class="gc-input" style="flex:1;" />
             </div>
             <div class="gc-tgroup">
@@ -2591,8 +2844,8 @@
               <span id="ledger-count" class="c-muted tabular-nums mono" style="font-size:12px;">0 items</span>
             </div>
           </div>
-          <section class="gc-card" style="padding:0;overflow:hidden;">
-            <div class="gc-table-wrap gc-glide-box">
+          <section id="ledger-card" class="gc-card" style="padding:0;overflow:hidden;">
+            <div class="gc-table-wrap">
               <table class="gc-table">
                 <thead><tr><th>Question</th><th>Topic &amp; Sub-Topic</th><th>Marked → Key</th><th>Time &amp; Left</th><th>Error Pattern</th><th title="Estimated impact tier (not official IRT difficulty)">Impact</th><th style="text-align:right">Redrill</th></tr></thead>
                 <tbody id="ledger-tbody"></tbody>
@@ -2919,6 +3172,7 @@
       setGlobalMockScope(nextIdx);
       render();
       if (snap && state.tab === "overview") {
+        animateOverviewCharts();
         const nxtM = getOverviewMock();
         if (nxtM) {
           tweenNumber(document.getElementById("kpi-score-val"), snap.total, nxtM.total, 0, "");
@@ -2926,9 +3180,12 @@
         }
       }
     }
-    function switchTab(tabName) {
+    function switchTab(tabName, updateHash = true) {
+      if (!["overview", "skills", "ledger"].includes(tabName)) tabName = "overview";
       state.tab = tabName;
-      try { window.location.hash = tabName; } catch (_) {}
+      state.ledgerPage = 1;
+      if (updateHash) { try { window.location.hash = tabName; } catch (_) {} }
+      if (typeof window !== "undefined" && typeof window.scrollTo === "function") window.scrollTo(0, 0);
       render();
     }
 
@@ -2957,7 +3214,9 @@
           };
         });
         bindStepper("top", (val, isDelta) => switchOverviewMock(isDelta ? clampMockIdx(state.activeMockIdx + val, -1) : val));
+        document.querySelectorAll(".qd-btn").forEach(b => b.onclick = () => { state.ledgerMode = b.dataset.qd; switchTab("ledger"); });
         document.querySelectorAll(".cw-row").forEach(r => r.onclick = () => openForensic(r.dataset.mk, +r.dataset.q, r.dataset.sec));
+        updateLedgerNavBadge();
       } else if (state.tab === "skills") {
         app.innerHTML = renderSkills();
         document.querySelectorAll(".sw-btn").forEach(b => b.onclick = () => {
@@ -2976,6 +3235,7 @@
         bindDropdown(document.getElementById("ctx-sel"), val => { state.scopeCtx = val; render(); });
         document.querySelectorAll(".sec-toggle").forEach(r => r.onclick = () => { state.expandedTree[r.dataset.stog] = !state.expandedTree[r.dataset.stog]; render(); });
         document.querySelectorAll(".sec-row").forEach(r => r.onclick = () => { state.expandedTree[r.dataset.stog] = !state.expandedTree[r.dataset.stog]; render(); });
+        updateLedgerNavBadge();
       } else {
         app.innerHTML = renderLedger();
         renderLedgerRows();
@@ -3048,6 +3308,10 @@
       document.body.classList.toggle("gc-light", !toDark); document.body.classList.toggle("gc-dark", toDark);
       syncThemeIcon(); redrawActiveCharts(); syncNavGlider();
     };
+    window.addEventListener("hashchange", () => {
+      const h = (typeof location !== "undefined" ? location.hash.replace("#", "") : "") || "overview";
+      if (["overview", "skills", "ledger"].includes(h) && h !== state.tab) switchTab(h, false);
+    });
     window.addEventListener("themechange", () => { redrawActiveCharts(); syncNavGlider(); });
     window.addEventListener("resize", () => { redrawActiveCharts(); syncNavGlider(); });
     syncThemeIcon(); updateCountdown(); updateHeaderStats(); render();

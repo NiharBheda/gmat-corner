@@ -31,17 +31,17 @@
       --grid: rgba(15, 23, 42, 0.048);
       --band: rgba(52, 84, 180, 0.026);
       --fg: #0f172a;
-      --fg-sec: #475569;
-      --fg-muted: #7c8aa0;
+      --fg-sec: #334155;
+      --fg-muted: #566378;
       --pri: #3454b4;
       --pri-bright: #4365cc;
       --pri-soft: rgba(52, 84, 180, 0.10);
       --ok: #1f7a5a;
       --ok-bar: #288967;
       --ok-soft: rgba(40, 137, 103, 0.11);
-      --warn: #a66912;
-      --warn-bar: #c98622;
-      --warn-soft: rgba(201, 134, 34, 0.12);
+      --warn: #475569;
+      --warn-bar: #64748b;
+      --warn-soft: rgba(71, 85, 105, 0.10);
       --err: #b43c49;
       --err-bar: #c94e5b;
       --err-soft: rgba(201, 78, 91, 0.11);
@@ -69,17 +69,17 @@
       --grid: rgba(255, 255, 255, 0.055);
       --band: rgba(117, 150, 209, 0.035);
       --fg: #f1f5f9;
-      --fg-sec: #b4bfd0;
-      --fg-muted: #768399;
+      --fg-sec: #cbd5e1;
+      --fg-muted: #8b98ae;
       --pri: #7596e8;
       --pri-bright: #8aa7ee;
       --pri-soft: rgba(117, 150, 232, 0.16);
       --ok: #50ad8a;
       --ok-bar: #449878;
       --ok-soft: rgba(68, 152, 120, 0.17);
-      --warn: #e0a64b;
-      --warn-bar: #cb9036;
-      --warn-soft: rgba(203, 144, 54, 0.17);
+      --warn: #94a3b8;
+      --warn-bar: #64748b;
+      --warn-soft: rgba(148, 163, 184, 0.15);
       --err: #e0727d;
       --err-bar: #cb5d69;
       --err-soft: rgba(203, 93, 105, 0.17);
@@ -245,6 +245,21 @@
     .gc-step-chip { padding: 1px 6px; border-radius: 5px; background: var(--surface); }
     .gc-step-chip.next { background: var(--pri-soft); color: var(--pri); font-weight: 600; }
     .gc-step-chip.cleared { background: var(--ok-soft); color: var(--ok); font-weight: 600; }
+
+    /* Decision Card, Target Bands, Waterfall & 2x2 Quadrant */
+    .gc-decision-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; align-items: stretch; }
+    .gc-target-band { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border-radius: 12px; background: var(--surface-subtle); border: 1px solid var(--border); }
+    .gc-band-track { position: relative; height: 8px; border-radius: 99px; background: var(--surface); overflow: hidden; }
+    .gc-band-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 99px; }
+    .gc-quad-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .gc-quad-cell {
+      padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--surface-subtle); cursor: pointer; text-align: left; font-family: inherit;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+    .gc-quad-cell:hover { border-color: var(--pri); background: var(--surface-hover); }
+    #ledger-card:hover::after { opacity: 0 !important; }
+    #ledger-card .click-row:hover { background: var(--surface-hover); }
 
     /* Editorial Section Header */
     .gc-sec-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; padding: 0 2px; }
@@ -536,7 +551,7 @@
     @media (max-width: 820px) {
       .gc-topbar-in { padding-left: 14px; padding-right: 14px; }
       .gc-wrap { padding: 18px 14px 40px; }
-      .gc-grid-3, .gc-grid-2, .gc-cluster-grid, .gc-bento-4, .gc-fixes-grid { grid-template-columns: 1fr; }
+      .gc-grid-3, .gc-grid-2, .gc-cluster-grid, .gc-bento-4, .gc-fixes-grid, .gc-decision-grid { grid-template-columns: 1fr; }
       .gc-lane { grid-template-columns: 1fr; gap: 6px; }
       .gc-tdiv { display: none; }
       .gc-input { min-width: 150px; flex: 1; }
@@ -617,7 +632,7 @@
   <input id="redrill-import-file" type="file" accept=".json,application/json" style="display:none" />
 
   <script>
-    const MOCKS = [{"id":"m1","idx":1,"name":"GMAT Official PE1 Take 1 (1 of unlimited)","short":"PE1 Take 1","provider":"GMAC Official Prep","date":"2026-12-09","order":"VR -> QR -> [10m Break] -> DI","total":575,"pct":"57th","sum":236,"mean":546,"zy":51.3,"hitT":81.75,"sec":{"VR":{"score":81,"pct":"64th","mean":79,"cor":14,"tot":23,"na":0,"zy":16.86,"time":44.99,"par":1.95,"cut":2.75,"edits":0,"reviewed":0},"QR":{"score":76,"pct":"38th","mean":77.7,"cor":10,"tot":21,"na":0,"zy":22.49,"time":44.53,"par":2.14,"cut":2.5,"edits":0,"reviewed":4},"DI":{"score":79,"pct":"76th","mean":74.4,"cor":10,"tot":20,"na":0,"zy":11.95,"time":43.53,"par":2.25,"cut":2.5,"edits":0,"reviewed":0}},"sets":{"Set_V188_000187":"Ecology","Set_V188_010054":"Mousetail","Set_V188_000300":"Workplace Tech","Set_D211_000353":"Mouse Study","Set_D211_004131":"Traffic Flow"},"subScores":[["Reading Comprehension","VR",77,79,"28th","Format"],["Critical Reasoning","VR",85,79,"89th","Format"],["Stated Idea","VR",78,79,"37th","RC Skill"],["Inferred Idea","VR",76,79,"23rd","RC Skill"],["Analysis / Critique","VR",85,79,"78th","CR Skill"],["Plan / Construct","VR",84,79,"77th","CR Skill"],["Arithmetic","QR",75,77.7,"31st","Content"],["Algebra","QR",77,77.7,"40th","Content"],["Rates / Ratios / Percent","QR",80,77.7,"55th","Skill"],["Value / Order / Factors","QR",73,77.7,"25th","Skill"],["Equal / Unequal / ALG","QR",74,77.7,"27th","Skill"],["Counting / Sets / Stats","QR",75,77.7,"34th","Skill"],["Pure Contexts","QR",75,77.7,"31st","Context"],["Real Contexts","QR",76,77.7,"35th","Context"],["Graphs & Tables","DI",82,74.4,"80th","Type"],["Two-Part Analysis","DI",80,74.4,"74th","Type"],["Multi-Source Reasoning","DI",73,74.4,"35th","Type"],["Data Sufficiency","DI",68,74.4,"16th","Type"],["Math Related","DI",78,74.4,"64th","Domain"],["Non-Math Related","DI",82,74.4,"83rd","Domain"]],"qs":[[1,"VR","V188_016064","Analysis / Critique","CR","Flaw",null,"NA","Correct","2","2",3.36,45,0,"MOD+",null,"Sports team antitrust","On-field competition vs business antitrust regulations.","Part-to-whole flaw: healthy on-field play doesn't mean broadcast/pricing needs no antitrust law (Opt 2). Early Costly Win (3.36m).","Multiple Choice","Costly Win",1.41],[2,"VR","V188_000187-05","Inferred Idea","RC","RC Inference","Set_V188_000187","NA","Incorrect","1","3",3.6,41.6,1.5,"CRIT-","Slow Sink + Misread","Pollen study implication","Lake pollen study of birch, fir, spruce under glaciers.","Opening links paleontology to climate prediction (Opt 3). Opt 1 claims pro-stability ecologists redefine communities. 3.60m early sink.","Multiple Choice","Time Sink",3.06],[3,"VR","V188_000187-01","Stated Idea","RC","RC Primary Purpose","Set_V188_000187","NA","Incorrect","2","4",1.98,38,1.7,"HIGH-","Scope Too Narrow","Pollen primary purpose","Primary concern of passage.","Illustrates how paleontology illuminates ecology (Opt 4). Opt 2 ('countering stability') is too narrow.","Multiple Choice","Standard Miss",3.09],[4,"VR","V188_000187-06","Inferred Idea","RC","RC Inference","Set_V188_000187","NA","Correct","2","2",0.84,36.1,1.2,"HIGH+",null,"Anti-stability inference","Statement anti-stability proponents accept.","Environmental change alters species interdependence even if co-evolved (Opt 2). Clean 0.84m recovery.","Multiple Choice","Sweet Spot",1.98],[5,"VR","V188_010050","Analysis / Critique","CR","Flaw",null,"NA","Incorrect","1","4",1.97,35.2,0.6,"HIGH-","Causation / Flaw Mislabel","Unsold homes -> recession","20-yr high in unsold homes preceded last recession -> another coming.","Post hoc fallacy: ignores coincidence (Opt 4). Opt 1 falsely accuses term confusion.","Multiple Choice","Standard Miss",2],[6,"VR","V188_016239","Plan / Construct","CR","Assumption",null,"NA","Correct","3","3",2.82,33.3,0.5,"MOD+",null,"X Bank brand loyalty","Refusal to switch to Bank of Y attributed to brand loyalty.","Assumes refusal was loyalty-related rather than branch convenience (Opt 3).","Multiple Choice","Sweet Spot",2.87],[7,"VR","V188_009531","Analysis / Critique","CR","Weaken",null,"NA","Correct","2","2",1.59,30.4,0.6,"HIGH+",null,"Ethanol & cattle feed","Higher maize demand for ethanol raises cattle feed price.","Ethanol byproduct from maize IS excellent cattle feed (Opt 2). Closed Q1-7 4/7.","Multiple Choice","Sweet Spot",2.51],[8,"VR","V188_003033","Plan / Construct","CR","Inference / Complete",null,"NA","Correct","2","2",2.06,28.8,0.5,"MOD+",null,"Wait to excavate sites","Wait for future tech before excavating irreversible sites.","If tech never stops advancing, perpetually waiting yields zero info (Opt 2).","Multiple Choice","Sweet Spot",2.62],[9,"VR","V188_005555","Analysis / Critique","CR","Evaluate",null,"NA","Correct","5","5",1.63,26.8,0.5,"MOD+",null,"Venus lava lines","1000-mi lines vs present temp capping lava at 200 mi.","Evaluate if Venus was hotter when lines formed (Opt 5).","Multiple Choice","Sweet Spot",2.3],[10,"VR","V188_010054-07","Stated Idea","RC","RC Primary Purpose","Set_V188_010054","NA","Correct","2","2",2.93,25.2,0.4,"MOD+",null,"Fungus mimicry main idea","Mousetail plant and fungus-mimic pollination.","Covers mousetail plant + broader fungus mimicry strategy (Opt 2).","Multiple Choice","Sweet Spot",3.28],[11,"VR","V188_010054-01","Inferred Idea","RC","RC Inference","Set_V188_010054","NA","Correct","5","5",0.31,22.2,0.6,"MOD+",null,"Gnat vs mousetail link","Relationship between gnats and Arisarum.","Helps plant (pollinated), harms/not helps gnats (eggs die) -> Opt 5.","Multiple Choice","Buzzer Save",1.64],[12,"VR","V188_010054-05","Inferred Idea","RC","RC Inference","Set_V188_010054","NA","Incorrect","1","2",2.2,21.9,0.3,"MOD-","Detail Contrast Miss","Flower appendixes inference","Inference across arum lily species.","Para 2 contrasts 'not hard & smooth as in many arum lilies' -> some don't mimic mushroom texture (Opt 2).","Multiple Choice","Standard Miss",1.89],[13,"VR","V188_010054-04","Stated Idea","RC","RC Specific Detail","Set_V188_010054","NA","Correct","4","4",1.19,19.7,0.3,"MOD+",null,"Mousetail explicit traits","Features explicitly noted for mousetail.","Explicitly cites color and texture (Opt 4).","Multiple Choice","Sweet Spot",1.13],[14,"VR","V188_007308","Analysis / Critique","CR","Flaw",null,"NA","Correct","1","1",1.51,18.5,0.2,"MOD+",null,"Film critic discomfort","Great films challenge values -> uncomfortable films are great.","Necessary vs sufficient reversal flaw (Opt 1).","Multiple Choice","Sweet Spot",0.69],[15,"VR","V188_016369","Plan / Construct","CR","Inference / Complete",null,"NA","Incorrect","2","5",1.16,17,0.1,"MOD-","Mechanism Scope Miss","Thyroid cancer overtesting","Overtesting isn't sole culprit because __.","Tumors of ALL sizes increasing (Opt 5). Opt 2 (late symptoms) misses the argument.","Multiple Choice","Standard Miss",-0.1],[16,"VR","V188_012565","Plan / Construct","CR","Inference / Complete",null,"NA","Correct","3","3",2.29,15.8,0,"MOD+",null,"Art historical periods","Different historian aims -> incompatible periods.","Cannot assume delineated periods coincide across arts (Opt 3).","Multiple Choice","Sweet Spot",0.24],[17,"VR","V188_012587","Analysis / Critique","CR","Evaluate",null,"NA","Incorrect","3","5",2.68,13.5,0,"MOD-","Test Rate / Confounder Miss","Disease X 10-yr study","Group 1 screened yearly (9%) vs Group 2 once yr 10 (6%).","Need false-positive rate (Opt 5): 10 screens accumulate false diagnoses vs 1.","Multiple Choice","Standard Miss",0.97],[18,"VR","V188_007931","Analysis / Critique","CR","Evaluate",null,"NA","Correct","5","5",2.94,10.9,0.2,"MOD+",null,"Scooter helmet vs ins","Helmet law vs shared insurance hike.","Compare similarly priced motorcycles (Opt 5).","Multiple Choice","Sweet Spot",1.96],[19,"VR","V188_007991","Plan / Construct","CR","Assumption",null,"NA","Correct","4","4",2.5,7.9,0.5,"MOD+",null,"Masonville shade trees","Plant every 10ft assuming 3/4 die -> 30-50ft spacing.","Assumes tree mortality doesn't vary wildly by district (Opt 4).","Multiple Choice","Sweet Spot",2.51],[20,"VR","V188_012884","Plan / Construct","CR","Weaken",null,"NA","Correct","4","4",2.16,5.4,0.7,"MOD+",null,"Jatropha biofuel rationale","Inedible hot/dry plant won't displace food or rainforests.","Soil favored by jatropha is ideal for food crops (Opt 4).","Multiple Choice","Sweet Spot",2.72],[21,"VR","V188_000300-01","Inferred Idea","RC","RC Inference","Set_V188_000300","NA","Incorrect","1","3",2.64,3.3,1,"MOD-","Text Contradiction","Traditional efficiency model","Meaning of traditional model in para 1.","Evaluates efficiency via mass-production standards (Opt 3). Ate 2.64m of last 3.3m.","Multiple Choice","Standard Miss",3.41],[22,"VR","V188_000300-05","Stated Idea","RC","RC Specific Detail","Set_V188_000300","NA","Incorrect","4","3",0.52,0.6,1.8,"HIGH-","Time-Pressure Rush","Technocentric EXCEPT","Disadvantages of technocentric EXCEPT.","Decentralized decisions belong to modern org-centered (Opt 3). Forced 31s rush.","Multiple Choice","Forced Rush",1.98],[23,"VR","V188_000300-02","Inferred Idea","RC","RC Inference","Set_V188_000300","NA","Incorrect","4","1",0.11,0.1,1.9,"HIGH-","Time-Pressure Rush","Org-centered banking view","Why banking computerization failed.","Excluded worker participation (Opt 1). Forced 7s buzzer dump.","Multiple Choice","Forced Rush",0.14],[1,"QR","Q187_005083","Arithmetic","Pure","Exponents & Roots",null,"Pure","Correct","2","2",1.02,45,0,"HIGH+",null,"Largest n: 1/2^n > 0.01","Largest integer n with 2^n < 100.","2^6=64 < 100 -> n=6 (Opt 2). Fast opener.","Multiple Choice","Sweet Spot",-1.12],[2,"QR","Q187_010826","Arithmetic","Real","Statistics & Sets",null,"Real","Incorrect","5","3",1.86,44,-1.2,"HIGH-","Concept Gap","Min combined temp range","June range 20, July range 25 -> smallest 2-mo range.","Nest June inside July -> max(20,25)=25 (Opt 3). Opt 5 added ranges (45).","Multiple Choice","Standard Miss",-1.4],[3,"QR","Q187_000783","Arithmetic","Pure","Exponents & Roots",null,"Pure","Incorrect","4","3",3.05,42.3,-0.9,"HIGH-","Calculation Slip","sqrt(2)/4 + 3/(2*sqrt(2))","Evaluate radical fraction sum.","sqrt(2)/4 + 3*sqrt(2)/4 = sqrt(2) (Opt 3). Picked 2*sqrt(2). Slow early miss.","Multiple Choice","Standard Miss",-0.49],[4,"QR","Q187_019552","Arithmetic","Pure","Divisibility, Primes & Factors",null,"Pure","Incorrect","5","4",1.4,39.3,-0.3,"HIGH-","Calculation Slip","Max 2^n | (sqrt(8!)+sqrt(9!))^2","Largest 2^n dividing (4*sqrt(8!))^2.","16 * 8! -> 2^4 * 2^7 = 2^11 -> n=11 (Opt 4). Picked 14.","Multiple Choice","Standard Miss",-1.23],[5,"QR","Q187_001726","Arithmetic","Real","Fractions, Decimals & Percents",null,"Real","Incorrect","4","5",5.23,37.9,-0.5,"CRIT-","Percent Base Switch + Sink","Profit 10%->15% of cost","New price $92 at 15% of cost; find old price at 10% of cost.","1.15C = 92 -> C=$80 -> old = 1.10*80 = $88.00 (Opt 5). Opt 4 took 0.95*92. Cost 5.23m!","Multiple Choice","Time Sink",1.86],[6,"QR","Q187_018132","Algebra","Real","Word Problems & Modeling",null,"Real","Correct","3","3",3.51,33.4,0.2,"MOD+",null,"Screen, handle, fan prices","50% off sum = $50.40 -> handle price.","4.2h = 50.40 -> h = $12.00 (Opt 3). Costly Win (3.51m).","Multiple Choice","Costly Win",3.23],[7,"QR","Q187_004215","Arithmetic","Pure","Functions & Sequences",null,"Pure","Incorrect","2","3",1.63,29.9,0.5,"HIGH-","Calculation Slip","100-term periodic sequence","a1=3, a2=5, an = a(n-1)-a(n-2) -> sum 100 terms.","Period 6 sums to 0. 100 mod 6 = 4 -> 3+5+2-3 = 7 (Opt 3). Closed Q1-7 2/7.","Multiple Choice","Standard Miss",2.72],[8,"QR","Q187_019231","Arithmetic","Real","Fractions, Decimals & Percents",null,"Real","Correct","1","1",4.49,28.3,0.4,"MOD+",null,"Two-stage grape drying","-65% then -45% -> 1kg raisins from k kg fresh.","1/((0.35)(0.55)) (Opt 1). 4.49m slow win starved Q9.","Multiple Choice","Costly Win",5.07],[9,"QR","Q187_007022","Algebra","Pure","Counting & Probability",null,"Pure","Incorrect","4","3",0.27,23.8,0.8,"HIGH-","Time-Pressure Rush","C(5,3) = C(5,x), x != 3","Pascal symmetry.","x = 5 - 3 = 2 (Opt 3). Forced 16s rush after Q8.","Multiple Choice","Forced Rush",3.2],[10,"QR","Q187_012540","Algebra","Real","Rates, Time & Work",null,"Real","Correct","4","4",1.31,23.5,0.4,"MOD+",null,"Machines R, S, T work","R+S+T=4h, R=6h -> S+T.","1/4 - 1/6 = 1/12 -> 12h (Opt 4).","Multiple Choice","Sweet Spot",2.37],[11,"QR","Q187_003212","Arithmetic","Pure","Fractions, Decimals & Percents",null,"Pure","Incorrect","5","2",2.49,22.2,0.3,"MOD-","Negative Ordering Trap","Least negative fraction","Least of -32/73, -13/23, -12/25, -8/17, -7/16.","Only 13/23 > 0.5 -> -13/23 is least (Opt 2). Picked -7/16 (greatest).","Multiple Choice","Standard Miss",2.72],[12,"QR","Q187_007030","Algebra","Pure","Exponents & Roots",null,"Pure","Correct","3","3",2.18,19.7,0.3,"MOD+",null,"cuberoot(a^6)/cuberoot(b^6)","a = 4b -> find x/y.","a^2 / b^2 = 16 (Opt 3).","Multiple Choice","Sweet Spot",2.76],[13,"QR","Q187_005843","Algebra","Pure","Functions & Sequences",null,"Pure","Correct","5","5",1.04,17.5,0.3,"MOD+",null,"AP 4, 7, 10 -> term 124","Term index of 124.","4 + 3(n-1) = 124 -> 41st (Opt 5).","Multiple Choice","Sweet Spot",1.66],[14,"QR","Q187_017989","Algebra","Real","Ratios, Mixtures & Alligations",null,"Real","Incorrect","2","1",0.67,16.5,0.1,"HIGH-","Time-Pressure Rush","Inverse wave fw = const","260*4 = 390*w -> find w.","w = 1040/390 = 2 2/3 (Opt 1). Rushed 40s slip picking 4 2/3.","Multiple Choice","Forced Rush",0.19],[15,"QR","Q187_017247","Algebra","Real","Simple & Compound Interest",null,"Real","Correct","3","3",2.65,15.8,-0.2,"MOD+",null,"Alfredo $33k 5% & 3%","Interest A = 2*Interest B -> total.","A=18k ($900), B=15k ($450) -> $1,350 (Opt 3).","Multiple Choice","Sweet Spot",0.7],[16,"QR","Q187_004759","Arithmetic","Real","Rates, Time & Work",null,"Real","Correct","2","2",1.19,13.2,-0.1,"MOD+",null,"Faucets 120m & 200m","Combined time to fill.","1/120 + 1/200 = 1/75 -> 75 min (Opt 2).","Multiple Choice","Sweet Spot",-0.25],[17,"QR","Q187_014246","Arithmetic","Pure","Statistics & Sets",null,"Pure","Correct","5","5",2.37,12,-0.3,"MOD+",null,"Median of 11 numbers","Avg(11)=50, low 6=44, high 6=57.","264 + 342 - 550 = 56 (Opt 5).","Multiple Choice","Sweet Spot",-0.02],[18,"QR","Q187_002366","Algebra","Pure","Exponents & Roots",null,"Pure","Incorrect","4","1",1.33,9.6,-0.3,"MOD-","Exponent Distribution Slip","(10^2)^(n+1) equiv","Equivalent exponential form.","10^(2n+2) = 10^2 * 10^(2n) (Opt 1). Picked 10*10^(2n).","Multiple Choice","Standard Miss",-0.83],[19,"QR","Q187_003240","Arithmetic","Real","Statistics & Sets",null,"Real","Incorrect","1","2",1.54,8.3,-0.7,"MOD-","Overlap Formula Slip","Magazines M & R survey","200 ppl: 80M, 96R, neither=3*both.","200 = 80+96-B+3B -> 2B=24 -> B=12 (Opt 2).","Multiple Choice","Standard Miss",-1.43],[20,"QR","Q187_012579","Algebra","Pure","Linear & Quadratic Eq",null,"Pure","Correct","4","4",2.28,6.7,-1.4,"MOD+",null,"5-step algebra on x","((1/sqrt(3x)) + 1)^2 simplified.","(1 + 2*sqrt(3x) + 3x)/(3x) (Opt 4).","Multiple Choice","Sweet Spot",-1.29],[21,"QR","Q187_002291","Arithmetic","Real","Rates, Time & Work",null,"Real","Incorrect","2","3",3.02,4.5,-2.4,"MOD-","Unit Conversion Slip","Fill 2/3 of 120m^3 pool","80,000 L at 50 L/min in hours.","80,000/50 = 1,600m = 26.67 ≈ 27 hrs (Opt 3). Picked 13.","Multiple Choice","Standard Miss",-0.41],[1,"DI","D211_002397","Non-Math","G&T","Graphs & Tables (Chart)",null,"Non-Math","Correct","A3,B1","A3,B1",3.84,45,0,"MOD+",null,"Standing order flowchart","Group G added to warehouse stocking list.","Only unstocked 'No' leads to adding -> All unstocked (A3,B1). Costly Win 3.84m.","Dropdown","Costly Win",1.59],[2,"DI","D211_003089","Non-Math","G&T","Graphs & Tables (Table)",null,"Non-Math","Correct","1,1,2","1,1,2",3.99,41.2,1.7,"MOD+",null,"Top-10 radio songs table","Can/cannot be answered matrix.","Dropouts' Peak #1 unrecoverable -> 1,1,2. Costly Win 3.99m.","Matrix","Costly Win",3.33],[3,"DI","D211_000699","Math","G&T","Graphs & Tables (Chart)",null,"Math","Correct","A3,B1","A3,B1",4.46,37.2,1.9,"MOD+",null,"World Credit Market Debt","y = N * 2^(k(t-1972)) value & doubling.","N≈3, doubles in ~2016 (A3,B1). Costly Win 4.46m.","Dropdown","Costly Win",5.54],[4,"DI","D187_011642","Math","DS","DS Math (Value)",null,"Math","Incorrect","4","1",1.74,32.7,2.2,"HIGH-","DS Boundary Miss","Boxes 8k+4 in (80,120)","(1) div 9, (2) div 12.","{84,92,100,108,116}: (1) 108 unique -> A (1). (2) fits 84 & 108! Missed 84.","Multiple Choice","Standard Miss",5.03],[5,"DI","D211_000353-07","Math","MSR","Multi-Source Reasoning (MSR)","Set_D211_000353","Math","Correct","2","2",5.47,31,1.6,"MOD+",null,"Mouse Study TY inference","Assume TY SpX stayed constant 1990-2005.","Total mouse pop may have shifted since 2005 % unknown (Opt 2). 5.47m Costly Win.","Multiple Choice","Costly Win",8.25],[6,"DI","D211_000353-05","Math","MSR","Multi-Source Reasoning (MSR)","Set_D211_000353","Math","Correct","1,1,2","1,1,2",3.25,25.5,2.2,"MOD+",null,"Mouse Study TY totals","TY total changes 1960->75->90 & 47M.","28.2M -> 41.2M -> 47.2M -> Yes, Yes, No (1,1,2). Costly Win 3.25m.","Matrix","Costly Win",9.25],[7,"DI","D211_000353-03","Math","MSR","Multi-Source Reasoning (MSR)","Set_D211_000353","Math","Incorrect","2,2,2","1,2,2",2.64,22.2,2.2,"HIGH-","Decimal % Misread","Mouse Pop >50M & SpX down","IQ, JR, PS checks.","IQ 1975 total = 928,340 / 0.00707 = 131.3M > 50M -> Yes (1,2,2). Missed 0.707% decimal.","Matrix","Standard Miss",9.64],[8,"DI","D211_002376","Non-Math","TPA","TPA (Verbal / Logic)",null,"Non-Math","Correct","5,3","5,3",1.93,19.6,2.1,"MOD+",null,"Dutch flower paintings","Worthwhile because exotic.","Worth painting (5) / exotic (3). Fast 1.93m.","Matrix","Sweet Spot",9.32],[9,"DI","D211_000184","Math","TPA","TPA (Quant / Math)",null,"Math","Incorrect","5,4","3,4",3.75,17.7,1.9,"CRIT-","Constraint Inversion + Sink","Agro DB upgrades payback","Standard 10y energy payback vs Innovative 5y op payback.","Standard is most energy-efficient (3), Innovative costs less/yr to operate (4). 3.75m sink.","Matrix","Time Sink",10.82],[10,"DI","D211_003859","Math","G&T","Graphs & Tables (Table)",null,"Math","Correct","2,1,1","2,1,1",2.41,13.9,2.2,"MOD+",null,"Airline flight delays %","Airlines 1->5 ordered greatest->least flights.","A5 lowest flights & lowest >60m % -> Yes -> 2,1,1.","Matrix","Sweet Spot",10.98],[11,"DI","D211_002637","Non-Math","TPA","TPA (Verbal / Logic)",null,"Non-Math","Incorrect","1,3","4,2",0.29,11.5,2.2,"HIGH-","Time-Pressure Rush","Open-access humanities debate","Response & Reply TPA.","New OA journals emerge (4) / unlikely even w/ funding (2). 17s panic skip.","Matrix","Forced Rush",9.02],[12,"DI","D211_002294","Math","TPA","TPA (Quant / Math)",null,"Math","Correct","1,6","1,6",3.96,11.2,1.8,"MOD+",null,"Tenure weighted avg 4.0","0.4R+0.4T+0.2S >= 4.0, max 5.0.","Min S=0.0 (1), Min R=2.5 (6). Costly Win 3.96m.","Matrix","Costly Win",10.73],[13,"DI","D187_002185","Math","DS","DS Math (Yes / No)",null,"Math","Correct","4","4",2.21,7.3,2.2,"MOD+",null,"Jan 20 bars vs 5 friends","(1) Med=18, (2) Mean=12.","Both alone force >=3 friends < 20 -> D (4).","Multiple Choice","Sweet Spot",10.69],[14,"DI","D187_014710","Math","DS","DS Math (Value)",null,"Math","Incorrect","3","4",2.35,5,2.4,"MOD-","DS Unreduced Stem","50 meals ($12/$15/$18)=$810","(1) C=L+6, (2) P=2C -> find C.","Eliminating leaves P-L=20 -> 1 unknown left, so BOTH alone suffice -> D (4).","Multiple Choice","Standard Miss",10.79],[15,"DI","D187_022082","Non-Math","DS","DS Non-Math / Logic",null,"Non-Math","Correct","2","2",0.06,2.7,2.6,"MOD+",null,"Bo water tanks BOGO","Min cost for daily vs alternate-day supply.","Stmt (2) sets peak storage -> B (2) in 4s.","Multiple Choice","Buzzer Save",8.6],[16,"DI","D211_004131-06","Non-Math","MSR","Multi-Source Reasoning (MSR)","Set_D211_004131","Non-Math","Incorrect","1,2,1","1,1,2",0.24,2.6,2.3,"HIGH-","Time-Pressure Rush","Traffic Flow 40s counts","1000, 2000, 3000 during 40s right turns.","1000 & 2000 yes, 3000 no -> 1,1,2. Forced 14s rush.","Matrix","Forced Rush",6.59],[17,"DI","D211_004131-07","Math","MSR","Multi-Source Reasoning (MSR)","Set_D211_004131","Math","Incorrect","5","3",0.11,2.4,2.1,"HIGH-","Time-Pressure Rush","Traffic Weston 20s fraction","Weston 20s left / total Weston.","2,200 / 9,200 = 11/46 (Opt 3). Forced 7s rush.","Multiple Choice","Forced Rush",4.45],[18,"DI","D211_004131-04","Math","MSR","Multi-Source Reasoning (MSR)","Set_D211_004131","Math","Incorrect","1,1,2","1,2,1",0.1,2.3,1.7,"HIGH-","Time-Pressure Rush","Traffic deducible items","Central straight / Full cycle w/ gaps / % Left Prov.","8,000 yes, gaps unknown no, % Left yes -> 1,2,1. 6s rush.","Matrix","Forced Rush",2.3],[19,"DI","D211_000904","Math","G&T","Graphs & Tables (Chart)",null,"Math","Incorrect","A3,B3","A2,B1",0.61,2.2,1.3,"HIGH-","Time-Pressure Rush","Temp deviations histogram",">4F and >8F less than seasonal (left end -2).","<-6 = 0.14 (A2); <-10 = 0.02 (B1). 37s rush.","Dropdown","Forced Rush",0.66],[20,"DI","D187_006623","Math","DS","DS Math (Value)",null,"Math","Incorrect","3","1",0.12,1.6,0.7,"HIGH-","Time-Pressure Rush","20 ppl $9/$10/$11 mean","(1) #9 = #11, (2) #9 > #10.","(1) #9=#11 forces mean $10 -> A (1). 7s buzzer finish.","Multiple Choice","Forced Rush",-1.47]]},{"id":"m2","idx":2,"name":"GMAT Official PE1 Take 2 (2 of unlimited)","short":"PE1 Take 2","provider":"GMAC Official Prep","date":"2026-12-14","order":"VR -> QR -> [10m Break] -> DI","total":535,"pct":"39th","sum":229,"mean":546,"zy":73.29,"hitT":61.63,"sec":{"VR":{"score":82,"pct":"73rd","mean":79,"cor":15,"tot":23,"na":0,"zy":21.13,"time":44.96,"par":1.95,"cut":2.75,"edits":0,"reviewed":0},"QR":{"score":75,"pct":"33rd","mean":77.7,"cor":8,"tot":21,"na":0,"zy":28.26,"time":44.97,"par":2.14,"cut":2.5,"edits":0,"reviewed":0},"DI":{"score":72,"pct":"29th","mean":74.4,"cor":9,"tot":20,"na":1,"zy":23.9,"time":44.99,"par":2.25,"cut":2.5,"edits":0,"reviewed":0}},"sets":{"Set_V188_000212":"Tech Curve","Set_V188_000368":"Biz Clusters","Set_V188_010066":"Microsaccades","Set_V188_013951":"Teardowns","Set_D211_002329":"CID Proposal"},"subScores":[["Reading Comprehension","VR",83,79,"77th","Format"],["Critical Reasoning","VR",81,79,"61st","Format"],["Stated Idea","VR",90,79,"100th","RC Skill"],["Inferred Idea","VR",83,79,"75th","RC Skill"],["Analysis / Critique","VR",82,79,"64th","CR Skill"],["Plan / Construct","VR",79,79,"44th","CR Skill"],["Arithmetic","QR",77,77.7,"42nd","Content"],["Algebra","QR",73,77.7,"22nd","Content"],["Rates / Ratios / Percent","QR",74,77.7,"29th","Skill"],["Value / Order / Factors","QR",73,77.7,"25th","Skill"],["Equal / Unequal / ALG","QR",78,77.7,"46th","Skill"],["Counting / Sets / Stats","QR",80,77.7,"53rd","Skill"],["Pure Contexts","QR",76,77.7,"35th","Context"],["Real Contexts","QR",75,77.7,"31st","Context"],["Graphs & Tables","DI",74,74.4,"37th","Type"],["Two-Part Analysis","DI",78,74.4,"62nd","Type"],["Multi-Source Reasoning","DI",74,74.4,"39th","Type"],["Data Sufficiency","DI",74,74.4,"36th","Type"],["Math Related","DI",77,74.4,"56th","Domain"],["Non-Math Related","DI",74,74.4,"35th","Domain"]],"qs":[[1,"VR","V188_000212-06","Stated Idea","RC","RC Specific Detail","Set_V188_000212","NA","Correct","5","5",3.02,45,0,"MOD+",null,"Discontinuous tech learning","Process by which users adapt to new tech.","Occurs in intervals rather than continuously (Opt 5). Costly Win (3.02m).","Multiple Choice","Costly Win",1.07],[2,"VR","V188_000212-01","Stated Idea","RC","RC Primary Purpose","Set_V188_000212","NA","Correct","1","1",0.29,42,1.1,"HIGH+",null,"Tech learning purpose","Primary concern of passage.","Explains phenomenon & manager significance (Opt 1) in 17s.","Multiple Choice","Buzzer Save",-0.59],[3,"VR","V188_000212-05","Inferred Idea","RC","RC Function / Role","Set_V188_000212","NA","Correct","3","3",0.61,41.7,-0.3,"HIGH+",null,"Role of 'learning curve'","Why author mentions learning curve.","Model to which an alternative is proposed (Opt 3).","Multiple Choice","Sweet Spot",-1.93],[4,"VR","V188_000212-04","Inferred Idea","RC","RC Inference","Set_V188_000212","NA","Correct","3","3",0.83,41.1,-0.7,"HIGH+",null,"Manager recommendation","Advice when introducing new tech.","Confine major edits to initial intense burst (Opt 3). 4/4 RC sweep!","Multiple Choice","Sweet Spot",-3.05],[5,"VR","V188_013787","Analysis / Critique","CR","Weaken",null,"NA","Incorrect","5","4",1.12,40.2,-0.9,"HIGH-","Scope / Logic Gap","Everyday objects as art","If not aesthetically evaluable -> not art.","Some people can evaluate what others cannot (Opt 4). Opt 5 still allows evaluation.","Multiple Choice","Standard Miss",-3.88],[6,"VR","V188_001254","Analysis / Critique","CR","Boldface / Method",null,"NA","Incorrect","2","4",2.83,39.1,-1,"HIGH-","Role Inversion","Boldface fruit fly enzyme","Roles of two boldface claims.","First is explicit assumption supporting conclusion; second supports adoption (Opt 4).","Multiple Choice","Standard Miss",-3],[7,"VR","V188_000368-05","Inferred Idea","RC","RC Inference","Set_V188_000368","NA","Incorrect","1","3",5.05,36.3,-0.7,"CRIT-","Slow Sink + Text Inversion","Global markets & clusters","Effect of global markets/fast transport.","Distant options foster price competition helping cluster firms (Opt 3). Opt 1 claimed opposite. 5.05m sink!","Multiple Choice","Time Sink",0.1],[8,"VR","V188_000368-04","Stated Idea","RC","RC Specific Detail","Set_V188_000368","NA","Correct","4","4",1.36,31.2,0,"MOD+",null,"Cluster inputs EXCEPT","Phenomenon NOT identified in passage.","Never claims distant suppliers actually price LOWER than locals (Opt 4).","Multiple Choice","Sweet Spot",-0.49],[9,"VR","V188_000368-07","Stated Idea","RC","RC Specific Detail","Set_V188_000368","NA","Correct","4","4",2.69,29.9,-0.1,"MOD+",null,"Past company success","Competitive success a generation ago.","Significantly affected by input prices (Opt 4).","Multiple Choice","Sweet Spot",0.25],[10,"VR","V188_000368-03","Inferred Idea","RC","RC Inference","Set_V188_000368","NA","Correct","5","5",1.69,27.2,0,"MOD+",null,"Non-cluster illustration","Which does NOT illustrate cluster advantage?","Dispersed pharma firms talking remotely (Opt 5).","Multiple Choice","Sweet Spot",-0.01],[11,"VR","V188_012919","Analysis / Critique","CR","Weaken",null,"NA","Incorrect","2","3",2.54,25.5,0,"MOD-","Confounder Miss","Soot pollution & CVD","116 cities: higher soot -> higher CVD -> reduce soot.","Low-soot cities have healthier diets (Opt 3). Opt 2 (rural omission) doesn't weaken.","Multiple Choice","Standard Miss",0.58],[12,"VR","V188_001133","Plan / Construct","CR","Inference / Complete",null,"NA","Correct","5","5",2.03,23,0.1,"MOD+",null,"Cheetah fossils NA->Africa","Oldest fossils NA only; modern cheetah Africa only.","Migrated NA to Africa (Opt 5).","Multiple Choice","Sweet Spot",0.66],[13,"VR","V188_010066-06","Inferred Idea","RC","RC Function / Role","Set_V188_010066","NA","Incorrect","2","3",4.45,20.9,0.1,"CRIT-","Slow Sink + Role Inversion","Microsaccades blur role","Why para 1 notes 'could impair vision'.","Shows investigator disagreement on function (Opt 3). Opt 2 ('support') inverted. 4.45m sink!","Multiple Choice","Time Sink",3.16],[14,"VR","V188_010066-01","Stated Idea","RC","RC Primary Purpose","Set_V188_010066","NA","Correct","4","4",0.45,16.5,0.5,"MOD+",null,"Microsaccades purpose","Main purpose of passage.","Argue microsaccades likely enable stationary vision (Opt 4).","Multiple Choice","Sweet Spot",1.66],[15,"VR","V188_010066-04","Inferred Idea","RC","RC Inference","Set_V188_010066","NA","Correct","1","1",2.13,16,0.3,"MOD+",null,"Frogs vision inference","What frogs have according to text.","Eyes that do not make microsaccades (Opt 1).","Multiple Choice","Sweet Spot",1.84],[16,"VR","V188_014254","Plan / Construct","CR","Assumption",null,"NA","Incorrect","3","2",2.9,13.9,0.3,"MOD-","Mechanism Scope Miss","Rural phone subsidy","Route national calls through province to profit.","Subsidy must pay calls MERELY ROUTED through province, not just local terminating (Opt 2).","Multiple Choice","Standard Miss",2.79],[17,"VR","V188_005470","Plan / Construct","CR","Explain Paradox",null,"NA","Incorrect","3","2",1.96,11,0.6,"MOD-","Share vs Volume Trap","National Air coupons","Heavy demand for coupons, zero market share gain.","Rivals widely honored National's coupons (Opt 2). Opt 3 shifts total volume, not share.","Multiple Choice","Standard Miss",2.8],[18,"VR","V188_006338","Analysis / Critique","CR","Weaken",null,"NA","Correct","1","1",1.83,9,0.6,"MOD+",null,"Chabberton retail survey","Survey of stores open both years showed drop.","Several new retail stores opened last year (Opt 1, survivorship bias).","Multiple Choice","Sweet Spot",2.68],[19,"VR","V188_013951-02","Stated Idea","RC","RC Specific Detail","Set_V188_013951","NA","Correct","3","3",3.25,7.2,0.7,"MOD+",null,"Teardowns sales note","Support for salespeople observation.","Called engineers' modular assumption into question (Opt 3). Costly Win (3.25m).","Multiple Choice","Costly Win",3.98],[20,"VR","V188_013951-01","Inferred Idea","RC","RC Inference","Set_V188_013951","NA","Correct","4","4",1.09,3.9,1.2,"MOD+",null,"Medical co senior execs","Attitude of medical company execs.","Didn't view teardowns as mere engineering/cost tactics (Opt 4).","Multiple Choice","Sweet Spot",3.12],[21,"VR","V188_013951-04","Inferred Idea","RC","RC Inference","Set_V188_013951","NA","Correct","5","5",0.86,2.8,1.2,"MOD+",null,"Cost-lowering action","What helped lower manufacturing cost.","Scaling back customer options simplified circuitry (Opt 5).","Multiple Choice","Sweet Spot",2.03],[22,"VR","V188_009095","Analysis / Critique","CR","Strengthen",null,"NA","Correct","5","5",1.7,2,1.1,"MOD+",null,"Corn chips monotony","Monotonous group happier than variety group.","Corn chips scored least appetizing in separate taste test (Opt 5).","Multiple Choice","Sweet Spot",1.78],[23,"VR","V188_011630","Plan / Construct","CR","Assumption",null,"NA","Incorrect","5","4",0.28,0.3,1.7,"HIGH-","Time-Pressure Rush","Willpower muscle exercise","Exercise -> more studying & housework.","Program needed MORE willpower than prior exercise (Opt 4). Forced 17s finish.","Multiple Choice","Forced Rush",0.11],[1,"QR","Q187_010614","Arithmetic","Pure","Fractions, Decimals & Percents",null,"Pure","Incorrect","4","1",2.1,45,0,"HIGH-","Percent / 100 Trap","(1/x)% of 16x > 1?","x < 8/5: test I 0.6x, II 0.25x, III (1/x)% of 16x.","All 3 < 1: III = ((1/x)/100)*16x = 0.16 -> None (Opt 1). Forgot /100!","Multiple Choice","Standard Miss",-0.04],[2,"QR","Q187_011391","Arithmetic","Real","Counting & Probability",null,"Real","Incorrect","1","3",2.05,42.9,0,"HIGH-","Complement Omission","5-digit perms, evens apart","Perms of {1..5} with 2 & 4 not adjacent.","5! - 4!*2! = 120 - 48 = 72 (Opt 3). Left 120.","Multiple Choice","Standard Miss",-0.13],[3,"QR","Q187_001507","Arithmetic","Pure","Functions & Sequences",null,"Pure","Correct","1","1",0.88,40.8,-0.1,"HIGH+",null,"f(f(2)+f(1/3))","f(x)=1/x nested evaluation.","f(1/2 + 3) = f(7/2) = 2/7 (Opt 1) in 53s.","Multiple Choice","Sweet Spot",-1.39],[4,"QR","Q187_000558","Arithmetic","Pure","Divisibility, Primes & Factors",null,"Pure","Incorrect","1","3",1.03,40,-0.5,"HIGH-","Concept Gap","32 | k^4, rem k / 32","Possible rem of k mod 32 among {2, 4, 6}.","2^5 | k^4 => 4 | k -> II (4) only (Opt 3). Missed 4^4=256.","Multiple Choice","Standard Miss",-2.5],[5,"QR","Q187_015199","Arithmetic","Real","Rates, Time & Work",null,"Real","Correct","1","1",3.18,38.9,-0.8,"MOD+",null,"Alonzo & Ryan meet-up","610km apart, 90 km/h (8am) vs 100 km/h (9:30am).","475 / 190 = 2h 30m (Opt 1). Costly Win (3.18m).","Multiple Choice","Costly Win",-1.46],[6,"QR","Q187_004727","Algebra","Real","Ratios, Mixtures & Alligations",null,"Real","Correct","2","2",1.33,35.8,-0.4,"HIGH+",null,"20% + 60% -> 10 gal 30%","Gallons of 60% acid needed.","1:3 alligation -> 2.5 gal (Opt 2).","Multiple Choice","Sweet Spot",-2.27],[7,"QR","Q187_009212","Arithmetic","Pure","Exponents & Roots",null,"Pure","Correct","5","5",1.3,34.4,-0.5,"HIGH+",null,"(1/(sqrt(3)-sqrt(2)))^2","Rationalize & square.","5 + 2*sqrt(6) (Opt 5). Closed Q1-7 4/7.","Multiple Choice","Sweet Spot",-3.11],[8,"QR","Q187_019049","Arithmetic","Real","Fractions, Decimals & Percents",null,"Real","Incorrect","4","2",5.59,33.1,-0.7,"CRIT-","Percent Wording Switch + Sink","Brand A vs B cost/km % less","50% more/L, lasts 2.5x km -> % LESS than B.","A = 1.50/2.5 = 0.60 -> 40% LESS (Opt 2). Opt 4 (60%) is % OF B! 5.59m sink.","Multiple Choice","Time Sink",0.34],[9,"QR","Q187_017579","Algebra","Pure","Linear & Quadratic Eq",null,"Pure","Incorrect","2","1",0.63,27.5,0.1,"HIGH-","Time-Pressure Rush","x + sqrt(x) = 1 -> sqrt(x)","Solve u^2 + u - 1 = 0 for sqrt(x) >= 0.","(sqrt(5)-1)/2 (Opt 1). Rushed 38s recovery slip after Q8.","Multiple Choice","Forced Rush",-1.17],[10,"QR","Q187_017291","Algebra","Real","Ratios, Mixtures & Alligations",null,"Real","Incorrect","4","5",5.39,26.9,-0.2,"CRIT-","Weighted Setup Error + Sink","Video narration 3x=3y=z","(1/3)x + (1/2)y + (1/2)z out of w.","Let x=y=1, z=3 -> (7/3)/5 = 7/15 (Opt 5). Picked 4/9. 5.39m sink!","Multiple Choice","Time Sink",2.08],[11,"QR","Q187_019559","Arithmetic","Pure","Divisibility, Primes & Factors",null,"Pure","Correct","5","5",2.02,21.5,0.4,"MOD+",null,"Positive divisors of 8!","Count divisors of 8!.","2^7*3^2*5*7 -> 8*3*2*2 = 96 (Opt 5).","Multiple Choice","Sweet Spot",1.96],[12,"QR","Q187_019379","Algebra","Pure","Exponents & Roots",null,"Pure","Incorrect","3","4",3.08,19.5,0.4,"MOD-","Exponent Distribution Slip","a^b * b^c (b=2a, c=2b)","Simplify exponential product.","a^(2a) * (2a)^(4a) = (16a^6)^a (Opt 4). Dropped 2^4=16.","Multiple Choice","Standard Miss",2.9],[13,"QR","Q187_001231","Arithmetic","Pure","Exponents & Roots",null,"Pure","Incorrect","2","3",0.74,16.4,0.6,"HIGH-","Time-Pressure Rush","Digits of (4^9)(5^17)","Count digits of 2^18 * 5^17.","2 * 10^17 = 18 digits (Opt 3). Rushed 44s slip (picked 17).","Multiple Choice","Forced Rush",1.5],[14,"QR","Q187_014231","Algebra","Real","Linear & Quadratic Eq",null,"Real","Correct","2","2",2.23,15.7,0.3,"MOD+",null,"Cucumbers & peppers linear","3c+8p=$6, 2c+4p=$3.20 -> 3c+5p.","p=0.60, c=0.40 -> $4.20 (Opt 2).","Multiple Choice","Sweet Spot",1.59],[15,"QR","Q187_013594","Algebra","Real","Fractions, Decimals & Percents",null,"Real","Incorrect","2","5",0.73,13.4,0.3,"HIGH-","Time-Pressure Rush","Profit 10y - 4x >= 4.50x","Least r = y/x for >= $4.50/unit.","10r - 4 >= 4.50 -> r >= 0.85 (Opt 5). Rushed 44s miss.","Multiple Choice","Forced Rush",0.18],[16,"QR","Q187_002212","Arithmetic","Real","Word Problems & Modeling",null,"Real","Incorrect","1","3",4.43,12.7,0,"CRIT-","Algebra Setup Error + Sink","Grills $50 & Chairs $5 rev","5x chairs as grills; $550 profit -> total revenue.","20 bundles * $102.50 = $2,050 (Opt 3). 4.43m sink!","Multiple Choice","Time Sink",2.47],[17,"QR","Q187_001873","Arithmetic","Pure","Statistics & Sets",null,"Pure","Correct","5","5",3.45,8.3,0.6,"MOD+",null,"Max vs min mean of 8 ints","Range 14, min 5 -> diff in means / range.","6*14/8 / 14 = 3/4 (Opt 5). Costly Win (3.45m).","Multiple Choice","Costly Win",3.78],[18,"QR","Q187_006622","Algebra","Pure","Inequalities & Abs Value",null,"Pure","Incorrect","5","4",1.31,4.8,1.2,"MOD-","Sign / Plug-In Miss","0 for x<0, x^2 for x>=0","Match piecewise absolute value.","(1/4)(x+|x|)^2 (Opt 4). Plugging x=-1 catches Opt 5 instantly.","Multiple Choice","Standard Miss",2.95],[19,"QR","Q187_005246","Arithmetic","Real","Statistics & Sets",null,"Real","Correct","4","4",2.32,3.5,1.1,"MOD+",null,"360 economists stocks/bonds","75% S, 40% B, 15% neither -> S only.","Both=30%, S only = 45%*360 = 162 (Opt 4).","Multiple Choice","Sweet Spot",3.13],[20,"QR","Q187_012246","Algebra","Pure","Exponents & Roots",null,"Pure","Incorrect","1","4",0.16,1.2,1.7,"HIGH-","Time-Pressure Rush","1/(sqrt(2x)+sqrt(x))","Rationalize denominator.","(sqrt(2)-1)/sqrt(x) (Opt 4). 10s guess.","Multiple Choice","Forced Rush",1.15],[21,"QR","Q187_001770","Arithmetic","Real","Inequalities & Abs Value",null,"Real","Incorrect","3","2",1.02,1,1.2,"MOD-","Boundary Slip","$255 in $5 & $10 bills","#$10 > #$5 -> max total bills.","18*$10 + 15*$5 = 255 -> 33 bills (Opt 2). Picked 31.","Multiple Choice","Standard Miss",0.03],[1,"DI","D211_002329-03","Non-Math","MSR","Multi-Source Reasoning (MSR)","Set_D211_002329","Non-Math","Correct","1,2,1","1,2,1",6,45,0,"MOD+",null,"CID Proposal 1 principles","DB Constraints, Error Check, Meaningful explicit?","Mentions DB & Meaningful, not Error Check (1,2,1). 6.00m spiked TPI=3.9!","Matrix","Costly Win",3.75],[2,"DI","D211_002329-05","Non-Math","MSR","Multi-Source Reasoning (MSR)","Set_D211_002329","Non-Math","Incorrect","1,2,2","2,1,2",2.47,39,3.9,"CRIT-","Rule Reversal Miss","CID 1039str0129016 checks","Email str@, 10:39 shopping, 16s purchase.","Reverse r->s->t->r needs email rst@ (str@ becomes trs!) -> Could not be true (2,1,2). Miss #1 of 0/10!","Matrix","Standard Miss",3.97],[3,"DI","D211_002329-07","Math","MSR","Multi-Source Reasoning (MSR)","Set_D211_002329","Math","Incorrect","5","4",2.88,36.5,2.2,"CRIT-","Counting Collapse Miss","Prop 2 chars 5-7 count","Distinct 3-char outputs under vowel/r-s-t map.","a,e,i,o,u collapse to e -> 32^3 = 32,768 (Opt 4). Picked 36^3.","Multiple Choice","Standard Miss",4.6],[4,"DI","D211_000469","Math","G&T","Graphs & Tables (Chart)",null,"Math","Incorrect","A3,B1","A1,B3",2.95,33.6,1.8,"CRIT-","Unweighted Avg Trap","Continent rain & runoff %","Lowest evap vol & combined Europe+Asia runoff %.","Aus/Oceania 4,602 lowest (A1); Asia weights 45% vs Eur 35% -> ~43% (B3). Picked 37%.","Dropdown","Standard Miss",5.3],[5,"DI","D187_001190","Math","DS","DS Math (Value)",null,"Math","Incorrect","4","5",1.1,30.7,1.7,"CRIT-","DS Constraint Miss","Jamal 240km avg speed","(1) 1st 160km=64, (2) last 160km=64.","Overlapping middle 80km speed can vary -> E (5). Picked D (4).","Multiple Choice","Standard Miss",4.15],[6,"DI","D187_019800","Math","DS","DS Math (Value)",null,"Math","Incorrect","5","1",1.85,29.6,1.1,"CRIT-","DS Unreduced Stem","Kylie r% vs (r+2)% invest","(1) yr-1 diff = $200, (2) r = 3.","0.02P = $200 cancels r cleanly -> P = $10k -> A (1).","Multiple Choice","Standard Miss",3.75],[7,"DI","D211_002517","Math","G&T","Graphs & Tables (Table)",null,"Math","Incorrect","2,1,2","2,1,1",2.96,27.7,0.9,"CRIT-","Multi-Condition Ceiling Miss","ACME specialty screws","250 Phillips < $65 requires special order?","5 boxes < $13/box forces H (non-outlet $11.98) -> Yes (2,1,1). Closed Q1-7 1/7.","Matrix","Standard Miss",4.46],[8,"DI","D187_001176","Math","DS","DS Math (Yes / No)",null,"Math","Incorrect","5","2",1,24.8,1,"MOD-","DS Boundary Miss","Juana > 27 letters in 7d","(1) <8/day, (2) distinct integers >= 1.","Min sum of 7 distinct ints = 1..7 = 28 > 27 -> B (2).","Multiple Choice","Standard Miss",3.21],[9,"DI","D211_001031","Non-Math","TPA","TPA (Verbal / Logic)",null,"Non-Math","Incorrect","4,2","2,4",4.88,23.8,0.7,"CRIT-","Column Inversion + Sink","Committee X Bill A vs B","Explain priority A > B across 5 criteria.","Equal scale/interest/research -> contentiousness (2) > uncertainty (4). 4.88m sink + inverted.","Matrix","Time Sink",5.84],[10,"DI","D187_022063","Non-Math","DS","DS Non-Math / Logic",null,"Non-Math","Incorrect","1","4",2.52,18.9,1.2,"MOD-","DS Elimination Miss","Ethan's 4 books note","(1) P,S <500p, (2) P,S blue; Ethan knows Q,R stats.","Both (1) & (2) rule out {P,S} leaving {Q,R} which Ethan knows -> D (4).","Multiple Choice","Standard Miss",6.11],[11,"DI","D187_015826","Math","DS","DS Math (Yes / No)",null,"Math","Incorrect","1","3",1.25,16.4,1.2,"MOD-","DS Boundary Miss","21 students avg > 75","(1) Median = 80, (2) Min = 70.","Together min sum = 10*70 + 11*80 = 1580 > 1575 -> C (3). Under (1) alone 10 can be 0.","Multiple Choice","Standard Miss",5.11],[12,"DI","D187_010883","Math","DS","DS Math (Value)",null,"Math","Correct","1","1",1.65,15.1,1,"LOW+",null,"School trip $16/$24 ratio","(1) Total cost ratio C:A = 8:3.","16C/(24A)=8/3 -> C/A=4 -> A (1). Started 8/8 streak!","Multiple Choice","Sweet Spot",4.51],[13,"DI","D211_001749","Non-Math","TPA","TPA (Verbal / Logic)",null,"Non-Math","Correct","1,4","1,4",2.86,13.5,0.9,"LOW+",null,"Social media TPA","Frequent updates / specific targeting.","Direct passage match (1, 4).","Matrix","Sweet Spot",5.12],[14,"DI","D187_003150","Math","DS","DS Math (Value)",null,"Math","Correct","2","2",1.37,10.6,1.1,"LOW+",null,"Comedian 120/195 avg","(1) E = A+3, (2) E = 2A.","Ratio E:A=2:1 fixes mean -> B (2).","Multiple Choice","Sweet Spot",4.24],[15,"DI","D211_003620","Math","TPA","TPA (Quant / Math)",null,"Math","Correct","3,5","3,5",1.86,9.3,1,"LOW+",null,"Electrician 1-hr equality","SetFee + 0.5*R = R.","$50 fee / $100 hourly (3, 5).","Matrix","Sweet Spot",3.85],[16,"DI","D211_002168","Non-Math","G&T","Graphs & Tables (Chart)",null,"Non-Math","Correct","A1,B2","A1,B2",3.67,7.4,1,"LOW+",null,"TOU electricity chart","When Summer < Non-summer & by how much.","6:00-8:59 a.m. ($0.04 vs $0.06 -> $0.02 less). Costly Win 3.67m.","Dropdown","Costly Win",5.27],[17,"DI","D187_015566","Math","DS","DS Math (Value)",null,"Math","Correct","2","2",2.63,3.7,1.6,"LOW+",null,"Cable packages max rev","60% I, 20% T, 20% Combo.","T = 1.2*I puts all 3 in terms of I -> B (2).","Multiple Choice","Sweet Spot",5.65],[18,"DI","D211_003857","Math","G&T","Graphs & Tables (Chart)",null,"Math","Correct","A3,B1","A3,B1",0.99,1.1,2.2,"LOW+",null,"Cumulative wind capacity","Max MW jump & max % jump.","2012 (+45,100 MW); 2010 (+24.5%). Fast 0.99m.","Dropdown","Sweet Spot",4.39],[19,"DI","D211_001367","Math","TPA","TPA (Quant / Math)",null,"Math","Correct","1,4","1,4",0.06,0.1,2.4,"LOW+",null,"Stock + 2% CD = $360","CD at +10% stock vs -5% stock.","$8k / $23k (1,4) in 4s before buzzer.","Matrix","Buzzer Save",2.2],[20,"DI","D211_002570","Non-Math","G&T","Graphs & Tables (Table)",null,"Non-Math","Not Answered","","1,2,2",0.04,0,2.3,"CRIT-","Clock Timeout Penalty","Environmental actions priority","Dominate Action 4=(2,2,1).","Action 1 dominates (1), 2 & 3 don't (2,2). Timed out at 0:00 (severe NA penalty).","Matrix","Forced Rush",-0.01]]}];
+    const MOCKS = [{"id":"m1","idx":1,"name":"GMAT Official PE1 Take 1 (1 of unlimited)","short":"PE1 Take 1","attemptType":"Fresh","provider":"GMAC Official Prep","date":"2026-12-09","order":"VR -> QR -> [10m Break] -> DI","total":575,"pct":"57th","sum":236,"mean":546,"zy":51.3,"hitT":81.75,"sec":{"VR":{"score":81,"pct":"64th","mean":79,"cor":14,"tot":23,"na":0,"zy":16.86,"time":44.99,"par":1.95,"cut":2.75,"edits":0,"reviewed":0},"QR":{"score":76,"pct":"38th","mean":77.7,"cor":10,"tot":21,"na":0,"zy":22.49,"time":44.53,"par":2.14,"cut":2.5,"edits":0,"reviewed":4},"DI":{"score":79,"pct":"76th","mean":74.4,"cor":10,"tot":20,"na":0,"zy":11.95,"time":43.53,"par":2.25,"cut":2.5,"edits":0,"reviewed":0}},"sets":{"Set_V188_000187":"Ecology","Set_V188_010054":"Mousetail","Set_V188_000300":"Workplace Tech","Set_D211_000353":"Mouse Study","Set_D211_004131":"Traffic Flow"},"subScores":[["Reading Comprehension","VR",77,79,"28th","Format"],["Critical Reasoning","VR",85,79,"89th","Format"],["Stated Idea","VR",78,79,"37th","RC Skill"],["Inferred Idea","VR",76,79,"23rd","RC Skill"],["Analysis / Critique","VR",85,79,"78th","CR Skill"],["Plan / Construct","VR",84,79,"77th","CR Skill"],["Arithmetic","QR",75,77.7,"31st","Content"],["Algebra","QR",77,77.7,"40th","Content"],["Rates / Ratios / Percent","QR",80,77.7,"55th","Skill"],["Value / Order / Factors","QR",73,77.7,"25th","Skill"],["Equal / Unequal / ALG","QR",74,77.7,"27th","Skill"],["Counting / Sets / Stats","QR",75,77.7,"34th","Skill"],["Pure Contexts","QR",75,77.7,"31st","Context"],["Real Contexts","QR",76,77.7,"35th","Context"],["Graphs & Tables","DI",82,74.4,"80th","Type"],["Two-Part Analysis","DI",80,74.4,"74th","Type"],["Multi-Source Reasoning","DI",73,74.4,"35th","Type"],["Data Sufficiency","DI",68,74.4,"16th","Type"],["Math Related","DI",78,74.4,"64th","Domain"],["Non-Math Related","DI",82,74.4,"83rd","Domain"]],"qs":[[1,"VR","V188_016064","Analysis / Critique","CR","Flaw",null,"NA","Correct","2","2",3.36,45,0,"MOD+",null,"Sports team antitrust","On-field competition vs business antitrust regulations.","Part-to-whole flaw: healthy on-field play doesn't mean broadcast/pricing needs no antitrust law (Opt 2). Early Costly Win (3.36m).","Multiple Choice","Costly Win",1.41,null],[2,"VR","V188_000187-05","Inferred Idea","RC","RC Inference","Set_V188_000187","NA","Incorrect","1","3",3.6,41.6,1.5,"CRIT-","Time Sink","Pollen study implication","Lake pollen study of birch, fir, spruce under glaciers.","Opening links paleontology to climate prediction (Opt 3). Opt 1 claims pro-stability ecologists redefine communities. 3.60m early sink.","Multiple Choice","Time Sink",3.06,"Slow Sink + Misread"],[3,"VR","V188_000187-01","Stated Idea","RC","RC Primary Purpose","Set_V188_000187","NA","Incorrect","2","4",1.98,38,1.7,"HIGH-","Scope / Logic Trap","Pollen primary purpose","Primary concern of passage.","Illustrates how paleontology illuminates ecology (Opt 4). Opt 2 ('countering stability') is too narrow.","Multiple Choice","Standard Miss",3.09,"Scope Too Narrow"],[4,"VR","V188_000187-06","Inferred Idea","RC","RC Inference","Set_V188_000187","NA","Correct","2","2",0.84,36.1,1.2,"HIGH+",null,"Anti-stability inference","Statement anti-stability proponents accept.","Environmental change alters species interdependence even if co-evolved (Opt 2). Clean 0.84m recovery.","Multiple Choice","Sweet Spot",1.98,null],[5,"VR","V188_010050","Analysis / Critique","CR","Flaw",null,"NA","Incorrect","1","4",1.97,35.2,0.6,"HIGH-","Scope / Logic Trap","Unsold homes -> recession","20-yr high in unsold homes preceded last recession -> another coming.","Post hoc fallacy: ignores coincidence (Opt 4). Opt 1 falsely accuses term confusion.","Multiple Choice","Standard Miss",2,"Causation / Flaw Mislabel"],[6,"VR","V188_016239","Plan / Construct","CR","Assumption",null,"NA","Correct","3","3",2.82,33.3,0.5,"MOD+",null,"X Bank brand loyalty","Refusal to switch to Bank of Y attributed to brand loyalty.","Assumes refusal was loyalty-related rather than branch convenience (Opt 3).","Multiple Choice","Sweet Spot",2.87,null],[7,"VR","V188_009531","Analysis / Critique","CR","Weaken",null,"NA","Correct","2","2",1.59,30.4,0.6,"HIGH+",null,"Ethanol & cattle feed","Higher maize demand for ethanol raises cattle feed price.","Ethanol byproduct from maize IS excellent cattle feed (Opt 2). Closed Q1-7 4/7.","Multiple Choice","Sweet Spot",2.51,null],[8,"VR","V188_003033","Plan / Construct","CR","Inference / Complete",null,"NA","Correct","2","2",2.06,28.8,0.5,"MOD+",null,"Wait to excavate sites","Wait for future tech before excavating irreversible sites.","If tech never stops advancing, perpetually waiting yields zero info (Opt 2).","Multiple Choice","Sweet Spot",2.62,null],[9,"VR","V188_005555","Analysis / Critique","CR","Evaluate",null,"NA","Correct","5","5",1.63,26.8,0.5,"MOD+",null,"Venus lava lines","1000-mi lines vs present temp capping lava at 200 mi.","Evaluate if Venus was hotter when lines formed (Opt 5).","Multiple Choice","Sweet Spot",2.3,null],[10,"VR","V188_010054-07","Stated Idea","RC","RC Primary Purpose","Set_V188_010054","NA","Correct","2","2",2.93,25.2,0.4,"MOD+",null,"Fungus mimicry main idea","Mousetail plant and fungus-mimic pollination.","Covers mousetail plant + broader fungus mimicry strategy (Opt 2).","Multiple Choice","Sweet Spot",3.28,null],[11,"VR","V188_010054-01","Inferred Idea","RC","RC Inference","Set_V188_010054","NA","Correct","5","5",0.31,22.2,0.6,"MOD+",null,"Gnat vs mousetail link","Relationship between gnats and Arisarum.","Helps plant (pollinated), harms/not helps gnats (eggs die) -> Opt 5.","Multiple Choice","Buzzer Save",1.64,null],[12,"VR","V188_010054-05","Inferred Idea","RC","RC Inference","Set_V188_010054","NA","Incorrect","1","2",2.2,21.9,0.3,"MOD-","Misread / Inversion","Flower appendixes inference","Inference across arum lily species.","Para 2 contrasts 'not hard & smooth as in many arum lilies' -> some don't mimic mushroom texture (Opt 2).","Multiple Choice","Standard Miss",1.89,"Detail Contrast Miss"],[13,"VR","V188_010054-04","Stated Idea","RC","RC Specific Detail","Set_V188_010054","NA","Correct","4","4",1.19,19.7,0.3,"MOD+",null,"Mousetail explicit traits","Features explicitly noted for mousetail.","Explicitly cites color and texture (Opt 4).","Multiple Choice","Sweet Spot",1.13,null],[14,"VR","V188_007308","Analysis / Critique","CR","Flaw",null,"NA","Correct","1","1",1.51,18.5,0.2,"MOD+",null,"Film critic discomfort","Great films challenge values -> uncomfortable films are great.","Necessary vs sufficient reversal flaw (Opt 1).","Multiple Choice","Sweet Spot",0.69,null],[15,"VR","V188_016369","Plan / Construct","CR","Inference / Complete",null,"NA","Incorrect","2","5",1.16,17,0.1,"MOD-","Scope / Logic Trap","Thyroid cancer overtesting","Overtesting isn't sole culprit because __.","Tumors of ALL sizes increasing (Opt 5). Opt 2 (late symptoms) misses the argument.","Multiple Choice","Standard Miss",-0.1,"Mechanism Scope Miss"],[16,"VR","V188_012565","Plan / Construct","CR","Inference / Complete",null,"NA","Correct","3","3",2.29,15.8,0,"MOD+",null,"Art historical periods","Different historian aims -> incompatible periods.","Cannot assume delineated periods coincide across arts (Opt 3).","Multiple Choice","Sweet Spot",0.24,null],[17,"VR","V188_012587","Analysis / Critique","CR","Evaluate",null,"NA","Incorrect","3","5",2.68,13.5,0,"MOD-","Scope / Logic Trap","Disease X 10-yr study","Group 1 screened yearly (9%) vs Group 2 once yr 10 (6%).","Need false-positive rate (Opt 5): 10 screens accumulate false diagnoses vs 1.","Multiple Choice","Standard Miss",0.97,"Test Rate / Confounder Miss"],[18,"VR","V188_007931","Analysis / Critique","CR","Evaluate",null,"NA","Correct","5","5",2.94,10.9,0.2,"MOD+",null,"Scooter helmet vs ins","Helmet law vs shared insurance hike.","Compare similarly priced motorcycles (Opt 5).","Multiple Choice","Sweet Spot",1.96,null],[19,"VR","V188_007991","Plan / Construct","CR","Assumption",null,"NA","Correct","4","4",2.5,7.9,0.5,"MOD+",null,"Masonville shade trees","Plant every 10ft assuming 3/4 die -> 30-50ft spacing.","Assumes tree mortality doesn't vary wildly by district (Opt 4).","Multiple Choice","Sweet Spot",2.51,null],[20,"VR","V188_012884","Plan / Construct","CR","Weaken",null,"NA","Correct","4","4",2.16,5.4,0.7,"MOD+",null,"Jatropha biofuel rationale","Inedible hot/dry plant won't displace food or rainforests.","Soil favored by jatropha is ideal for food crops (Opt 4).","Multiple Choice","Sweet Spot",2.72,null],[21,"VR","V188_000300-01","Inferred Idea","RC","RC Inference","Set_V188_000300","NA","Incorrect","1","3",2.64,3.3,1,"MOD-","Misread / Inversion","Traditional efficiency model","Meaning of traditional model in para 1.","Evaluates efficiency via mass-production standards (Opt 3). Ate 2.64m of last 3.3m.","Multiple Choice","Standard Miss",3.41,"Text Contradiction"],[22,"VR","V188_000300-05","Stated Idea","RC","RC Specific Detail","Set_V188_000300","NA","Incorrect","4","3",0.52,0.6,1.8,"HIGH-","Clock Rush / NA","Technocentric EXCEPT","Disadvantages of technocentric EXCEPT.","Decentralized decisions belong to modern org-centered (Opt 3). Forced 31s rush.","Multiple Choice","Forced Rush",1.98,"Time-Pressure Rush"],[23,"VR","V188_000300-02","Inferred Idea","RC","RC Inference","Set_V188_000300","NA","Incorrect","4","1",0.11,0.1,1.9,"HIGH-","Clock Rush / NA","Org-centered banking view","Why banking computerization failed.","Excluded worker participation (Opt 1). Forced 7s buzzer dump.","Multiple Choice","Forced Rush",0.14,"Time-Pressure Rush"],[1,"QR","Q187_005083","Arithmetic","Pure","Exponents & Roots",null,"Pure","Correct","2","2",1.02,45,0,"HIGH+",null,"Largest n: 1/2^n > 0.01","Largest integer n with 2^n < 100.","2^6=64 < 100 -> n=6 (Opt 2). Fast opener.","Multiple Choice","Sweet Spot",-1.12,null],[2,"QR","Q187_010826","Arithmetic","Real","Statistics & Sets",null,"Real","Incorrect","5","3",1.86,44,-1.2,"HIGH-","Concept / Formula","Min combined temp range","June range 20, July range 25 -> smallest 2-mo range.","Nest June inside July -> max(20,25)=25 (Opt 3). Opt 5 added ranges (45).","Multiple Choice","Standard Miss",-1.4,"Concept Gap"],[3,"QR","Q187_000783","Arithmetic","Pure","Exponents & Roots",null,"Pure","Incorrect","4","3",3.05,42.3,-0.9,"HIGH-","Setup / Translation","sqrt(2)/4 + 3/(2*sqrt(2))","Evaluate radical fraction sum.","sqrt(2)/4 + 3*sqrt(2)/4 = sqrt(2) (Opt 3). Picked 2*sqrt(2). Slow early miss.","Multiple Choice","Standard Miss",-0.49,"Calculation Slip"],[4,"QR","Q187_019552","Arithmetic","Pure","Divisibility, Primes & Factors",null,"Pure","Incorrect","5","4",1.4,39.3,-0.3,"HIGH-","Setup / Translation","Max 2^n | (sqrt(8!)+sqrt(9!))^2","Largest 2^n dividing (4*sqrt(8!))^2.","16 * 8! -> 2^4 * 2^7 = 2^11 -> n=11 (Opt 4). Picked 14.","Multiple Choice","Standard Miss",-1.23,"Calculation Slip"],[5,"QR","Q187_001726","Arithmetic","Real","Fractions, Decimals & Percents",null,"Real","Incorrect","4","5",5.23,37.9,-0.5,"CRIT-","Time Sink","Profit 10%->15% of cost","New price $92 at 15% of cost; find old price at 10% of cost.","1.15C = 92 -> C=$80 -> old = 1.10*80 = $88.00 (Opt 5). Opt 4 took 0.95*92. Cost 5.23m!","Multiple Choice","Time Sink",1.86,"Percent Base Switch + Sink"],[6,"QR","Q187_018132","Algebra","Real","Word Problems & Modeling",null,"Real","Correct","3","3",3.51,33.4,0.2,"MOD+",null,"Screen, handle, fan prices","50% off sum = $50.40 -> handle price.","4.2h = 50.40 -> h = $12.00 (Opt 3). Costly Win (3.51m).","Multiple Choice","Costly Win",3.23,null],[7,"QR","Q187_004215","Arithmetic","Pure","Functions & Sequences",null,"Pure","Incorrect","2","3",1.63,29.9,0.5,"HIGH-","Setup / Translation","100-term periodic sequence","a1=3, a2=5, an = a(n-1)-a(n-2) -> sum 100 terms.","Period 6 sums to 0. 100 mod 6 = 4 -> 3+5+2-3 = 7 (Opt 3). Closed Q1-7 2/7.","Multiple Choice","Standard Miss",2.72,"Calculation Slip"],[8,"QR","Q187_019231","Arithmetic","Real","Fractions, Decimals & Percents",null,"Real","Correct","1","1",4.49,28.3,0.4,"MOD+",null,"Two-stage grape drying","-65% then -45% -> 1kg raisins from k kg fresh.","1/((0.35)(0.55)) (Opt 1). 4.49m slow win starved Q9.","Multiple Choice","Costly Win",5.07,null],[9,"QR","Q187_007022","Algebra","Pure","Counting & Probability",null,"Pure","Incorrect","4","3",0.27,23.8,0.8,"HIGH-","Clock Rush / NA","C(5,3) = C(5,x), x != 3","Pascal symmetry.","x = 5 - 3 = 2 (Opt 3). Forced 16s rush after Q8.","Multiple Choice","Forced Rush",3.2,"Time-Pressure Rush"],[10,"QR","Q187_012540","Algebra","Real","Rates, Time & Work",null,"Real","Correct","4","4",1.31,23.5,0.4,"MOD+",null,"Machines R, S, T work","R+S+T=4h, R=6h -> S+T.","1/4 - 1/6 = 1/12 -> 12h (Opt 4).","Multiple Choice","Sweet Spot",2.37,null],[11,"QR","Q187_003212","Arithmetic","Pure","Fractions, Decimals & Percents",null,"Pure","Incorrect","5","2",2.49,22.2,0.3,"MOD-","Boundary / Edge Case","Least negative fraction","Least of -32/73, -13/23, -12/25, -8/17, -7/16.","Only 13/23 > 0.5 -> -13/23 is least (Opt 2). Picked -7/16 (greatest).","Multiple Choice","Standard Miss",2.72,"Negative Ordering Trap"],[12,"QR","Q187_007030","Algebra","Pure","Exponents & Roots",null,"Pure","Correct","3","3",2.18,19.7,0.3,"MOD+",null,"cuberoot(a^6)/cuberoot(b^6)","a = 4b -> find x/y.","a^2 / b^2 = 16 (Opt 3).","Multiple Choice","Sweet Spot",2.76,null],[13,"QR","Q187_005843","Algebra","Pure","Functions & Sequences",null,"Pure","Correct","5","5",1.04,17.5,0.3,"MOD+",null,"AP 4, 7, 10 -> term 124","Term index of 124.","4 + 3(n-1) = 124 -> 41st (Opt 5).","Multiple Choice","Sweet Spot",1.66,null],[14,"QR","Q187_017989","Algebra","Real","Ratios, Mixtures & Alligations",null,"Real","Incorrect","2","1",0.67,16.5,0.1,"HIGH-","Clock Rush / NA","Inverse wave fw = const","260*4 = 390*w -> find w.","w = 1040/390 = 2 2/3 (Opt 1). Rushed 40s slip picking 4 2/3.","Multiple Choice","Forced Rush",0.19,"Time-Pressure Rush"],[15,"QR","Q187_017247","Algebra","Real","Simple & Compound Interest",null,"Real","Correct","3","3",2.65,15.8,-0.2,"MOD+",null,"Alfredo $33k 5% & 3%","Interest A = 2*Interest B -> total.","A=18k ($900), B=15k ($450) -> $1,350 (Opt 3).","Multiple Choice","Sweet Spot",0.7,null],[16,"QR","Q187_004759","Arithmetic","Real","Rates, Time & Work",null,"Real","Correct","2","2",1.19,13.2,-0.1,"MOD+",null,"Faucets 120m & 200m","Combined time to fill.","1/120 + 1/200 = 1/75 -> 75 min (Opt 2).","Multiple Choice","Sweet Spot",-0.25,null],[17,"QR","Q187_014246","Arithmetic","Pure","Statistics & Sets",null,"Pure","Correct","5","5",2.37,12,-0.3,"MOD+",null,"Median of 11 numbers","Avg(11)=50, low 6=44, high 6=57.","264 + 342 - 550 = 56 (Opt 5).","Multiple Choice","Sweet Spot",-0.02,null],[18,"QR","Q187_002366","Algebra","Pure","Exponents & Roots",null,"Pure","Incorrect","4","1",1.33,9.6,-0.3,"MOD-","Concept / Formula","(10^2)^(n+1) equiv","Equivalent exponential form.","10^(2n+2) = 10^2 * 10^(2n) (Opt 1). Picked 10*10^(2n).","Multiple Choice","Standard Miss",-0.83,"Exponent Distribution Slip"],[19,"QR","Q187_003240","Arithmetic","Real","Statistics & Sets",null,"Real","Incorrect","1","2",1.54,8.3,-0.7,"MOD-","Concept / Formula","Magazines M & R survey","200 ppl: 80M, 96R, neither=3*both.","200 = 80+96-B+3B -> 2B=24 -> B=12 (Opt 2).","Multiple Choice","Standard Miss",-1.43,"Overlap Formula Slip"],[20,"QR","Q187_012579","Algebra","Pure","Linear & Quadratic Eq",null,"Pure","Correct","4","4",2.28,6.7,-1.4,"MOD+",null,"5-step algebra on x","((1/sqrt(3x)) + 1)^2 simplified.","(1 + 2*sqrt(3x) + 3x)/(3x) (Opt 4).","Multiple Choice","Sweet Spot",-1.29,null],[21,"QR","Q187_002291","Arithmetic","Real","Rates, Time & Work",null,"Real","Incorrect","2","3",3.02,4.5,-2.4,"MOD-","Setup / Translation","Fill 2/3 of 120m^3 pool","80,000 L at 50 L/min in hours.","80,000/50 = 1,600m = 26.67 ≈ 27 hrs (Opt 3). Picked 13.","Multiple Choice","Standard Miss",-0.41,"Unit Conversion Slip"],[1,"DI","D211_002397","Non-Math","G&T","Graphs & Tables (Chart)",null,"Non-Math","Correct","A3,B1","A3,B1",3.84,45,0,"MOD+",null,"Standing order flowchart","Group G added to warehouse stocking list.","Only unstocked 'No' leads to adding -> All unstocked (A3,B1). Costly Win 3.84m.","Dropdown","Costly Win",1.59,null],[2,"DI","D211_003089","Non-Math","G&T","Graphs & Tables (Table)",null,"Non-Math","Correct","1,1,2","1,1,2",3.99,41.2,1.7,"MOD+",null,"Top-10 radio songs table","Can/cannot be answered matrix.","Dropouts' Peak #1 unrecoverable -> 1,1,2. Costly Win 3.99m.","Matrix","Costly Win",3.33,null],[3,"DI","D211_000699","Math","G&T","Graphs & Tables (Chart)",null,"Math","Correct","A3,B1","A3,B1",4.46,37.2,1.9,"MOD+",null,"World Credit Market Debt","y = N * 2^(k(t-1972)) value & doubling.","N≈3, doubles in ~2016 (A3,B1). Costly Win 4.46m.","Dropdown","Costly Win",5.54,null],[4,"DI","D187_011642","Math","DS","DS Math (Value)",null,"Math","Incorrect","4","1",1.74,32.7,2.2,"HIGH-","Boundary / Edge Case","Boxes 8k+4 in (80,120)","(1) div 9, (2) div 12.","{84,92,100,108,116}: (1) 108 unique -> A (1). (2) fits 84 & 108! Missed 84.","Multiple Choice","Standard Miss",5.03,"DS Boundary Miss"],[5,"DI","D211_000353-07","Math","MSR","Multi-Source Reasoning (MSR)","Set_D211_000353","Math","Correct","2","2",5.47,31,1.6,"MOD+",null,"Mouse Study TY inference","Assume TY SpX stayed constant 1990-2005.","Total mouse pop may have shifted since 2005 % unknown (Opt 2). 5.47m Costly Win.","Multiple Choice","Costly Win",8.25,null],[6,"DI","D211_000353-05","Math","MSR","Multi-Source Reasoning (MSR)","Set_D211_000353","Math","Correct","1,1,2","1,1,2",3.25,25.5,2.2,"MOD+",null,"Mouse Study TY totals","TY total changes 1960->75->90 & 47M.","28.2M -> 41.2M -> 47.2M -> Yes, Yes, No (1,1,2). Costly Win 3.25m.","Matrix","Costly Win",9.25,null],[7,"DI","D211_000353-03","Math","MSR","Multi-Source Reasoning (MSR)","Set_D211_000353","Math","Incorrect","2,2,2","1,2,2",2.64,22.2,2.2,"HIGH-","Misread / Inversion","Mouse Pop >50M & SpX down","IQ, JR, PS checks.","IQ 1975 total = 928,340 / 0.00707 = 131.3M > 50M -> Yes (1,2,2). Missed 0.707% decimal.","Matrix","Standard Miss",9.64,"Decimal % Misread"],[8,"DI","D211_002376","Non-Math","TPA","TPA (Verbal / Logic)",null,"Non-Math","Correct","5,3","5,3",1.93,19.6,2.1,"MOD+",null,"Dutch flower paintings","Worthwhile because exotic.","Worth painting (5) / exotic (3). Fast 1.93m.","Matrix","Sweet Spot",9.32,null],[9,"DI","D211_000184","Math","TPA","TPA (Quant / Math)",null,"Math","Incorrect","5,4","3,4",3.75,17.7,1.9,"CRIT-","Time Sink","Agro DB upgrades payback","Standard 10y energy payback vs Innovative 5y op payback.","Standard is most energy-efficient (3), Innovative costs less/yr to operate (4). 3.75m sink.","Matrix","Time Sink",10.82,"Constraint Inversion + Sink"],[10,"DI","D211_003859","Math","G&T","Graphs & Tables (Table)",null,"Math","Correct","2,1,1","2,1,1",2.41,13.9,2.2,"MOD+",null,"Airline flight delays %","Airlines 1->5 ordered greatest->least flights.","A5 lowest flights & lowest >60m % -> Yes -> 2,1,1.","Matrix","Sweet Spot",10.98,null],[11,"DI","D211_002637","Non-Math","TPA","TPA (Verbal / Logic)",null,"Non-Math","Incorrect","1,3","4,2",0.29,11.5,2.2,"HIGH-","Clock Rush / NA","Open-access humanities debate","Response & Reply TPA.","New OA journals emerge (4) / unlikely even w/ funding (2). 17s panic skip.","Matrix","Forced Rush",9.02,"Time-Pressure Rush"],[12,"DI","D211_002294","Math","TPA","TPA (Quant / Math)",null,"Math","Correct","1,6","1,6",3.96,11.2,1.8,"MOD+",null,"Tenure weighted avg 4.0","0.4R+0.4T+0.2S >= 4.0, max 5.0.","Min S=0.0 (1), Min R=2.5 (6). Costly Win 3.96m.","Matrix","Costly Win",10.73,null],[13,"DI","D187_002185","Math","DS","DS Math (Yes / No)",null,"Math","Correct","4","4",2.21,7.3,2.2,"MOD+",null,"Jan 20 bars vs 5 friends","(1) Med=18, (2) Mean=12.","Both alone force >=3 friends < 20 -> D (4).","Multiple Choice","Sweet Spot",10.69,null],[14,"DI","D187_014710","Math","DS","DS Math (Value)",null,"Math","Incorrect","3","4",2.35,5,2.4,"MOD-","Setup / Translation","50 meals ($12/$15/$18)=$810","(1) C=L+6, (2) P=2C -> find C.","Eliminating leaves P-L=20 -> 1 unknown left, so BOTH alone suffice -> D (4).","Multiple Choice","Standard Miss",10.79,"DS Unreduced Stem"],[15,"DI","D187_022082","Non-Math","DS","DS Non-Math / Logic",null,"Non-Math","Correct","2","2",0.06,2.7,2.6,"MOD+",null,"Bo water tanks BOGO","Min cost for daily vs alternate-day supply.","Stmt (2) sets peak storage -> B (2) in 4s.","Multiple Choice","Buzzer Save",8.6,null],[16,"DI","D211_004131-06","Non-Math","MSR","Multi-Source Reasoning (MSR)","Set_D211_004131","Non-Math","Incorrect","1,2,1","1,1,2",0.24,2.6,2.3,"HIGH-","Clock Rush / NA","Traffic Flow 40s counts","1000, 2000, 3000 during 40s right turns.","1000 & 2000 yes, 3000 no -> 1,1,2. Forced 14s rush.","Matrix","Forced Rush",6.59,"Time-Pressure Rush"],[17,"DI","D211_004131-07","Math","MSR","Multi-Source Reasoning (MSR)","Set_D211_004131","Math","Incorrect","5","3",0.11,2.4,2.1,"HIGH-","Clock Rush / NA","Traffic Weston 20s fraction","Weston 20s left / total Weston.","2,200 / 9,200 = 11/46 (Opt 3). Forced 7s rush.","Multiple Choice","Forced Rush",4.45,"Time-Pressure Rush"],[18,"DI","D211_004131-04","Math","MSR","Multi-Source Reasoning (MSR)","Set_D211_004131","Math","Incorrect","1,1,2","1,2,1",0.1,2.3,1.7,"HIGH-","Clock Rush / NA","Traffic deducible items","Central straight / Full cycle w/ gaps / % Left Prov.","8,000 yes, gaps unknown no, % Left yes -> 1,2,1. 6s rush.","Matrix","Forced Rush",2.3,"Time-Pressure Rush"],[19,"DI","D211_000904","Math","G&T","Graphs & Tables (Chart)",null,"Math","Incorrect","A3,B3","A2,B1",0.61,2.2,1.3,"HIGH-","Clock Rush / NA","Temp deviations histogram",">4F and >8F less than seasonal (left end -2).","<-6 = 0.14 (A2); <-10 = 0.02 (B1). 37s rush.","Dropdown","Forced Rush",0.66,"Time-Pressure Rush"],[20,"DI","D187_006623","Math","DS","DS Math (Value)",null,"Math","Incorrect","3","1",0.12,1.6,0.7,"HIGH-","Clock Rush / NA","20 ppl $9/$10/$11 mean","(1) #9 = #11, (2) #9 > #10.","(1) #9=#11 forces mean $10 -> A (1). 7s buzzer finish.","Multiple Choice","Forced Rush",-1.47,"Time-Pressure Rush"]]},{"id":"m2","idx":2,"name":"GMAT Official PE1 Take 2 (2 of unlimited)","short":"PE1 Take 2","attemptType":"Retake","provider":"GMAC Official Prep","date":"2026-12-14","order":"VR -> QR -> [10m Break] -> DI","total":535,"pct":"39th","sum":229,"mean":546,"zy":73.29,"hitT":61.63,"sec":{"VR":{"score":82,"pct":"73rd","mean":79,"cor":15,"tot":23,"na":0,"zy":21.13,"time":44.96,"par":1.95,"cut":2.75,"edits":0,"reviewed":0},"QR":{"score":75,"pct":"33rd","mean":77.7,"cor":8,"tot":21,"na":0,"zy":28.26,"time":44.97,"par":2.14,"cut":2.5,"edits":0,"reviewed":0},"DI":{"score":72,"pct":"29th","mean":74.4,"cor":9,"tot":20,"na":1,"zy":23.9,"time":44.99,"par":2.25,"cut":2.5,"edits":0,"reviewed":0}},"sets":{"Set_V188_000212":"Tech Curve","Set_V188_000368":"Biz Clusters","Set_V188_010066":"Microsaccades","Set_V188_013951":"Teardowns","Set_D211_002329":"CID Proposal"},"subScores":[["Reading Comprehension","VR",83,79,"77th","Format"],["Critical Reasoning","VR",81,79,"61st","Format"],["Stated Idea","VR",90,79,"100th","RC Skill"],["Inferred Idea","VR",83,79,"75th","RC Skill"],["Analysis / Critique","VR",82,79,"64th","CR Skill"],["Plan / Construct","VR",79,79,"44th","CR Skill"],["Arithmetic","QR",77,77.7,"42nd","Content"],["Algebra","QR",73,77.7,"22nd","Content"],["Rates / Ratios / Percent","QR",74,77.7,"29th","Skill"],["Value / Order / Factors","QR",73,77.7,"25th","Skill"],["Equal / Unequal / ALG","QR",78,77.7,"46th","Skill"],["Counting / Sets / Stats","QR",80,77.7,"53rd","Skill"],["Pure Contexts","QR",76,77.7,"35th","Context"],["Real Contexts","QR",75,77.7,"31st","Context"],["Graphs & Tables","DI",74,74.4,"37th","Type"],["Two-Part Analysis","DI",78,74.4,"62nd","Type"],["Multi-Source Reasoning","DI",74,74.4,"39th","Type"],["Data Sufficiency","DI",74,74.4,"36th","Type"],["Math Related","DI",77,74.4,"56th","Domain"],["Non-Math Related","DI",74,74.4,"35th","Domain"]],"qs":[[1,"VR","V188_000212-06","Stated Idea","RC","RC Specific Detail","Set_V188_000212","NA","Correct","5","5",3.02,45,0,"MOD+",null,"Discontinuous tech learning","Process by which users adapt to new tech.","Occurs in intervals rather than continuously (Opt 5). Costly Win (3.02m).","Multiple Choice","Costly Win",1.07,null],[2,"VR","V188_000212-01","Stated Idea","RC","RC Primary Purpose","Set_V188_000212","NA","Correct","1","1",0.29,42,1.1,"HIGH+",null,"Tech learning purpose","Primary concern of passage.","Explains phenomenon & manager significance (Opt 1) in 17s.","Multiple Choice","Buzzer Save",-0.59,null],[3,"VR","V188_000212-05","Inferred Idea","RC","RC Function / Role","Set_V188_000212","NA","Correct","3","3",0.61,41.7,-0.3,"HIGH+",null,"Role of 'learning curve'","Why author mentions learning curve.","Model to which an alternative is proposed (Opt 3).","Multiple Choice","Sweet Spot",-1.93,null],[4,"VR","V188_000212-04","Inferred Idea","RC","RC Inference","Set_V188_000212","NA","Correct","3","3",0.83,41.1,-0.7,"HIGH+",null,"Manager recommendation","Advice when introducing new tech.","Confine major edits to initial intense burst (Opt 3). 4/4 RC sweep!","Multiple Choice","Sweet Spot",-3.05,null],[5,"VR","V188_013787","Analysis / Critique","CR","Weaken",null,"NA","Incorrect","5","4",1.12,40.2,-0.9,"HIGH-","Scope / Logic Trap","Everyday objects as art","If not aesthetically evaluable -> not art.","Some people can evaluate what others cannot (Opt 4). Opt 5 still allows evaluation.","Multiple Choice","Standard Miss",-3.88,"Scope / Logic Gap"],[6,"VR","V188_001254","Analysis / Critique","CR","Boldface / Method",null,"NA","Incorrect","2","4",2.83,39.1,-1,"HIGH-","Misread / Inversion","Boldface fruit fly enzyme","Roles of two boldface claims.","First is explicit assumption supporting conclusion; second supports adoption (Opt 4).","Multiple Choice","Standard Miss",-3,"Role Inversion"],[7,"VR","V188_000368-05","Inferred Idea","RC","RC Inference","Set_V188_000368","NA","Incorrect","1","3",5.05,36.3,-0.7,"CRIT-","Time Sink","Global markets & clusters","Effect of global markets/fast transport.","Distant options foster price competition helping cluster firms (Opt 3). Opt 1 claimed opposite. 5.05m sink!","Multiple Choice","Time Sink",0.1,"Slow Sink + Text Inversion"],[8,"VR","V188_000368-04","Stated Idea","RC","RC Specific Detail","Set_V188_000368","NA","Correct","4","4",1.36,31.2,0,"MOD+",null,"Cluster inputs EXCEPT","Phenomenon NOT identified in passage.","Never claims distant suppliers actually price LOWER than locals (Opt 4).","Multiple Choice","Sweet Spot",-0.49,null],[9,"VR","V188_000368-07","Stated Idea","RC","RC Specific Detail","Set_V188_000368","NA","Correct","4","4",2.69,29.9,-0.1,"MOD+",null,"Past company success","Competitive success a generation ago.","Significantly affected by input prices (Opt 4).","Multiple Choice","Sweet Spot",0.25,null],[10,"VR","V188_000368-03","Inferred Idea","RC","RC Inference","Set_V188_000368","NA","Correct","5","5",1.69,27.2,0,"MOD+",null,"Non-cluster illustration","Which does NOT illustrate cluster advantage?","Dispersed pharma firms talking remotely (Opt 5).","Multiple Choice","Sweet Spot",-0.01,null],[11,"VR","V188_012919","Analysis / Critique","CR","Weaken",null,"NA","Incorrect","2","3",2.54,25.5,0,"MOD-","Scope / Logic Trap","Soot pollution & CVD","116 cities: higher soot -> higher CVD -> reduce soot.","Low-soot cities have healthier diets (Opt 3). Opt 2 (rural omission) doesn't weaken.","Multiple Choice","Standard Miss",0.58,"Confounder Miss"],[12,"VR","V188_001133","Plan / Construct","CR","Inference / Complete",null,"NA","Correct","5","5",2.03,23,0.1,"MOD+",null,"Cheetah fossils NA->Africa","Oldest fossils NA only; modern cheetah Africa only.","Migrated NA to Africa (Opt 5).","Multiple Choice","Sweet Spot",0.66,null],[13,"VR","V188_010066-06","Inferred Idea","RC","RC Function / Role","Set_V188_010066","NA","Incorrect","2","3",4.45,20.9,0.1,"CRIT-","Time Sink","Microsaccades blur role","Why para 1 notes 'could impair vision'.","Shows investigator disagreement on function (Opt 3). Opt 2 ('support') inverted. 4.45m sink!","Multiple Choice","Time Sink",3.16,"Slow Sink + Role Inversion"],[14,"VR","V188_010066-01","Stated Idea","RC","RC Primary Purpose","Set_V188_010066","NA","Correct","4","4",0.45,16.5,0.5,"MOD+",null,"Microsaccades purpose","Main purpose of passage.","Argue microsaccades likely enable stationary vision (Opt 4).","Multiple Choice","Sweet Spot",1.66,null],[15,"VR","V188_010066-04","Inferred Idea","RC","RC Inference","Set_V188_010066","NA","Correct","1","1",2.13,16,0.3,"MOD+",null,"Frogs vision inference","What frogs have according to text.","Eyes that do not make microsaccades (Opt 1).","Multiple Choice","Sweet Spot",1.84,null],[16,"VR","V188_014254","Plan / Construct","CR","Assumption",null,"NA","Incorrect","3","2",2.9,13.9,0.3,"MOD-","Scope / Logic Trap","Rural phone subsidy","Route national calls through province to profit.","Subsidy must pay calls MERELY ROUTED through province, not just local terminating (Opt 2).","Multiple Choice","Standard Miss",2.79,"Mechanism Scope Miss"],[17,"VR","V188_005470","Plan / Construct","CR","Explain Paradox",null,"NA","Incorrect","3","2",1.96,11,0.6,"MOD-","Setup / Translation","National Air coupons","Heavy demand for coupons, zero market share gain.","Rivals widely honored National's coupons (Opt 2). Opt 3 shifts total volume, not share.","Multiple Choice","Standard Miss",2.8,"Share vs Volume Trap"],[18,"VR","V188_006338","Analysis / Critique","CR","Weaken",null,"NA","Correct","1","1",1.83,9,0.6,"MOD+",null,"Chabberton retail survey","Survey of stores open both years showed drop.","Several new retail stores opened last year (Opt 1, survivorship bias).","Multiple Choice","Sweet Spot",2.68,null],[19,"VR","V188_013951-02","Stated Idea","RC","RC Specific Detail","Set_V188_013951","NA","Correct","3","3",3.25,7.2,0.7,"MOD+",null,"Teardowns sales note","Support for salespeople observation.","Called engineers' modular assumption into question (Opt 3). Costly Win (3.25m).","Multiple Choice","Costly Win",3.98,null],[20,"VR","V188_013951-01","Inferred Idea","RC","RC Inference","Set_V188_013951","NA","Correct","4","4",1.09,3.9,1.2,"MOD+",null,"Medical co senior execs","Attitude of medical company execs.","Didn't view teardowns as mere engineering/cost tactics (Opt 4).","Multiple Choice","Sweet Spot",3.12,null],[21,"VR","V188_013951-04","Inferred Idea","RC","RC Inference","Set_V188_013951","NA","Correct","5","5",0.86,2.8,1.2,"MOD+",null,"Cost-lowering action","What helped lower manufacturing cost.","Scaling back customer options simplified circuitry (Opt 5).","Multiple Choice","Sweet Spot",2.03,null],[22,"VR","V188_009095","Analysis / Critique","CR","Strengthen",null,"NA","Correct","5","5",1.7,2,1.1,"MOD+",null,"Corn chips monotony","Monotonous group happier than variety group.","Corn chips scored least appetizing in separate taste test (Opt 5).","Multiple Choice","Sweet Spot",1.78,null],[23,"VR","V188_011630","Plan / Construct","CR","Assumption",null,"NA","Incorrect","5","4",0.28,0.3,1.7,"HIGH-","Clock Rush / NA","Willpower muscle exercise","Exercise -> more studying & housework.","Program needed MORE willpower than prior exercise (Opt 4). Forced 17s finish.","Multiple Choice","Forced Rush",0.11,"Time-Pressure Rush"],[1,"QR","Q187_010614","Arithmetic","Pure","Fractions, Decimals & Percents",null,"Pure","Incorrect","4","1",2.1,45,0,"HIGH-","Setup / Translation","(1/x)% of 16x > 1?","x < 8/5: test I 0.6x, II 0.25x, III (1/x)% of 16x.","All 3 < 1: III = ((1/x)/100)*16x = 0.16 -> None (Opt 1). Forgot /100!","Multiple Choice","Standard Miss",-0.04,"Percent / 100 Trap"],[2,"QR","Q187_011391","Arithmetic","Real","Counting & Probability",null,"Real","Incorrect","1","3",2.05,42.9,0,"HIGH-","Concept / Formula","5-digit perms, evens apart","Perms of {1..5} with 2 & 4 not adjacent.","5! - 4!*2! = 120 - 48 = 72 (Opt 3). Left 120.","Multiple Choice","Standard Miss",-0.13,"Complement Omission"],[3,"QR","Q187_001507","Arithmetic","Pure","Functions & Sequences",null,"Pure","Correct","1","1",0.88,40.8,-0.1,"HIGH+",null,"f(f(2)+f(1/3))","f(x)=1/x nested evaluation.","f(1/2 + 3) = f(7/2) = 2/7 (Opt 1) in 53s.","Multiple Choice","Sweet Spot",-1.39,null],[4,"QR","Q187_000558","Arithmetic","Pure","Divisibility, Primes & Factors",null,"Pure","Incorrect","1","3",1.03,40,-0.5,"HIGH-","Concept / Formula","32 | k^4, rem k / 32","Possible rem of k mod 32 among {2, 4, 6}.","2^5 | k^4 => 4 | k -> II (4) only (Opt 3). Missed 4^4=256.","Multiple Choice","Standard Miss",-2.5,"Concept Gap"],[5,"QR","Q187_015199","Arithmetic","Real","Rates, Time & Work",null,"Real","Correct","1","1",3.18,38.9,-0.8,"MOD+",null,"Alonzo & Ryan meet-up","610km apart, 90 km/h (8am) vs 100 km/h (9:30am).","475 / 190 = 2h 30m (Opt 1). Costly Win (3.18m).","Multiple Choice","Costly Win",-1.46,null],[6,"QR","Q187_004727","Algebra","Real","Ratios, Mixtures & Alligations",null,"Real","Correct","2","2",1.33,35.8,-0.4,"HIGH+",null,"20% + 60% -> 10 gal 30%","Gallons of 60% acid needed.","1:3 alligation -> 2.5 gal (Opt 2).","Multiple Choice","Sweet Spot",-2.27,null],[7,"QR","Q187_009212","Arithmetic","Pure","Exponents & Roots",null,"Pure","Correct","5","5",1.3,34.4,-0.5,"HIGH+",null,"(1/(sqrt(3)-sqrt(2)))^2","Rationalize & square.","5 + 2*sqrt(6) (Opt 5). Closed Q1-7 4/7.","Multiple Choice","Sweet Spot",-3.11,null],[8,"QR","Q187_019049","Arithmetic","Real","Fractions, Decimals & Percents",null,"Real","Incorrect","4","2",5.59,33.1,-0.7,"CRIT-","Time Sink","Brand A vs B cost/km % less","50% more/L, lasts 2.5x km -> % LESS than B.","A = 1.50/2.5 = 0.60 -> 40% LESS (Opt 2). Opt 4 (60%) is % OF B! 5.59m sink.","Multiple Choice","Time Sink",0.34,"Percent Wording Switch + Sink"],[9,"QR","Q187_017579","Algebra","Pure","Linear & Quadratic Eq",null,"Pure","Incorrect","2","1",0.63,27.5,0.1,"HIGH-","Clock Rush / NA","x + sqrt(x) = 1 -> sqrt(x)","Solve u^2 + u - 1 = 0 for sqrt(x) >= 0.","(sqrt(5)-1)/2 (Opt 1). Rushed 38s recovery slip after Q8.","Multiple Choice","Forced Rush",-1.17,"Time-Pressure Rush"],[10,"QR","Q187_017291","Algebra","Real","Ratios, Mixtures & Alligations",null,"Real","Incorrect","4","5",5.39,26.9,-0.2,"CRIT-","Time Sink","Video narration 3x=3y=z","(1/3)x + (1/2)y + (1/2)z out of w.","Let x=y=1, z=3 -> (7/3)/5 = 7/15 (Opt 5). Picked 4/9. 5.39m sink!","Multiple Choice","Time Sink",2.08,"Weighted Setup Error + Sink"],[11,"QR","Q187_019559","Arithmetic","Pure","Divisibility, Primes & Factors",null,"Pure","Correct","5","5",2.02,21.5,0.4,"MOD+",null,"Positive divisors of 8!","Count divisors of 8!.","2^7*3^2*5*7 -> 8*3*2*2 = 96 (Opt 5).","Multiple Choice","Sweet Spot",1.96,null],[12,"QR","Q187_019379","Algebra","Pure","Exponents & Roots",null,"Pure","Incorrect","3","4",3.08,19.5,0.4,"MOD-","Concept / Formula","a^b * b^c (b=2a, c=2b)","Simplify exponential product.","a^(2a) * (2a)^(4a) = (16a^6)^a (Opt 4). Dropped 2^4=16.","Multiple Choice","Standard Miss",2.9,"Exponent Distribution Slip"],[13,"QR","Q187_001231","Arithmetic","Pure","Exponents & Roots",null,"Pure","Incorrect","2","3",0.74,16.4,0.6,"HIGH-","Clock Rush / NA","Digits of (4^9)(5^17)","Count digits of 2^18 * 5^17.","2 * 10^17 = 18 digits (Opt 3). Rushed 44s slip (picked 17).","Multiple Choice","Forced Rush",1.5,"Time-Pressure Rush"],[14,"QR","Q187_014231","Algebra","Real","Linear & Quadratic Eq",null,"Real","Correct","2","2",2.23,15.7,0.3,"MOD+",null,"Cucumbers & peppers linear","3c+8p=$6, 2c+4p=$3.20 -> 3c+5p.","p=0.60, c=0.40 -> $4.20 (Opt 2).","Multiple Choice","Sweet Spot",1.59,null],[15,"QR","Q187_013594","Algebra","Real","Fractions, Decimals & Percents",null,"Real","Incorrect","2","5",0.73,13.4,0.3,"HIGH-","Clock Rush / NA","Profit 10y - 4x >= 4.50x","Least r = y/x for >= $4.50/unit.","10r - 4 >= 4.50 -> r >= 0.85 (Opt 5). Rushed 44s miss.","Multiple Choice","Forced Rush",0.18,"Time-Pressure Rush"],[16,"QR","Q187_002212","Arithmetic","Real","Word Problems & Modeling",null,"Real","Incorrect","1","3",4.43,12.7,0,"CRIT-","Time Sink","Grills $50 & Chairs $5 rev","5x chairs as grills; $550 profit -> total revenue.","20 bundles * $102.50 = $2,050 (Opt 3). 4.43m sink!","Multiple Choice","Time Sink",2.47,"Algebra Setup Error + Sink"],[17,"QR","Q187_001873","Arithmetic","Pure","Statistics & Sets",null,"Pure","Correct","5","5",3.45,8.3,0.6,"MOD+",null,"Max vs min mean of 8 ints","Range 14, min 5 -> diff in means / range.","6*14/8 / 14 = 3/4 (Opt 5). Costly Win (3.45m).","Multiple Choice","Costly Win",3.78,null],[18,"QR","Q187_006622","Algebra","Pure","Inequalities & Abs Value",null,"Pure","Incorrect","5","4",1.31,4.8,1.2,"MOD-","Boundary / Edge Case","0 for x<0, x^2 for x>=0","Match piecewise absolute value.","(1/4)(x+|x|)^2 (Opt 4). Plugging x=-1 catches Opt 5 instantly.","Multiple Choice","Standard Miss",2.95,"Sign / Plug-In Miss"],[19,"QR","Q187_005246","Arithmetic","Real","Statistics & Sets",null,"Real","Correct","4","4",2.32,3.5,1.1,"MOD+",null,"360 economists stocks/bonds","75% S, 40% B, 15% neither -> S only.","Both=30%, S only = 45%*360 = 162 (Opt 4).","Multiple Choice","Sweet Spot",3.13,null],[20,"QR","Q187_012246","Algebra","Pure","Exponents & Roots",null,"Pure","Incorrect","1","4",0.16,1.2,1.7,"HIGH-","Clock Rush / NA","1/(sqrt(2x)+sqrt(x))","Rationalize denominator.","(sqrt(2)-1)/sqrt(x) (Opt 4). 10s guess.","Multiple Choice","Forced Rush",1.15,"Time-Pressure Rush"],[21,"QR","Q187_001770","Arithmetic","Real","Inequalities & Abs Value",null,"Real","Incorrect","3","2",1.02,1,1.2,"MOD-","Boundary / Edge Case","$255 in $5 & $10 bills","#$10 > #$5 -> max total bills.","18*$10 + 15*$5 = 255 -> 33 bills (Opt 2). Picked 31.","Multiple Choice","Standard Miss",0.03,"Boundary Slip"],[1,"DI","D211_002329-03","Non-Math","MSR","Multi-Source Reasoning (MSR)","Set_D211_002329","Non-Math","Correct","1,2,1","1,2,1",6,45,0,"MOD+",null,"CID Proposal 1 principles","DB Constraints, Error Check, Meaningful explicit?","Mentions DB & Meaningful, not Error Check (1,2,1). 6.00m spiked TPI=3.9!","Matrix","Costly Win",3.75,null],[2,"DI","D211_002329-05","Non-Math","MSR","Multi-Source Reasoning (MSR)","Set_D211_002329","Non-Math","Incorrect","1,2,2","2,1,2",2.47,39,3.9,"CRIT-","Misread / Inversion","CID 1039str0129016 checks","Email str@, 10:39 shopping, 16s purchase.","Reverse r->s->t->r needs email rst@ (str@ becomes trs!) -> Could not be true (2,1,2). Miss #1 of 0/10!","Matrix","Standard Miss",3.97,"Rule Reversal Miss"],[3,"DI","D211_002329-07","Math","MSR","Multi-Source Reasoning (MSR)","Set_D211_002329","Math","Incorrect","5","4",2.88,36.5,2.2,"CRIT-","Concept / Formula","Prop 2 chars 5-7 count","Distinct 3-char outputs under vowel/r-s-t map.","a,e,i,o,u collapse to e -> 32^3 = 32,768 (Opt 4). Picked 36^3.","Multiple Choice","Standard Miss",4.6,"Counting Collapse Miss"],[4,"DI","D211_000469","Math","G&T","Graphs & Tables (Chart)",null,"Math","Incorrect","A3,B1","A1,B3",2.95,33.6,1.8,"CRIT-","Concept / Formula","Continent rain & runoff %","Lowest evap vol & combined Europe+Asia runoff %.","Aus/Oceania 4,602 lowest (A1); Asia weights 45% vs Eur 35% -> ~43% (B3). Picked 37%.","Dropdown","Standard Miss",5.3,"Unweighted Avg Trap"],[5,"DI","D187_001190","Math","DS","DS Math (Value)",null,"Math","Incorrect","4","5",1.1,30.7,1.7,"CRIT-","Boundary / Edge Case","Jamal 240km avg speed","(1) 1st 160km=64, (2) last 160km=64.","Overlapping middle 80km speed can vary -> E (5). Picked D (4).","Multiple Choice","Standard Miss",4.15,"DS Constraint Miss"],[6,"DI","D187_019800","Math","DS","DS Math (Value)",null,"Math","Incorrect","5","1",1.85,29.6,1.1,"CRIT-","Setup / Translation","Kylie r% vs (r+2)% invest","(1) yr-1 diff = $200, (2) r = 3.","0.02P = $200 cancels r cleanly -> P = $10k -> A (1).","Multiple Choice","Standard Miss",3.75,"DS Unreduced Stem"],[7,"DI","D211_002517","Math","G&T","Graphs & Tables (Table)",null,"Math","Incorrect","2,1,2","2,1,1",2.96,27.7,0.9,"CRIT-","Concept / Formula","ACME specialty screws","250 Phillips < $65 requires special order?","5 boxes < $13/box forces H (non-outlet $11.98) -> Yes (2,1,1). Closed Q1-7 1/7.","Matrix","Standard Miss",4.46,"Multi-Condition Ceiling Miss"],[8,"DI","D187_001176","Math","DS","DS Math (Yes / No)",null,"Math","Incorrect","5","2",1,24.8,1,"MOD-","Boundary / Edge Case","Juana > 27 letters in 7d","(1) <8/day, (2) distinct integers >= 1.","Min sum of 7 distinct ints = 1..7 = 28 > 27 -> B (2).","Multiple Choice","Standard Miss",3.21,"DS Boundary Miss"],[9,"DI","D211_001031","Non-Math","TPA","TPA (Verbal / Logic)",null,"Non-Math","Incorrect","4,2","2,4",4.88,23.8,0.7,"CRIT-","Time Sink","Committee X Bill A vs B","Explain priority A > B across 5 criteria.","Equal scale/interest/research -> contentiousness (2) > uncertainty (4). 4.88m sink + inverted.","Matrix","Time Sink",5.84,"Column Inversion + Sink"],[10,"DI","D187_022063","Non-Math","DS","DS Non-Math / Logic",null,"Non-Math","Incorrect","1","4",2.52,18.9,1.2,"MOD-","Scope / Logic Trap","Ethan's 4 books note","(1) P,S <500p, (2) P,S blue; Ethan knows Q,R stats.","Both (1) & (2) rule out {P,S} leaving {Q,R} which Ethan knows -> D (4).","Multiple Choice","Standard Miss",6.11,"DS Elimination Miss"],[11,"DI","D187_015826","Math","DS","DS Math (Yes / No)",null,"Math","Incorrect","1","3",1.25,16.4,1.2,"MOD-","Boundary / Edge Case","21 students avg > 75","(1) Median = 80, (2) Min = 70.","Together min sum = 10*70 + 11*80 = 1580 > 1575 -> C (3). Under (1) alone 10 can be 0.","Multiple Choice","Standard Miss",5.11,"DS Boundary Miss"],[12,"DI","D187_010883","Math","DS","DS Math (Value)",null,"Math","Correct","1","1",1.65,15.1,1,"LOW+",null,"School trip $16/$24 ratio","(1) Total cost ratio C:A = 8:3.","16C/(24A)=8/3 -> C/A=4 -> A (1). Started 8/8 streak!","Multiple Choice","Sweet Spot",4.51,null],[13,"DI","D211_001749","Non-Math","TPA","TPA (Verbal / Logic)",null,"Non-Math","Correct","1,4","1,4",2.86,13.5,0.9,"LOW+",null,"Social media TPA","Frequent updates / specific targeting.","Direct passage match (1, 4).","Matrix","Sweet Spot",5.12,null],[14,"DI","D187_003150","Math","DS","DS Math (Value)",null,"Math","Correct","2","2",1.37,10.6,1.1,"LOW+",null,"Comedian 120/195 avg","(1) E = A+3, (2) E = 2A.","Ratio E:A=2:1 fixes mean -> B (2).","Multiple Choice","Sweet Spot",4.24,null],[15,"DI","D211_003620","Math","TPA","TPA (Quant / Math)",null,"Math","Correct","3,5","3,5",1.86,9.3,1,"LOW+",null,"Electrician 1-hr equality","SetFee + 0.5*R = R.","$50 fee / $100 hourly (3, 5).","Matrix","Sweet Spot",3.85,null],[16,"DI","D211_002168","Non-Math","G&T","Graphs & Tables (Chart)",null,"Non-Math","Correct","A1,B2","A1,B2",3.67,7.4,1,"LOW+",null,"TOU electricity chart","When Summer < Non-summer & by how much.","6:00-8:59 a.m. ($0.04 vs $0.06 -> $0.02 less). Costly Win 3.67m.","Dropdown","Costly Win",5.27,null],[17,"DI","D187_015566","Math","DS","DS Math (Value)",null,"Math","Correct","2","2",2.63,3.7,1.6,"LOW+",null,"Cable packages max rev","60% I, 20% T, 20% Combo.","T = 1.2*I puts all 3 in terms of I -> B (2).","Multiple Choice","Sweet Spot",5.65,null],[18,"DI","D211_003857","Math","G&T","Graphs & Tables (Chart)",null,"Math","Correct","A3,B1","A3,B1",0.99,1.1,2.2,"LOW+",null,"Cumulative wind capacity","Max MW jump & max % jump.","2012 (+45,100 MW); 2010 (+24.5%). Fast 0.99m.","Dropdown","Sweet Spot",4.39,null],[19,"DI","D211_001367","Math","TPA","TPA (Quant / Math)",null,"Math","Correct","1,4","1,4",0.06,0.1,2.4,"LOW+",null,"Stock + 2% CD = $360","CD at +10% stock vs -5% stock.","$8k / $23k (1,4) in 4s before buzzer.","Matrix","Buzzer Save",2.2,null],[20,"DI","D211_002570","Non-Math","G&T","Graphs & Tables (Table)",null,"Non-Math","Not Answered","","1,2,2",0.04,0,2.3,"CRIT-","Clock Rush / NA","Environmental actions priority","Dominate Action 4=(2,2,1).","Action 1 dominates (1), 2 & 3 don't (2,2). Timed out at 0:00 (severe NA penalty).","Matrix","Forced Rush",-0.01,"Clock Timeout Penalty"]]}];
     const TARGET_SCORE = 695;
     const SCORE_STEPS = [615, 655, 695];
     const SEC_TARGETS = { VR: 85, QR: 85, DI: 83 };
@@ -711,7 +726,31 @@
       redrill: loadRedrillState()
     };
 
-    function getRedrillStatus(m, r) { return state.redrill[`id_${r[2]}`] || state.redrill[redrillKey(m, r)] || "Untouched"; }
+    const SR_DAYS = [1, 3, 7];
+    function getRedrillRecord(m, r) {
+      const raw = state.redrill[`id_${r[2]}`] || state.redrill[redrillKey(m, r)];
+      if (!raw) return { status: "Untouched", step: 0, nextDueAt: null };
+      if (typeof raw === "string") {
+        if (raw === "Redrilled Clean") return { status: "Redrilled Clean", step: 1, nextDueAt: Date.now() + 3 * 86400000 };
+        return { status: raw, step: 0, nextDueAt: Date.now() };
+      }
+      return raw;
+    }
+    function getRedrillStatus(m, r) { return getRedrillRecord(m, r).status || "Untouched"; }
+    function isRedrillDue(m, r) {
+      const rec = getRedrillRecord(m, r);
+      if (rec.status === "Untouched") return r[8] !== "Correct";
+      if (rec.step >= 3) return false;
+      return rec.nextDueAt != null && Date.now() >= rec.nextDueAt;
+    }
+    function getRedrillDueLabel(m, r) {
+      const rec = getRedrillRecord(m, r);
+      if (rec.status === "Untouched") return "Untouched";
+      if (rec.step >= 3) return "Mastered";
+      if (rec.nextDueAt != null && Date.now() >= rec.nextDueAt) return `Due (${SR_DAYS[rec.step] || 1}d)`;
+      const daysLeft = Math.max(1, Math.ceil(((rec.nextDueAt || Date.now()) - Date.now()) / 86400000));
+      return `${rec.status} · ${daysLeft}d`;
+    }
     function persistRedrill() {
       try { localStorage.setItem("gmat_corner_redrill_v2", JSON.stringify(state.redrill)); } catch (_) {}
       updateHeaderStats();
@@ -719,7 +758,16 @@
     function saveRedrill(key, val, rowObj) {
       const idKey = rowObj ? `id_${rowObj[2]}` : null;
       if (val === "Untouched") { delete state.redrill[key]; if (idKey) delete state.redrill[idKey]; }
-      else { if (idKey) state.redrill[idKey] = val; state.redrill[key] = val; }
+      else {
+        const prevRaw = (idKey && state.redrill[idKey]) || state.redrill[key];
+        const prevStep = (prevRaw && typeof prevRaw === "object" && Number.isFinite(prevRaw.step)) ? prevRaw.step : -1;
+        let nextStep = 0;
+        if (val === "Redrilled Clean") nextStep = Math.min(3, prevStep + 1);
+        const days = SR_DAYS[Math.min(2, nextStep)] || 7;
+        const rec = { status: val, step: nextStep, updatedAt: Date.now(), nextDueAt: nextStep >= 3 ? null : Date.now() + days * 86400000 };
+        if (idKey) state.redrill[idKey] = rec;
+        state.redrill[key] = rec;
+      }
       persistRedrill();
     }
     function syncThemeIcon() {
@@ -873,11 +921,28 @@
       const el = document.getElementById("countdown");
       if (el) el.textContent = (diff > 0 ? diff : 0) + "d";
     }
+    function updateLedgerNavBadge(filteredCount) {
+      const navL = document.getElementById("nav-ledger");
+      if (!navL) return;
+      const totalQs = MOCKS.reduce((s, m) => s + m.qs.length, 0);
+      if (state.tab === "ledger" && typeof filteredCount === "number" && filteredCount !== totalQs) {
+        navL.innerHTML = `Forensic Ledger <span class="gc-tab-cnt mono">${filteredCount}/${totalQs}</span>`;
+      } else {
+        const scopedQs = state.tab === "overview" && state.activeMockIdx >= 0
+          ? (MOCKS[state.activeMockIdx]?.qs.length || totalQs)
+          : state.tab === "skills"
+            ? sliceMocks(state.scopeWin, state.scopeSingleIdx).reduce((s, m) => s + m.qs.length, 0)
+            : totalQs;
+        navL.innerHTML = `Forensic Ledger <span class="gc-tab-cnt mono">${scopedQs}</span>`;
+      }
+    }
+
     function updateHeaderStats() {
       if (!MOCKS.length) {
         const cl = document.getElementById("hdr-closure"), tr = document.getElementById("hdr-trend");
         if (cl) cl.textContent = "0% (0/0)";
         if (tr) tr.textContent = "—";
+        updateLedgerNavBadge(0);
         return;
       }
       const seen = new Map();
@@ -887,9 +952,10 @@
       }));
       const uniqueMisses = [...seen.values()];
       const closed = uniqueMisses.filter(({ m, r }) => getRedrillStatus(m, r) === "Redrilled Clean").length;
+      const dueCnt = uniqueMisses.filter(({ m, r }) => isRedrillDue(m, r)).length;
       const pctC = uniqueMisses.length ? Math.round((closed / uniqueMisses.length) * 100) : 100;
       const clEl = document.getElementById("hdr-closure");
-      if (clEl) clEl.textContent = `${pctC}% (${closed}/${uniqueMisses.length})`;
+      if (clEl) clEl.textContent = `${pctC}% (${closed}/${uniqueMisses.length}) · ${dueCnt} due`;
 
       const latest = MOCKS[MOCKS.length - 1];
       const best = MOCKS.reduce((mx, m) => Math.max(mx, m.total), 0);
@@ -904,10 +970,7 @@
         if (trLbl) trLbl.textContent = "3M / Best";
         if (trEl && latest) trEl.textContent = `${ma3}/${best} · ${latest.total}`;
       }
-
-      const totalQs = MOCKS.reduce((s, m) => s + m.qs.length, 0);
-      const navL = document.getElementById("nav-ledger");
-      if (navL) navL.innerHTML = `Forensic Ledger <span class="gc-tab-cnt mono">${totalQs}</span>`;
+      updateLedgerNavBadge();
     }
 
     function badge(tier) {
@@ -967,13 +1030,16 @@
       const opts = [
         ...(includeAll ? [{ value: -1, label: "All Mocks", btnLabel: `All Mocks (${MOCKS.length})`, meta: `${MOCKS.length} mocks` }] : []),
         ...MOCKS.map((m, i) => ({
-          value: i, label: `M${m.idx} · ${m.short}`, btnLabel: `M${m.idx} · ${m.short} · ${m.total}`, meta: `${m.total} (${m.date.slice(5)})`
+          value: i,
+          label: `M${m.idx} · ${m.short} (${m.attemptType || "Fresh"})`,
+          btnLabel: `M${m.idx} · ${m.short} · ${m.total}`,
+          meta: `${m.total} · ${m.attemptType || "Fresh"} · ${m.date.slice(5)}`
         }))
       ];
       return `
         <div class="gc-stepper">
           <button type="button" class="gc-step-btn ${clsPrefix}-prev" ${cur <= minIdx ? "disabled" : ""} title="Previous mock ([)">‹</button>
-          ${renderDropdown(`${clsPrefix}-dd`, opts, cur, { cls: `${clsPrefix}-sel`, minWidth: "188px" })}
+          ${renderDropdown(`${clsPrefix}-dd`, opts, cur, { cls: `${clsPrefix}-sel`, minWidth: "212px" })}
           <button type="button" class="gc-step-btn ${clsPrefix}-next" ${cur >= MOCKS.length - 1 ? "disabled" : ""} title="Next mock (])">›</button>
         </div>
       `;
@@ -1171,9 +1237,11 @@
           <span class="gc-tag">${esc(r[19] || "MC")}</span>
           <span class="gc-tag">${esc(r[20] || "Standard")}</span>
           ${r[6] && m.sets[r[6]] ? `<span class="gc-tag">${esc(m.sets[r[6]])}</span>` : ""}
-          ${r[15] ? `<span class="gc-tag gc-tag-err">${esc(r[15])}</span>` : ""}
+          ${r[15] ? `<span class="gc-tag gc-tag-err" title="${esc(r[22] || r[15])}">${esc(r[15])}</span>` : ""}
+          ${r[22] && r[22] !== r[15] ? `<span class="gc-tag c-muted">${esc(r[22])}</span>` : ""}
           <span title="Estimated impact tier (not official GMAC IRT difficulty)">Impact ${badge(r[14])}</span>
           <span style="font-weight:600" class="${r[8] === "Correct" ? "c-ok" : "c-err"}">${esc(r[8])}</span>
+          <span class="gc-pill mono" style="margin-left:auto;">SR: ${esc(getRedrillDueLabel(m, r))}</span>
         </div>
         <div style="display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 0.95fr;gap:8px;">
           <div class="gc-recessed" style="padding:10px;"><div class="gc-eyebrow">Marked → Key</div><div class="mono" style="font-weight:600;margin-top:4px;font-size:13.5px;white-space:nowrap;">${esc(r[9] || "—")} → ${esc(r[10])}</div></div>
@@ -1227,14 +1295,14 @@
         isDark,
         card: cs.getPropertyValue("--card").trim() || (isDark ? "#11141d" : "#ffffff"),
         fg: cs.getPropertyValue("--fg").trim() || (isDark ? "#f1f5f9" : "#0f172a"),
-        muted: cs.getPropertyValue("--fg-muted").trim() || (isDark ? "#768399" : "#7c8aa0"),
+        muted: cs.getPropertyValue("--fg-muted").trim() || (isDark ? "#8b98ae" : "#566378"),
         pri: cs.getPropertyValue("--pri").trim() || (isDark ? "#7596e8" : "#3454b4"),
         err: cs.getPropertyValue("--err").trim() || (isDark ? "#e0727d" : "#b43c49"),
         brd: cs.getPropertyValue("--border").trim() || (isDark ? "rgba(255,255,255,0.09)" : "rgba(15,23,42,0.082)"),
         grid: cs.getPropertyValue("--grid").trim() || (isDark ? "rgba(255,255,255,0.055)" : "rgba(15,23,42,0.048)"),
         band: cs.getPropertyValue("--band").trim() || (isDark ? "rgba(117,150,209,0.035)" : "rgba(52,84,180,0.026)"),
         ok: cs.getPropertyValue("--ok-bar").trim() || (isDark ? "#449878" : "#288967"),
-        warn: cs.getPropertyValue("--warn-bar").trim() || (isDark ? "#cb9036" : "#c98622"),
+        warn: cs.getPropertyValue("--warn-bar").trim() || "#64748b",
         miss: cs.getPropertyValue("--err-bar").trim() || (isDark ? "#cb5d69" : "#c94e5b")
       };
     }
@@ -1266,7 +1334,21 @@
 
     let trajHitPoints = [], hoveredMockIdx = null;
     let ekgHitBoxes = [], burnHitBoxes = [], scatHitPts = [], beHitSlots = [];
-    let hoveredKey = null, hoveredBeIdx = null;
+    let hoveredKey = null, hoveredBeIdx = null, chartAnimProgress = 1, chartAnimRaf = null;
+    function animateOverviewCharts() {
+      if (typeof requestAnimationFrame !== "function") { chartAnimProgress = 1; redrawActiveCharts(); return; }
+      if (chartAnimRaf) cancelAnimationFrame(chartAnimRaf);
+      const start = performance.now();
+      chartAnimProgress = 0.08;
+      const tick = now => {
+        const t = Math.min(1, (now - start) / 220);
+        chartAnimProgress = 1 - Math.pow(1 - t, 3);
+        redrawActiveCharts();
+        if (t < 1) chartAnimRaf = requestAnimationFrame(tick);
+        else { chartAnimProgress = 1; chartAnimRaf = null; }
+      };
+      chartAnimRaf = requestAnimationFrame(tick);
+    }
 
     function buildSectionRows(mObj, secMode) {
       if (!mObj) return { rows: [], spans: [], debts: [], isFull: secMode === "ALL", isAll: false };
@@ -1461,7 +1543,7 @@
         const isHov = hoveredKey === `${it.sec}_${it.q}`;
         if (isHov) { ctx.fillStyle = T.isDark ? "rgba(255,255,255,0.045)" : "rgba(52,84,180,0.05)"; ctx.fillRect(padL + i * slotW, padT, slotW, ch); }
         const x = padL + i * slotW + (slotW - barW) / 2;
-        const barH = Math.max(4, Math.min(ch, (it.t / maxT) * ch));
+        const barH = Math.max(4, Math.min(ch, (it.t / maxT) * ch * chartAnimProgress));
         const y = padT + ch - barH;
         const col = it.isAll
           ? (it.hitRate >= 0.75 ? (it.t >= 3.0 ? T.warn : T.ok) : it.hitRate >= 0.45 ? T.warn : T.miss)
@@ -1496,7 +1578,7 @@
       spans.forEach(sp => {
         const sPts = [];
         for (let k = 0; k < sp.count; k++) {
-          const i = sp.startIdx + k, p = { x: padL + i * slotW + slotW / 2, y: padT + ch * (0.5 - Math.max(-1, Math.min(1, debts[i] / maxD)) * 0.42) };
+          const i = sp.startIdx + k, p = { x: padL + i * slotW + slotW / 2, y: padT + ch * (0.5 - Math.max(-1, Math.min(1, (debts[i] * chartAnimProgress) / maxD)) * 0.42) };
           sPts.push(p); pts[i] = p;
         }
         ctx.beginPath(); strokeSmooth(ctx, sPts); ctx.stroke();
@@ -1816,7 +1898,7 @@
         { label: "0:45–1:30 (Fast)", check: t => t >= 0.75 && t < 1.5, hits: 0, tot: 0 },
         { label: "1:30–2:30 (Par)", check: t => t >= 1.5 && t < 2.5, hits: 0, tot: 0 },
         { label: "2:30–3:30 (Slow)", check: t => t >= 2.5 && t < 3.5, hits: 0, tot: 0 },
-        { label: ">=3:30 (Sink)", check: t => t >= 3.5, hits: 0, tot: 0 }
+        { label: "≥3:30 (Sink)", check: t => t >= 3.5, hits: 0, tot: 0 }
       ];
       rows.forEach(({ r }) => { const b = bins.find(x => x.check(r[11])); if (b) { b.tot++; if (r[8] === "Correct") b.hits++; } });
       return bins.map(b => ({ label: b.label, hits: b.hits, tot: b.tot, pct: b.tot ? Math.round((b.hits / b.tot) * 1000) / 10 : 0 }));
@@ -1850,11 +1932,12 @@
       const pool = m.isAll ? m.allRows.map(x => x.r) : m.qs;
       const topSink = [...pool].sort((a, b) => b[11] - a[11])[0];
       const dTot = m.isAll ? MOCKS[MOCKS.length - 1].total - MOCKS[0].total : (prev ? m.total - prev.total : null);
-      const rushCnt = pool.filter(r => r[8] !== "Correct" && r[11] < 0.75).length;
-      const accLeak = pool.filter(r => r[8] !== "Correct" && r[11] >= 0.75 && r[11] < 3.5).length;
-      const selLeak = pool.filter(r => r[11] >= 3.0).length;
+      const misses = pool.filter(r => r[8] !== "Correct");
+      const sinkMiss = misses.filter(r => r[11] >= 3.5).length;
+      const midMiss = misses.filter(r => r[11] >= 0.75 && r[11] < 3.5).length;
+      const rushMiss = misses.filter(r => r[11] < 0.75).length;
       const pivotTxt = topSink && topSink[11] >= 3.5
-        ? `${topSink[1]} Q${topSink[0]} stalled ${fmtClock(topSink[11])} (${rushCnt} rushed misses)`
+        ? `${topSink[1]} Q${topSink[0]} stalled ${fmtClock(topSink[11])} (${rushMiss} rushed misses)`
         : `Wasted time was ${zyPct(m).toFixed(1)}%`;
       const lead = m.isAll
         ? `<strong>${esc(m.short)} (Avg ${m.total})</strong> · latest <strong>${MOCKS[MOCKS.length - 1].total}</strong>`
@@ -1866,14 +1949,105 @@
           <div class="gc-verdict-line">
             ${lead} — <span class="font-serif-em ${dTot !== null && dTot < 0 ? "gc-pivot-err" : "gc-pivot"}">${esc(pivotTxt)}</span>
           </div>
-          <div class="gc-leaks-strip mono">
-            <span title="Mid-pace concept/slip misses (0:45-3:29)">Accuracy leaks <strong>${accLeak}</strong></span>
+          <div class="gc-leaks-strip mono" title="Mutually exclusive miss split summing to Total Misses (${misses.length})">
+            <span>Misses <strong>${misses.length}</strong>:</span>
+            <span>Sinks ≥3:30 <strong>${sinkMiss}</strong></span>
             <span class="gc-pulse-div"></span>
-            <span title="Questions exceeding 3:00 (time sink or slow hit)">Selection leaks <strong>${selLeak}</strong></span>
+            <span>Mid-pace <strong>${midMiss}</strong></span>
             <span class="gc-pulse-div"></span>
-            <span title="Forced sub-45s guesses or NA timeouts">Rush / NA <strong>${rushCnt}</strong></span>
+            <span>Rush / NA &lt;0:45 <strong>${rushMiss}</strong></span>
           </div>
         </div>
+      `;
+    }
+
+    function renderWaterfallSvg(m) {
+      const gapTotal = Math.max(0, TARGET_SCORE - m.total);
+      const secGaps = ["VR", "QR", "DI"].map(k => ({ k, g: Math.max(0, SEC_TARGETS[k] - m.sec[k].score) }));
+      const sumGap = secGaps.reduce((s, x) => s + x.g, 0) || 1;
+      const contribs = secGaps.map((x, idx) => {
+        const pts = idx < 2 ? Math.round((x.g / sumGap) * gapTotal) : Math.max(0, gapTotal - Math.round((secGaps[0].g / sumGap) * gapTotal) - Math.round((secGaps[1].g / sumGap) * gapTotal));
+        return { k: x.k, pts, secGap: x.g };
+      });
+      const W = 420, H = 166, padL = 14, padR = 14, padT = 24, padB = 26, cw = W - padL - padR, ch = H - padT - padB;
+      const minY = Math.min(450, m.total - 30), maxY = 720;
+      const yOf = v => padT + ch * (1 - (Math.max(minY, Math.min(maxY, v)) - minY) / (maxY - minY));
+      const bars = [];
+      let cur = m.total;
+      bars.push({ lbl: "Now", v0: minY, v1: cur, text: String(cur), col: "var(--fg-sec)" });
+      contribs.forEach(c => {
+        const next = cur + c.pts;
+        bars.push({ lbl: `+${c.k}`, v0: cur, v1: next, text: c.pts > 0 ? `+${c.pts}` : "0", col: c.pts > 0 ? "var(--err-bar)" : "var(--ok-bar)" });
+        cur = next;
+      });
+      bars.push({ lbl: "Goal", v0: minY, v1: TARGET_SCORE, text: String(TARGET_SCORE), col: "var(--pri)" });
+      const slotW = cw / bars.length, barW = Math.min(44, slotW * 0.56);
+      return `
+        <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:166px;display:block;">
+          ${[500, 600, 695].map(v => {
+            const y = yOf(v).toFixed(1);
+            return `<line x1="${padL}" x2="${W - padR}" y1="${y}" y2="${y}" stroke="var(--grid)" stroke-width="1" ${v === 695 ? 'stroke-dasharray="4 4"' : ""}/>`;
+          }).join("")}
+          ${bars.map((b, i) => {
+            const x = padL + i * slotW + (slotW - barW) / 2;
+            const yTop = yOf(b.v1), yBot = yOf(b.v0), bh = Math.max(4, yBot - yTop);
+            return `
+              <rect x="${x.toFixed(1)}" y="${yTop.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="5" fill="${b.col}" opacity="0.88"/>
+              <text x="${(x + barW / 2).toFixed(1)}" y="${(yTop - 6).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="700" fill="${b.col}" font-family="JetBrains Mono,monospace">${b.text}</text>
+              <text x="${(x + barW / 2).toFixed(1)}" y="${H - 7}" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--fg-muted)" font-family="Inter,sans-serif">${b.lbl}</text>
+            `;
+          }).join("")}
+        </svg>
+      `;
+    }
+
+    function buildDecisionCardHtml(m) {
+      if (!m) return "";
+      const gapTotal = Math.max(0, TARGET_SCORE - m.total);
+      const secGaps = ["VR", "QR", "DI"].map(k => ({
+        k, cur: m.sec[k].score, tgt: SEC_TARGETS[k], gap: Math.max(0, SEC_TARGETS[k] - m.sec[k].score)
+      }));
+      const sumGap = secGaps.reduce((s, x) => s + x.gap, 0) || 1;
+      return `
+        <section class="gc-card">
+          <div class="gc-decision-grid">
+            <div style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+              <div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+                  <span class="gc-eyebrow">Decision Brief · Gap to 695</span>
+                  <span class="gc-pill ${gapTotal > 0 ? "gc-pill-err" : "gc-pill-ok"} mono">${gapTotal > 0 ? `+${gapTotal} pts needed` : "Target Reached"}</span>
+                </div>
+                <div style="font-size:13px;color:var(--fg-sec);margin-top:6px;">
+                  Target sum <strong>253</strong> across sections (${["VR 85 target", "QR 85 target", "DI 83 target"].join(" · ")}). Your ${m.isAll ? "average" : "current"} sum is <strong class="mono">${m.sum}</strong>.
+                </div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                ${secGaps.map(s => {
+                  const share = Math.round((s.gap / sumGap) * 100);
+                  const pctFill = Math.max(6, Math.min(100, Math.round(((s.cur - 60) / (s.tgt - 60)) * 100)));
+                  return `
+                    <div class="gc-target-band">
+                      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;">
+                        <span style="font-weight:600;">${s.k} <span class="mono">${s.cur}</span> <span class="c-muted">→ ${s.tgt} target</span></span>
+                        <span class="mono ${s.gap > 0 ? "c-err" : "c-ok"}" style="font-weight:600;">${s.gap > 0 ? `+${s.gap} needed (${share}% of gap)` : "At target"}</span>
+                      </div>
+                      <div class="gc-band-track">
+                        <div class="gc-band-fill" style="width:${pctFill}%;background:${s.gap === 0 ? "var(--ok-bar)" : s.gap >= 8 ? "var(--err-bar)" : "var(--pri)"};"></div>
+                      </div>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;justify-content:space-between;">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                <span class="gc-eyebrow">Gap-to-695 Waterfall by Section</span>
+                <span class="c-muted mono" style="font-size:11px;">Sum ${m.sum} → 253</span>
+              </div>
+              ${renderWaterfallSvg(m)}
+            </div>
+          </div>
+        </section>
       `;
     }
 
@@ -1886,21 +2060,21 @@
         .filter(s => s[2] < s[3])
         .sort((a, b) => (a[2] - a[3]) - (b[2] - b[3]))
         .slice(0, 2);
+      const duePool = m.isAll ? m.allRows : m.qs.map(r => ({ m, r }));
+      const dueCnt = duePool.filter(({ m: km, r }) => isRedrillDue(km, r)).length;
       const fix1Sub = wf.clipped.length
-        ? `Capping ${wf.clipped.length} over-par items reclaims ${fmtClock(wf.savedMin)} ${bailLabel} and prevents ~${wf.rescued} rushed misses.`
+        ? `Biggest leak: ${wf.clipped.length} over-par items cost ${fmtClock(wf.savedMin)} ${bailLabel} and triggered ~${wf.rescued} forced rushes.`
         : `Timing stayed inside cutoffs ${bailLabel}. Keep early Q1–7 pacing steady.`;
       const fix2Title = weakSubs.length
-        ? `Drill ${weakSubs.map(s => `${s[1]} ${s[0]} (${s[2]}${s[4] ? ` · ${s[4]}` : ""})`).join(" + ")}`
+        ? `Today's Drill: ${weakSubs.map(s => `${s[1]} ${s[0]} (${s[2]}${s[4] ? ` · ${s[4]}` : ""})`).join(" + ")}`
         : "Maintain Sub-Score Balance Above 5-Yr Mean";
-      const fix2Sub = weakSubs.length
-        ? "Lowest skill gaps vs 5-yr mean — closing these unlocks your next milestone jump."
-        : "All 20 sub-scores sit at or above the 5-year mean.";
+      const fix2Sub = `${dueCnt} missed questions are due in your Spaced Repetition queue (1d / 3d / 7d).`;
       return `
         <div class="gc-fixes-grid">
           <div class="gc-fix-card">
             <span class="gc-fix-num mono">1</span>
             <div style="min-width:0;">
-              <div class="gc-fix-title">Hard-Bail Over-Par Questions (Reclaim ${fmtClock(wf.savedMin)})</div>
+              <div class="gc-fix-title">Next Action Today: Hard-Bail Over-Par Items (Reclaim ${fmtClock(wf.savedMin)})</div>
               <div class="gc-fix-sub">${esc(fix1Sub)}</div>
             </div>
           </div>
@@ -1912,6 +2086,44 @@
             </div>
           </div>
         </div>
+      `;
+    }
+
+    function renderTimeAccuracyQuadHtml(rows) {
+      let fc = 0, sc = 0, fw = 0, sw = 0;
+      rows.forEach(({ r }) => {
+        const fast = r[11] < 2.5, ok = r[8] === "Correct";
+        if (ok && fast) fc++;
+        else if (ok && !fast) sc++;
+        else if (!ok && fast) fw++;
+        else sw++;
+      });
+      const tot = Math.max(1, rows.length);
+      const pct = v => Math.round((v / tot) * 100);
+      const cells = [
+        { k: "FC", title: "Fast-Correct (<2:30)", cnt: fc, col: "c-ok", note: "Target zone · keep pacing" },
+        { k: "SC", title: "Slow-Correct (≥2:30)", cnt: sc, col: "", note: "Banked accuracy, spent clock" },
+        { k: "FW", title: "Fast-Wrong (<2:30)", cnt: fw, col: "c-err", note: "Concept gaps or late rushes" },
+        { k: "SW", title: "Slow-Wrong (≥2:30)", cnt: sw, col: "c-err", note: "Highest-cost time sinks" }
+      ];
+      return `
+        <section class="gc-card">
+          <div class="gc-card-head" style="margin-bottom:10px;">
+            <div><h3 class="gc-card-title">Time vs Accuracy Quadrant</h3><div class="gc-card-sub">2×2 split at 2:30 cutoff · click a cell to inspect in Ledger</div></div>
+            <span class="gc-pill mono">${rows.length} Qs</span>
+          </div>
+          <div class="gc-quad-grid">
+            ${cells.map(c => `
+              <button type="button" data-qd="${c.k}" class="qd-btn gc-quad-cell">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                  <span style="font-size:12px;font-weight:600;color:var(--fg-sec);">${c.title}</span>
+                  <span class="mono ${c.col}" style="font-size:16px;font-weight:700;">${c.cnt}</span>
+                </div>
+                <div class="gc-cell-sub mono" style="margin-top:4px;">${pct(c.cnt)}% · ${c.note}</div>
+              </button>
+            `).join("")}
+          </div>
+        </section>
       `;
     }
 
@@ -2071,7 +2283,7 @@
           </div>
 
           <div class="gc-card gc-kpi-card">
-            <div class="gc-kpi-head"><span class="gc-eyebrow">Section Pacing Sparks</span><span class="gc-pill mono">${m.sum} / 253</span></div>
+            <div class="gc-kpi-head"><span class="gc-eyebrow">Section Pacing Sparks</span><span class="gc-pill mono" title="Section score sum out of 253 target sum (VR 85 + QR 85 + DI 83)">${m.sum} / 253 target</span></div>
             <div style="display:flex;flex-direction:column;gap:8px;" class="tabular-nums">
               ${secList.map(s => `
                 <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;">
@@ -2079,12 +2291,12 @@
                   ${renderSplitClipSpark(m.isAll ? latest : m, s.k)}
                   <span style="display:inline-flex;align-items:baseline;gap:3px;">
                     <span class="mono ${s.col}" style="font-weight:700;">${s.curS}</span>
-                    <span class="mono c-muted" style="font-size:10.5px;">/${s.tgt}</span>
+                    <span class="mono c-muted" style="font-size:10.5px;">/${s.tgt} tgt</span>
                   </span>
                 </div>
               `).join("")}
             </div>
-            <div class="gc-kpi-foot">${m.isAll ? `Avg scores · M${latest.idx} sparks` : "Above line = clock banked · below = debt"}</div>
+            <div class="gc-kpi-foot">${m.isAll ? `Avg scores vs section targets · M${latest.idx} sparks` : "Above line = clock banked · below = debt"}</div>
           </div>
 
           <div class="gc-card gc-kpi-card">
@@ -2146,7 +2358,7 @@
       const cwCardHtml = `
         <section class="gc-card" style="display:flex;flex-direction:column;">
           <div class="gc-card-head">
-            <div><h3 class="gc-card-title">Slow Hits (&gt;=3:00)</h3><div class="gc-card-sub">Correct answers that still drained your remaining time</div></div>
+            <div><h3 class="gc-card-title">Slow Hits (≥3:00)</h3><div class="gc-card-sub">Correct answers that still drained your remaining time</div></div>
             <span class="gc-pill mono">${costlyWins.length} hits</span>
           </div>
           <div class="gc-list gc-glide-box" style="max-height:175px;">
@@ -2158,7 +2370,7 @@
                 </span>
                 <span class="gc-pill gc-pill-warn mono">${fmtClock(r[11])}</span>
               </div>
-            `).join("") : `<div class="c-muted" style="padding:18px 0;">Zero &gt;=3:00 hits in this scope.</div>`}
+            `).join("") : `<div class="c-muted" style="padding:18px 0;">Zero ≥3:00 hits in this scope.</div>`}
           </div>
           <div class="gc-kpi-foot" style="margin-top:auto;padding-top:10px;">Top ${Math.min(5, costlyWins.length)} of ${costlyWins.length} shown · scroll or click row</div>
         </section>
@@ -2171,10 +2383,11 @@
         <section class="gc-page-hero">
           <div>
             <h2 class="gc-page-h1">${esc(m.short)} Overview</h2>
-            <p class="gc-page-sub">${esc(m.name)} · ${esc(m.date)} · ${esc(m.order)}</p>
+            <p class="gc-page-sub">${esc(m.name)} ${!m.isAll ? `· <span class="gc-pill mono" style="padding:1px 7px;">${esc(m.attemptType || "Fresh")}</span> ` : ""}· ${esc(m.date)} · ${esc(m.order)}</p>
           </div>
           <div class="gc-tgroup">${renderMockStepper("top", state.activeMockIdx, true)}</div>
         </section>
+        ${buildDecisionCardHtml(m)}
         ${buildVerdictHtml(m, prev)}
         ${buildTopFixesHtml(m)}
         ${kpiRow}
@@ -2213,6 +2426,7 @@
             ${beCardHtml}
             ${trajCardHtml}
           </div>
+          ${renderTimeAccuracyQuadHtml(bottomRows)}
           <div class="gc-grid-2">
             ${cwCardHtml}
             <section class="gc-card">
@@ -2280,12 +2494,39 @@
       });
 
       const lanes = renderStimulusLanes(mocks);
+      const skillSampleN = (sec, name) => {
+        const allQ = getRowsFromMocks(mocks).map(x => x.r).filter(r => r[1] === sec);
+        if (sec === "VR") {
+          if (name === "Reading Comprehension") return allQ.filter(r => r[4] === "RC").length;
+          if (name === "Critical Reasoning") return allQ.filter(r => r[4] === "CR").length;
+          return allQ.filter(r => r[3] === name).length;
+        }
+        if (sec === "QR") {
+          if (name === "Pure Contexts") return allQ.filter(r => r[4] === "Pure").length;
+          if (name === "Real Contexts") return allQ.filter(r => r[4] === "Real").length;
+          if (name === "Arithmetic" || name === "Algebra") return allQ.filter(r => r[3] === name).length;
+          if (name.startsWith("Rates")) return allQ.filter(r => /rate|ratio|percent|fraction|work|speed|mixture/i.test(r[5])).length;
+          if (name.startsWith("Value")) return allQ.filter(r => /number|factor|divis|prime|order|integer|value|remainder|digit/i.test(r[5])).length;
+          if (name.startsWith("Equal")) return allQ.filter(r => /inequal|equat|alg|exponent|root|quadratic|function|absolute/i.test(r[5])).length;
+          if (name.startsWith("Counting")) return allQ.filter(r => /count|set|prob|stat|mean|median|overlap|permut|combin|series/i.test(r[5])).length;
+        }
+        if (sec === "DI") {
+          if (name === "Graphs & Tables") return allQ.filter(r => r[4] === "G&T").length;
+          if (name === "Two-Part Analysis") return allQ.filter(r => r[4] === "TPA").length;
+          if (name === "Multi-Source Reasoning") return allQ.filter(r => r[4] === "MSR").length;
+          if (name === "Data Sufficiency") return allQ.filter(r => r[4] === "DS").length;
+          if (name === "Math Related") return allQ.filter(r => r[3] === "Math").length;
+          if (name === "Non-Math Related") return allQ.filter(r => r[3] === "Non-Math").length;
+        }
+        return allQ.length;
+      };
+      const scopeDesc = isSingleWin ? `M${mocks[0].idx} · ${mocks[0].short} (${mocks[0].attemptType || "Fresh"})` : `${mocks.length} mocks combined`;
 
       return `
         <section class="gc-page-hero">
           <div>
             <h2 class="gc-page-h1">Skills &amp; Timing</h2>
-            <p class="gc-page-sub">All 20 GMAC sub-scores with percentiles, skill gaps, and passage sets</p>
+            <p class="gc-page-sub">All 20 GMAC sub-scores with sample sizes and passage sets · Scope: <strong>${esc(scopeDesc)}</strong></p>
           </div>
           <div class="gc-tgroup">
             ${windowPills("sw-btn", state.scopeWin, true)}
@@ -2303,30 +2544,35 @@
               <button data-fb="0" class="fb-btn gc-seg-btn ${!state.skillFilterBelow ? "active" : ""}">All 20</button>
               <button data-fb="1" class="fb-btn gc-seg-btn ${state.skillFilterBelow ? "active" : ""}">Below Mean Only</button>
             </div>
-          `, "CR skills, algebra/contexts & DI math splits")}
+          `, "Source: GMAC Official Focus Edition 5-Year Mean & Percentile Norms (2024–2026)")}
           <section class="gc-grid-3">
             ${[["VR", "Verbal Reasoning"], ["QR", "Quantitative Reasoning"], ["DI", "Data Insights"]].map(([sec, title]) => {
-              const sInfo = latestM.sec[sec];
+              const avgSecScore = Math.round(mocks.reduce((s, m) => s + m.sec[sec].score, 0) / mocks.length);
+              const secHeaderPill = isSingleWin
+                ? `${mocks[0].sec[sec].score} (${esc(mocks[0].sec[sec].pct)})`
+                : `Avg ${avgSecScore} / ${SEC_TARGETS[sec]} tgt`;
               const list = Object.values(subMap[sec]).filter(sk => !state.skillFilterBelow || sk.vals[sk.vals.length - 1] < sk.mean);
               return `
                 <div class="gc-card">
                   <div class="gc-card-head" style="margin-bottom:12px;">
                     <span class="gc-card-title">${title}</span>
-                    <span class="gc-pill mono">${sInfo.score} (${esc(sInfo.pct)})</span>
+                    <span class="gc-pill mono">${secHeaderPill}</span>
                   </div>
                   <div style="display:flex;flex-direction:column;gap:11px;">
                     ${list.length ? list.map(sk => {
                       const latestV = sk.vals[sk.vals.length - 1], baseV = isSingleWin ? latestV : Math.round(sk.vals.reduce((a, b) => a + b, 0) / sk.vals.length);
-                      const below = latestV < sk.mean, diff = latestV - baseV;
+                      const below = (isSingleWin ? latestV : baseV) < sk.mean, diff = latestV - baseV;
+                      const nSample = skillSampleN(sec, sk.name);
                       return `
                         <div class="gc-skill-row">
                           <div class="gc-skill-meta">
                             <span style="display:flex;align-items:center;gap:6px;font-weight:500;">
                               ${below ? `<span class="gc-dot" style="background:var(--err-bar);"></span>` : ""}
                               ${esc(sk.name)}
+                              <span class="c-muted mono" style="font-size:10px;">n=${nSample}</span>
                             </span>
                             <span class="mono tabular-nums" style="font-size:11px;">
-                              ${!isSingleWin ? `<span class="c-muted">${baseV} → </span>` : ""}
+                              ${!isSingleWin ? `<span class="c-muted">Avg ${baseV} · </span>` : ""}
                               <strong class="${below ? "c-err" : "c-ok"}">${latestV}</strong>
                               <span class="c-muted"> · ${esc(sk.pct)}</span>
                               ${!isSingleWin ? `<span class="c-muted"> (${diff >= 0 ? "+" : ""}${diff})</span>` : ""}
@@ -2454,7 +2700,7 @@
       const sinks = misses.filter(({ r }) => r[11] >= 3.5), rushes = misses.filter(({ r }) => r[11] < 0.75);
       if (sinks.length) {
         const sm = sinks.reduce((a, b) => a + b.r[11], 0);
-        clusters.push({ title: ">=3:30 Time Sinks", tag: "EXECUTION", score: sm + sinks.length * 2, stats: `${sinks.length} sinks (${fmtClock(sm)}) → ${rushes.length} rushed misses`, fix: "Bail strictly at 2:30 QR · 2:45 CR · 4:00 MSR" });
+        clusters.push({ title: "≥3:30 Time Sinks", tag: "EXECUTION", score: sm + sinks.length * 2, stats: `${sinks.length} sinks (${fmtClock(sm)}) → ${rushes.length} rushed misses`, fix: "Bail strictly at 2:30 QR · 2:45 CR · 4:00 MSR" });
       }
       const dsAll = rows.filter(({ r }) => r[4] === "DS"), dsMiss = dsAll.filter(({ r }) => r[8] !== "Correct");
       if (dsMiss.length >= 2) {
@@ -2483,7 +2729,12 @@
         if (state.ledgerMode === "CW" && !(r[8] === "Correct" && r[11] >= 3.0)) return false;
         if (state.ledgerMode === "SINK" && !(r[8] !== "Correct" && r[11] >= 3.5)) return false;
         if (state.ledgerMode === "RUSH" && !(r[8] !== "Correct" && r[11] < 0.75)) return false;
-        if (state.ledgerRedrill !== "ALL" && getRedrillStatus(m, r) !== state.ledgerRedrill) return false;
+        if (state.ledgerMode === "FC" && !(r[8] === "Correct" && r[11] < 2.5)) return false;
+        if (state.ledgerMode === "SC" && !(r[8] === "Correct" && r[11] >= 2.5)) return false;
+        if (state.ledgerMode === "FW" && !(r[8] !== "Correct" && r[11] < 2.5)) return false;
+        if (state.ledgerMode === "SW" && !(r[8] !== "Correct" && r[11] >= 2.5)) return false;
+        if (state.ledgerRedrill === "DUE") { if (!isRedrillDue(m, r)) return false; }
+        else if (state.ledgerRedrill !== "ALL" && getRedrillStatus(m, r) !== state.ledgerRedrill) return false;
         if (qLower) {
           const hay = `m${m.idx} ${m.short} ${r[1]} q${r[0]} ${r[2]} ${r[5]} ${r[15] || ""} ${r[16]} ${r[17]}`.toLowerCase();
           if (!hay.includes(qLower)) return false;
@@ -2508,9 +2759,11 @@
       state.ledgerPage = Math.max(1, Math.min(totalPages, state.ledgerPage));
       const start = (state.ledgerPage - 1) * PAGE_SIZE, slice = rows.slice(start, start + PAGE_SIZE);
       if (countEl) countEl.textContent = `${rows.length} items`;
+      updateLedgerNavBadge(rows.length);
 
       tbody.innerHTML = slice.length ? slice.map(({ m, r }) => {
-        const st = getRedrillStatus(m, r), stPill = st === "Redrilled Clean" ? "gc-pill-ok" : st === "Reviewed" ? "gc-pill-pri" : "", isMiss = r[8] !== "Correct";
+        const st = getRedrillStatus(m, r), srLbl = getRedrillDueLabel(m, r), due = isRedrillDue(m, r);
+        const stPill = st === "Redrilled Clean" ? "gc-pill-ok" : due ? "gc-pill-pri" : "", isMiss = r[8] !== "Correct";
         return `
           <tr data-mk="${m.id}" data-sec="${r[1]}" data-q="${r[0]}" class="l-row click-row">
             <td class="mono" style="font-weight:600;white-space:nowrap;">M${m.idx} ${r[1]} Q${r[0]}</td>
@@ -2522,7 +2775,7 @@
             </td>
             <td style="white-space:nowrap;" class="${r[15] ? "c-err" : "c-muted"}">${esc(r[15] || "—")}</td>
             <td style="white-space:nowrap;">${badge(r[14])}</td>
-            <td style="text-align:right;white-space:nowrap;"><span class="gc-pill ${stPill}">${st}</span></td>
+            <td style="text-align:right;white-space:nowrap;"><span class="gc-pill ${stPill}">${esc(srLbl)}</span></td>
           </tr>
         `;
       }).join("") : `<tr><td colspan="7" class="c-muted" style="text-align:center;padding:28px;">No questions match active filters.</td></tr>`;
@@ -2551,7 +2804,7 @@
       const shownTraps = state.showAllClusters ? traps : traps.slice(0, 3);
       return `
         <section class="gc-page-hero">
-          <div><h2 class="gc-page-h1">Forensic Ledger</h2><p class="gc-page-sub">Auto-ranked bottlenecks &amp; full question-level audit (hover rows for gliding bar)</p></div>
+          <div><h2 class="gc-page-h1">Forensic Ledger</h2><p class="gc-page-sub">Auto-ranked bottlenecks, 1d/3d/7d spaced repetition queue &amp; full audit</p></div>
           <div class="gc-tgroup">
             ${traps.length > 3 ? `<button id="toggle-clusters" class="gc-btn">${state.showAllClusters ? "Top 3" : `All ${traps.length}`}</button>` : ""}
             <button id="toggle-bailout" class="gc-btn">Bailout Targets ${state.showBailout ? "▴" : "▾"}</button>
@@ -2582,8 +2835,8 @@
               <div class="gc-seg">${["ALL","VR","QR","DI"].map(s => `<button data-ls="${s}" class="ls-btn gc-seg-btn ${state.ledgerSec === s ? "active" : ""}">${s}</button>`).join("")}</div>
             </div>
             <div class="gc-tgroup" style="flex:1;">
-              ${renderDropdown("l-mode", [{ value: "ALL", label: "All Outcomes" }, { value: "MISS", label: "Misses & NA Only" }, { value: "SINK", label: "Time Sinks" }, { value: "CW", label: "Slow Hits" }, { value: "RUSH", label: "Forced Rush" }], state.ledgerMode)}
-              ${renderDropdown("l-redrill", [{ value: "ALL", label: "All Redrill" }, { value: "Untouched", label: "Untouched" }, { value: "Reviewed", label: "Reviewed" }, { value: "Redrilled Clean", label: "Redrilled Clean" }], state.ledgerRedrill)}
+              ${renderDropdown("l-mode", [{ value: "ALL", label: "All Outcomes" }, { value: "MISS", label: "Misses & NA Only" }, { value: "SINK", label: "Time Sinks" }, { value: "CW", label: "Slow Hits" }, { value: "RUSH", label: "Forced Rush" }, { value: "FC", label: "Fast-Correct (<2:30)" }, { value: "SC", label: "Slow-Correct (≥2:30)" }, { value: "FW", label: "Fast-Wrong (<2:30)" }, { value: "SW", label: "Slow-Wrong (≥2:30)" }], state.ledgerMode)}
+              ${renderDropdown("l-redrill", [{ value: "ALL", label: "All Redrill" }, { value: "DUE", label: "Due Today (SR)" }, { value: "Untouched", label: "Untouched" }, { value: "Reviewed", label: "Reviewed" }, { value: "Redrilled Clean", label: "Redrilled Clean" }], state.ledgerRedrill)}
               <input id="l-search" type="text" placeholder="Search topic, sub-topic, error, ID..." value="${esc(state.search)}" class="gc-input" style="flex:1;" />
             </div>
             <div class="gc-tgroup">
@@ -2591,8 +2844,8 @@
               <span id="ledger-count" class="c-muted tabular-nums mono" style="font-size:12px;">0 items</span>
             </div>
           </div>
-          <section class="gc-card" style="padding:0;overflow:hidden;">
-            <div class="gc-table-wrap gc-glide-box">
+          <section id="ledger-card" class="gc-card" style="padding:0;overflow:hidden;">
+            <div class="gc-table-wrap">
               <table class="gc-table">
                 <thead><tr><th>Question</th><th>Topic &amp; Sub-Topic</th><th>Marked → Key</th><th>Time &amp; Left</th><th>Error Pattern</th><th title="Estimated impact tier (not official IRT difficulty)">Impact</th><th style="text-align:right">Redrill</th></tr></thead>
                 <tbody id="ledger-tbody"></tbody>
@@ -2919,6 +3172,7 @@
       setGlobalMockScope(nextIdx);
       render();
       if (snap && state.tab === "overview") {
+        animateOverviewCharts();
         const nxtM = getOverviewMock();
         if (nxtM) {
           tweenNumber(document.getElementById("kpi-score-val"), snap.total, nxtM.total, 0, "");
@@ -2926,9 +3180,12 @@
         }
       }
     }
-    function switchTab(tabName) {
+    function switchTab(tabName, updateHash = true) {
+      if (!["overview", "skills", "ledger"].includes(tabName)) tabName = "overview";
       state.tab = tabName;
-      try { window.location.hash = tabName; } catch (_) {}
+      state.ledgerPage = 1;
+      if (updateHash) { try { window.location.hash = tabName; } catch (_) {} }
+      if (typeof window !== "undefined" && typeof window.scrollTo === "function") window.scrollTo(0, 0);
       render();
     }
 
@@ -2957,7 +3214,9 @@
           };
         });
         bindStepper("top", (val, isDelta) => switchOverviewMock(isDelta ? clampMockIdx(state.activeMockIdx + val, -1) : val));
+        document.querySelectorAll(".qd-btn").forEach(b => b.onclick = () => { state.ledgerMode = b.dataset.qd; switchTab("ledger"); });
         document.querySelectorAll(".cw-row").forEach(r => r.onclick = () => openForensic(r.dataset.mk, +r.dataset.q, r.dataset.sec));
+        updateLedgerNavBadge();
       } else if (state.tab === "skills") {
         app.innerHTML = renderSkills();
         document.querySelectorAll(".sw-btn").forEach(b => b.onclick = () => {
@@ -2976,6 +3235,7 @@
         bindDropdown(document.getElementById("ctx-sel"), val => { state.scopeCtx = val; render(); });
         document.querySelectorAll(".sec-toggle").forEach(r => r.onclick = () => { state.expandedTree[r.dataset.stog] = !state.expandedTree[r.dataset.stog]; render(); });
         document.querySelectorAll(".sec-row").forEach(r => r.onclick = () => { state.expandedTree[r.dataset.stog] = !state.expandedTree[r.dataset.stog]; render(); });
+        updateLedgerNavBadge();
       } else {
         app.innerHTML = renderLedger();
         renderLedgerRows();
@@ -3048,6 +3308,10 @@
       document.body.classList.toggle("gc-light", !toDark); document.body.classList.toggle("gc-dark", toDark);
       syncThemeIcon(); redrawActiveCharts(); syncNavGlider();
     };
+    window.addEventListener("hashchange", () => {
+      const h = (typeof location !== "undefined" ? location.hash.replace("#", "") : "") || "overview";
+      if (["overview", "skills", "ledger"].includes(h) && h !== state.tab) switchTab(h, false);
+    });
     window.addEventListener("themechange", () => { redrawActiveCharts(); syncNavGlider(); });
     window.addEventListener("resize", () => { redrawActiveCharts(); syncNavGlider(); });
     syncThemeIcon(); updateCountdown(); updateHeaderStats(); render();

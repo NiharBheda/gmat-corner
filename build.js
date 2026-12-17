@@ -65,6 +65,18 @@ function normalizeSlash(s) {
   return String(s || "").replace(/\s*\/\s*/g, " / ");
 }
 
+function normalizeErrorCategory(raw) {
+  if (!raw) return null;
+  const s = String(raw).trim();
+  if (/rush|timeout/i.test(s)) return "Clock Rush / NA";
+  if (/sink/i.test(s)) return "Time Sink";
+  if (/boundary|constraint|ordering|sign|plug-in/i.test(s)) return "Boundary / Edge Case";
+  if (/misread|inversion|contradiction|contrast|reversal|detail/i.test(s)) return "Misread / Inversion";
+  if (/scope|causation|confounder|logic|elimination|mechanism/i.test(s)) return "Scope / Logic Trap";
+  if (/setup|percent|share|decimal|unit|calculation|unreduced/i.test(s)) return "Setup / Translation";
+  return "Concept / Formula";
+}
+
 const PAR_MAP = { VR: 1.95, QR: 2.14, DI: 2.25 };
 const CUT_MAP = { VR: 2.75, QR: 2.50, DI: 2.50 };
 
@@ -322,23 +334,26 @@ function compileDashboard(inboxDir) {
           round2(Number(q.time_remaining_before_min || 0)),
           round2(Number(q.time_pressure_index || 0)),
           tier,
-          q.error_mode || null,
+          normalizeErrorCategory(q.error_mode),
           topicShort,
           summary,
           solution,
           normalizeFormat(q.format),
           quad,
-          q.cumulative_time_debt_min != null ? round2(Number(q.cumulative_time_debt_min)) : 0
+          q.cumulative_time_debt_min != null ? round2(Number(q.cumulative_time_debt_min)) : 0,
+          q.error_mode || null
         ]);
       }
     }
 
     const short = makeShortMockName(d.mock_name, num);
+    const attemptType = (/take\s*([2-9]|\d{2,})|retake/i.test(d.mock_name || "")) ? "Retake" : "Fresh";
     return {
       id: "m" + num,
       idx: num,
       name: d.mock_name,
       short,
+      attemptType,
       provider: d.provider || "GMAC Official Prep",
       date: d.date,
       order: d.section_order || "VR -> QR -> [10m Break] -> DI",
